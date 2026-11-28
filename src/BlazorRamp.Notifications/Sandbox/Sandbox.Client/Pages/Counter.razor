@@ -17,6 +17,8 @@
 
 <button id="count-button" class="btn btn-primary" @onclick="IncrementCount">Click me</button>
 
+<button @onclick="ClearSession">Clear Session</button>
+
 <p>@location</p>
 <button @onclick="Test">Test</button>
 @code {
@@ -33,11 +35,15 @@
         location = OperatingSystem.IsBrowser() ? "Wasm" : "Server";
     }
 
+    private async Task ClearSession()
+
+        => await _notificationService.ClearSession();
+
     private async Task Test()
     {
         var notification = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
         counter++;
-        await _notificationService.AddNotificationItem(notification);
+        await _notificationService.AddNotificationItem(notification, $"New Notification. {notification.Title}");
 
         var all = await _notificationService.GetNotifications();
 

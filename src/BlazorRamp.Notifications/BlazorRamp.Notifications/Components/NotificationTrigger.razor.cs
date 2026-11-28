@@ -30,11 +30,15 @@ public partial class NotificationTrigger: IDisposable
 
     protected override void OnAfterRender(bool firstRender)
     {
-        if(true == firstRender)
+        if (true == firstRender)
         {
             ((NotificationService)NotificationService).OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
         }
     }
+
+
+
+
     private async void NotificationCentre_OnNotificationsChanged(NotificationItem[] notificationItems, string? focusID = null)
     {
         _notificationCount = notificationItems.Count();

@@ -47,8 +47,6 @@ const ringNotificationTrigger = (): void => {
         icon.classList.remove(RING_CLASS);
         void icon.offsetWidth;                  // force reflow so the animation restarts
         icon.classList.add(RING_CLASS);
-
-        icon.addEventListener("animationend", () => icon.classList.remove(RING_CLASS), { once: true });
     });
 };
 
@@ -164,15 +162,17 @@ const addNotificationItemsToMemory = (notificationItems: NotificationItem[]): bo
     return itemsAdded;
 };
 
-const addNotificationItems = (notificationItems: NotificationItem[]): void => {
+const addNotificationItems = (notificationItems: NotificationItem[]): boolean => {
 
-    if (false === addNotificationItemsToMemory(notificationItems)) return;
-    ;
+    if (false === addNotificationItemsToMemory(notificationItems)) return false;
+   
     saveAndNotifyServices();
     ringNotificationTrigger()
+
+    return true;
 };
 
-const addNotificationItem = (notificationItem: NotificationItem): void => addNotificationItems([notificationItem]);
+const addNotificationItem = (notificationItem: NotificationItem): boolean => addNotificationItems([notificationItem]);
 
 const markNotificationItemAsDeleted = (notificationItem: NotificationItem):void => {
 
@@ -188,7 +188,7 @@ const markNotificationItemAsDeleted = (notificationItem: NotificationItem):void 
 
 const removeNotificationItem = (notificationItemId: string): void => {
 
-    let existingItem = _notificationItems.find(item => item.id === notificationItemId);
+    const existingItem = _notificationItems.find(item => item.id === notificationItemId);
 
     if (!existingItem || existingItem.isDeleted) return;
 
@@ -290,7 +290,23 @@ const showNotificationCentre = (dialogElementId: string): void => {
 
 };
 
+const restoreStoreFromSessionStorage = (): void => {
 
+    try {
+        const storedJson = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (!storedJson) return;
+
+        const storedNotifications: StoredNotifications = JSON.parse(storedJson);
+        if (!storedNotifications.userStoreKey) return;
+
+        _userStoreKey = storedNotifications.userStoreKey;
+        _notificationItems = storedNotifications.notificationItems ?? [];
+
+        refreshActiveDisplayTimes();
+    }
+    catch { // Stored data is corrupt or unavailable, start empty.
+    }
+};
 
 const registerNotificationService = (serviceId: string, dotNetObjectReference: any, callbackName: string): void => {
 
@@ -305,6 +321,9 @@ const registerNotificationService = (serviceId: string, dotNetObjectReference: a
 const unregisterNotificationService = (serviceId: string): void => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
 };
+
+
+restoreStoreFromSessionStorage();//Needed incase we have items and user does a page refresh.
 
 export {
     registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, 

@@ -59,9 +59,10 @@ public partial class NotificationCentre : IAsyncDisposable
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if(true == firstRender)
-        {
-            await ((NotificationService)NotificationService).RegisterService();
+        { 
             ((NotificationService)NotificationService).OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
+            await ((NotificationService)NotificationService).RegisterService();
+           
         }
 
     }

@@ -16,7 +16,7 @@ internal class GlobalValues
     public const string JS_Register_Service_Func         = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)
     public const string JS_Unregister_Service_Func       = "unregisterNotificationService"; // (serviceId: string)
     public const string JS_Add_Notification_Func         = "addNotificationItem"; //(notificationItem: NotificationItem)
-    public const string JS_Add_Notifications_Func        = "addNotificationItems"; //(notificationItems: NotificationItem[])
+    public const string JS_Add_Notifications_Func        = "addNotificationItems"; //(notificationItems: NotificationItem[]) returns bool
     public const string JS_Remove_Notification_Func      = "removeNotificationItem";//(notificationItemId: string)
     public const string JS_Remove_Notifications_Func     = "removeNotificationItems";
     public const string JS_Get_All_Notifications_Func    = "getAllNotifications";
@@ -77,8 +77,6 @@ internal class GlobalValues
 
     public const string Notification_Trigger_Class      = "br-notification-trigger";
     public const string Notification_Trigger_Icon_Class = $"{Notification_Trigger_Class}__icon";
-
-    public const string Notification_Trigger_Icon_Modifier_Class = $"{Notification_Trigger_Icon_Class}--ring";
 
     public const string Notification_Trigger_Counter_Class = $"{Notification_Trigger_Class}__counter";
 

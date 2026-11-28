@@ -83,20 +83,24 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         await module.InvokeVoidAsync(GlobalValues.JS_Add_Notifications_Func, notificationItems);
     }
 
-    public async Task AddNotificationItem(NotificationItem notificationItem, string announcementText = GlobalValues.Notification_Item_New_Default_Text)
+    public async Task AddNotificationItem(NotificationItem notificationItem, string announcementText)
     {
         var module = await GetModuleAsync();
 
-        await module.InvokeVoidAsync(GlobalValues.JS_Add_Notification_Func, notificationItem);
+        var itemAdded = await module.InvokeAsync<bool>(GlobalValues.JS_Add_Notification_Func, notificationItem);
 
-        await _liveRegionService.MakeAnnouncement(new Announcement(announcementText, AnnouncementType.Info), true);
+        announcementText = String.IsNullOrWhiteSpace(announcementText) ? GlobalValues.Notification_Item_New_Default_Text : announcementText;
+
+        if (true == itemAdded) await _liveRegionService.MakeAnnouncement(new Announcement(announcementText, AnnouncementType.Info), true);
     }
 
-    public async Task RemoveNotification(string notificationItemID, string removeText)
+    public async Task RemoveNotification(string notificationItemID, string removedText)
     {
         var module = await GetModuleAsync();
 
-        await _liveRegionService.MakeAnnouncement(new Announcement(removeText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
+        removedText = String.IsNullOrWhiteSpace(removedText) ? GlobalValues.Notification_Item_Removed_Text : removedText;
+
+        await _liveRegionService.MakeAnnouncement(new Announcement(removedText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
         await Task.Delay(400);
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID);
     }
@@ -126,11 +130,17 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         await module.InvokeVoidAsync(GlobalValues.JS_Set_Focus_Func, elementID);
     }
 
-    public async Task InitialiseSessionStore(string userStoreKey = "", NotificationItem[]? notificationItems = null)
+    public async Task InitialiseSession(string userStoreKey = "", NotificationItem[]? notificationItems = null)
     {
         var module = await GetModuleAsync();
         await module.InvokeVoidAsync(GlobalValues.JS_Initialise_Notification_Store, userStoreKey, notificationItems);
 
+    }
+    public async Task ClearSession()
+    {
+        var module = await GetModuleAsync();
+
+        await module.InvokeVoidAsync(GlobalValues.JS_Clear_Notification_Store);
     }
 
     [JSInvokable]

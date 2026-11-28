@@ -10,7 +10,7 @@ namespace BlazorRamp.Notifications.Components;
 
 public partial class Notification
 {
-    [Parameter] public NotificationItem NotificationItem { get; set; }
+    [Parameter] public NotificationItem? NotificationItem { get; set; }
 
     [Parameter] public string RemoveText { get; set; } = GlobalValues.Notification_Item_Remove_Text;
 
@@ -33,7 +33,7 @@ public partial class Notification
         _removeText     = String.IsNullOrWhiteSpace(RemoveText) ? GlobalValues.Notification_Item_Remove_Text : RemoveText.Trim();
         _removedText    = String.IsNullOrWhiteSpace(RemovedText) ? GlobalValues.Notification_Item_Removed_Text : RemovedText.Trim();
 
-        _removeText    = _removeText.Replace("{title}", NotificationItem.Title ?? "");
+        _removeText    = _removeText.Replace("{title}", NotificationItem?.Title ?? "");
 
         _displayActions = (NotificationItem is null || String.IsNullOrWhiteSpace(NotificationItem.ActionText) || String.IsNullOrWhiteSpace(NotificationItem.ActionUrl)) ? false : true;
     }
@@ -56,7 +56,7 @@ public partial class Notification
 
         await NotificationService.CloseNotificationCentre();
         
-        if (false == String.IsNullOrWhiteSpace(NotificationItem.ActionFocusID)) await ((NotificationService)NotificationService).SetFocus(NotificationItem.ActionFocusID);
+        if (false == String.IsNullOrWhiteSpace(NotificationItem?.ActionFocusID)) await ((NotificationService)NotificationService).SetFocus(NotificationItem.ActionFocusID);
 
     }
 

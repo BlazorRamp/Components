@@ -15,7 +15,6 @@ const ringNotificationTrigger = () => {
         icon.classList.remove(RING_CLASS);
         void icon.offsetWidth; // force reflow so the animation restarts
         icon.classList.add(RING_CLASS);
-        icon.addEventListener("animationend", () => icon.classList.remove(RING_CLASS), { once: true });
     });
 };
 const formatDisplayTime = (createdAt, locale = LOCALE) => {
@@ -106,10 +105,10 @@ const addNotificationItemsToMemory = (notificationItems) => {
 };
 const addNotificationItems = (notificationItems) => {
     if (false === addNotificationItemsToMemory(notificationItems))
-        return;
-    ;
+        return false;
     saveAndNotifyServices();
     ringNotificationTrigger();
+    return true;
 };
 const addNotificationItem = (notificationItem) => addNotificationItems([notificationItem]);
 const markNotificationItemAsDeleted = (notificationItem) => {
@@ -122,7 +121,7 @@ const markNotificationItemAsDeleted = (notificationItem) => {
     notificationItem.displayTime = "";
 };
 const removeNotificationItem = (notificationItemId) => {
-    let existingItem = _notificationItems.find(item => item.id === notificationItemId);
+    const existingItem = _notificationItems.find(item => item.id === notificationItemId);
     if (!existingItem || existingItem.isDeleted)
         return;
     markNotificationItemAsDeleted(existingItem);
@@ -192,6 +191,21 @@ const showNotificationCentre = (dialogElementId) => {
     refreshActiveDisplayTimes();
     sendNotificationsToServices();
 };
+const restoreStoreFromSessionStorage = () => {
+    try {
+        const storedJson = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (!storedJson)
+            return;
+        const storedNotifications = JSON.parse(storedJson);
+        if (!storedNotifications.userStoreKey)
+            return;
+        _userStoreKey = storedNotifications.userStoreKey;
+        _notificationItems = storedNotifications.notificationItems ?? [];
+        refreshActiveDisplayTimes();
+    }
+    catch { // Stored data is corrupt or unavailable, start empty.
+    }
+};
 const registerNotificationService = (serviceId, dotNetObjectReference, callbackName) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
     const newService = { serviceId, dotNetObjectReference, callbackName };
@@ -201,5 +215,6 @@ const registerNotificationService = (serviceId, dotNetObjectReference, callbackN
 const unregisterNotificationService = (serviceId) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
 };
+restoreStoreFromSessionStorage(); //Needed incase we have items and user does a page refresh.
 export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus };
 //# sourceMappingURL=notifications.js.map

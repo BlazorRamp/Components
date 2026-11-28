@@ -6,12 +6,12 @@ namespace BlazorRamp.Notifications.Services;
 public interface INotificationService
 {
 
-    Task AddNotificationItem(NotificationItem notificationItem, string announcmentText = GlobalValues.Notification_Item_New_Default_Text);
+    Task AddNotificationItem(NotificationItem notificationItem, string announcementText);
     Task AddNotificationItems(NotificationItem[] notificationItems);
 
     Task<NotificationItem[]> GetNotifications(NotificationFilter filter = NotificationFilter.Active);
 
-    Task RemoveNotification(string notificationItemID, string removeText);
+    Task RemoveNotification(string notificationItemID, string removedText);
 
     Task RemoveNotifications();
 
@@ -19,7 +19,9 @@ public interface INotificationService
     Task ShowNotificationCentre();
 
 
-    Task InitialiseSessionStore(string userStoreKey = "", NotificationItem[]? notificationItems = null);
+    Task InitialiseSession(string userStoreKey = "", NotificationItem[]? notificationItems = null);
+
+    Task ClearSession();
 
     event Action<NotificationItem[], string?> OnNotificationsChanged;
 
