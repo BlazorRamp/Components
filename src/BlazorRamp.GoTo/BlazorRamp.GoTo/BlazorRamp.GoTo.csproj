@@ -8,7 +8,7 @@
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\..\..\assets\BlazorRampKey.snk</AssemblyOriginatorKeyFile>
     <Title>BlazorRamp.GoTo</Title>
-    <Version>1.1.2</Version>
+    <Version>1.1.3</Version>
     <Authors>Paul Kent</Authors>
     <Description>Components that can be added to a page as a marker that allows a keyboard-only user to
 bring up a list of markers which then can then go to.</Description>
@@ -16,9 +16,10 @@ bring up a list of markers which then can then go to.</Description>
     <PackageProjectUrl>https://github.com/BlazorRamp/Components</PackageProjectUrl>
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Rollback to 1.1.0 code due to new JAWS escape key issues.</PackageReleaseNotes>
-    <AssemblyVersion>1.1.2</AssemblyVersion>
-    <FileVersion>1.1.2</FileVersion>
+    <PackageReleaseNotes>Moved the trigger to come immediately bofore the dialog element in the DOM as a precaution given recent
+JAWS issues I reported.</PackageReleaseNotes>
+    <AssemblyVersion>1.1.3</AssemblyVersion>
+    <FileVersion>1.1.3</FileVersion>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	  <Deterministic>true</Deterministic>
