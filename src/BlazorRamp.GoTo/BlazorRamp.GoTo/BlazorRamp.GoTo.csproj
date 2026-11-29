@@ -16,7 +16,7 @@ bring up a list of markers which then can then go to.</Description>
     <PackageProjectUrl>https://github.com/BlazorRamp/Components</PackageProjectUrl>
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Moved the trigger to come immediately bofore the dialog element in the DOM as a precaution given recent
+    <PackageReleaseNotes>Moved the trigger to come immediately before the dialog element in the DOM as a precaution given recent
 JAWS issues I reported.</PackageReleaseNotes>
     <AssemblyVersion>1.1.3</AssemblyVersion>
     <FileVersion>1.1.3</FileVersion>
