@@ -19,6 +19,7 @@ interface StoredNotifications {
     userStoreKey: string;
     notificationItems: NotificationItem[];
 }
+interface CentreShortcut { key: string, alt: boolean, ctrl: boolean, shift: boolean, meta: boolean };
 
 interface RegisteredService {
     serviceId: string;
@@ -36,8 +37,40 @@ const MAX_NOTIFICATIONS = 99;
 const LOCALE = navigator.language || "en-GB";
 
 let _userStoreKey = "";   // empty means memory only, nothing is saved to session storage
-let _notificationItems: NotificationItem[]   = [];
+let _notificationItems: NotificationItem[] = [];
 let _registeredServices: RegisteredService[] = [];
+let _centreShortcut: CentreShortcut | null = null;
+let _centreDialogId = "";
+let _centreKeydownListenerAdded = false;
+
+const matchesShortcut = (e: KeyboardEvent, s: CentreShortcut): boolean => {
+
+    // Exact modifier match, which also rules out AltGr (reported as Ctrl + Alt) when Ctrl isn't wanted
+    if (e.altKey !== s.alt || e.ctrlKey !== s.ctrl || e.shiftKey !== s.shift || e.metaKey !== s.meta) return false;
+
+    const key = s.key.toLowerCase();
+    const code = /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : `Digit${key}`;
+
+    // event.code is the physical key, so it still matches when Option/Alt types a different character on a Mac
+    return e.code === code || e.key.toLowerCase() === key;
+};
+
+const setCentreShortcut = (centreShortcut: CentreShortcut): void => {
+    _centreShortcut = centreShortcut;
+};
+
+const onDocumentKeyDown = (event: KeyboardEvent): void => {
+
+    if (!_centreShortcut || event.repeat || !matchesShortcut(event, _centreShortcut)) return;
+
+    const dialogElement = document.getElementById(_centreDialogId);
+
+    // No centre on the page, a modal dialog (including the centre itself) or fullscreen element is open, or the page is inert:
+    if (!dialogElement || document.querySelector(":modal") || dialogElement.closest("[inert]")) return;
+
+    event.preventDefault();
+    showNotificationCentre(_centreDialogId);
+};
 
 
 const ringNotificationTrigger = (): void => {
@@ -308,6 +341,17 @@ const restoreStoreFromSessionStorage = (): void => {
     }
 };
 
+const registerCentreShortcut = (dialogElementId: string, centreShortcut: CentreShortcut): void => {
+
+    _centreDialogId = dialogElementId;
+    _centreShortcut = centreShortcut;
+
+    if (!_centreKeydownListenerAdded) {
+        document.addEventListener("keydown", onDocumentKeyDown);
+        _centreKeydownListenerAdded = true;
+    }
+};
+
 const registerNotificationService = (serviceId: string, dotNetObjectReference: any, callbackName: string): void => {
 
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
@@ -328,5 +372,5 @@ restoreStoreFromSessionStorage();//Needed incase we have items and user does a p
 export {
     registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, 
     initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems,
-    getAllNotifications, clearNotificationStore, setFocus
+    getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut
 };

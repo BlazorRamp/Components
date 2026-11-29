@@ -150,6 +150,18 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         return Task.CompletedTask;
     }
+
+    public async Task RegisterCentreShortcut(CentreShortcut centreShortcut)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync(GlobalValues.JS_Register_Centre_Shortcut_Func, GlobalValues.Notification_Centre_Dialog_ID, centreShortcut);
+    }
+    public async Task SetCentreShortcut(CentreShortcut centreShortcut)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync(GlobalValues.JS_Set_Centre_Shortcut_Func, centreShortcut);
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (_isDisposed) return;

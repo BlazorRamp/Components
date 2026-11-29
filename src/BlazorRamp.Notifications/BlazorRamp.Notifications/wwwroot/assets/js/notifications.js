@@ -2,6 +2,7 @@ var NotificationType;
 (function (NotificationType) {
     NotificationType["Info"] = "Info";
 })(NotificationType || (NotificationType = {}));
+;
 const TRIGGER_ICON_SELECTOR = ".br-notification-trigger__icon";
 const RING_CLASS = "br-notification-trigger__icon--ring";
 const SESSION_STORAGE_KEY = "br-notifications";
@@ -10,6 +11,31 @@ const LOCALE = navigator.language || "en-GB";
 let _userStoreKey = ""; // empty means memory only, nothing is saved to session storage
 let _notificationItems = [];
 let _registeredServices = [];
+let _centreShortcut = null;
+let _centreDialogId = "";
+let _centreKeydownListenerAdded = false;
+const matchesShortcut = (e, s) => {
+    // Exact modifier match, which also rules out AltGr (reported as Ctrl + Alt) when Ctrl isn't wanted
+    if (e.altKey !== s.alt || e.ctrlKey !== s.ctrl || e.shiftKey !== s.shift || e.metaKey !== s.meta)
+        return false;
+    const key = s.key.toLowerCase();
+    const code = /^[a-z]$/.test(key) ? `Key${key.toUpperCase()}` : `Digit${key}`;
+    // event.code is the physical key, so it still matches when Option/Alt types a different character on a Mac
+    return e.code === code || e.key.toLowerCase() === key;
+};
+const setCentreShortcut = (centreShortcut) => {
+    _centreShortcut = centreShortcut;
+};
+const onDocumentKeyDown = (event) => {
+    if (!_centreShortcut || event.repeat || !matchesShortcut(event, _centreShortcut))
+        return;
+    const dialogElement = document.getElementById(_centreDialogId);
+    // No centre on the page, a modal dialog (including the centre itself) or fullscreen element is open, or the page is inert:
+    if (!dialogElement || document.querySelector(":modal") || dialogElement.closest("[inert]"))
+        return;
+    event.preventDefault();
+    showNotificationCentre(_centreDialogId);
+};
 const ringNotificationTrigger = () => {
     document.querySelectorAll(TRIGGER_ICON_SELECTOR).forEach(icon => {
         icon.classList.remove(RING_CLASS);
@@ -206,6 +232,14 @@ const restoreStoreFromSessionStorage = () => {
     catch { // Stored data is corrupt or unavailable, start empty.
     }
 };
+const registerCentreShortcut = (dialogElementId, centreShortcut) => {
+    _centreDialogId = dialogElementId;
+    _centreShortcut = centreShortcut;
+    if (!_centreKeydownListenerAdded) {
+        document.addEventListener("keydown", onDocumentKeyDown);
+        _centreKeydownListenerAdded = true;
+    }
+};
 const registerNotificationService = (serviceId, dotNetObjectReference, callbackName) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
     const newService = { serviceId, dotNetObjectReference, callbackName };
@@ -216,5 +250,5 @@ const unregisterNotificationService = (serviceId) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
 };
 restoreStoreFromSessionStorage(); //Needed incase we have items and user does a page refresh.
-export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus };
+export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut };
 //# sourceMappingURL=notifications.js.map

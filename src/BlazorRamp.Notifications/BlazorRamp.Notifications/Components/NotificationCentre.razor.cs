@@ -22,6 +22,15 @@ public partial class NotificationCentre : IAsyncDisposable
     [Parameter] public string CloseText           { get; set; } = GlobalValues.Notification_Centre_Close_Text;
     [Parameter] public string NoNotificationsText { get; set; } = GlobalValues.Notification_Centre_No_Notifications_Text;
 
+
+    /// <summary>
+    /// Gets or sets the keyboard shortcut that opens the notification centre. It must be a single letter or digit combined with at least one of
+    /// Alt, Ctrl or Meta, so that it isn't a character key shortcut under WCAG 2.1.4. If it is <see langword="null"/> or not valid,
+    /// it is ignored and the previous shortcut stays in place. Defaults to Alt+Z (Option+Z on macOS).
+    /// </summary>
+    [Parameter] public CentreShortcut CentreShortcut { get; set; } = GlobalValues.Centre_Default_Shortcut_Model;
+
+
     [Inject] private INotificationService NotificationService { get; set; } = default!;
     [Inject] private ILiveRegionService   LiveRegionService   { get; set; } = default!;
 
@@ -41,6 +50,9 @@ public partial class NotificationCentre : IAsyncDisposable
     private string _headingTextID = Guid.NewGuid().ToString();
     private bool _removeAllCalled = false;
 
+    private CentreShortcut _centreShortcut = GlobalValues.Centre_Default_Shortcut_Model;
+    private CentreShortcut _lastShortcut   = GlobalValues.Centre_Default_Shortcut_Model;
+
     protected override void OnParametersSet()
     {
         _headingText         = String.IsNullOrWhiteSpace(HeadingText)         ? GlobalValues.Notification_Centre_Heading_Text          : HeadingText.Trim();
@@ -51,6 +63,11 @@ public partial class NotificationCentre : IAsyncDisposable
         _closeText           = String.IsNullOrWhiteSpace(CloseText)           ? GlobalValues.Notification_Centre_Close_Text            : CloseText.Trim();
         _noNotificationsText = String.IsNullOrWhiteSpace(NoNotificationsText) ? GlobalValues.Notification_Centre_No_Notifications_Text : NoNotificationsText.Trim();
 
+        if (CentreShortcut is not null && CentreShortcut.IsValid())
+        {
+            _centreShortcut = CentreShortcut with { Key = CentreShortcut.Key, Shift = CentreShortcut.Shift, Alt = CentreShortcut.Alt, Meta = CentreShortcut.Meta };
+        }
+
     }
     protected override Task OnInitializedAsync()
     {
@@ -58,13 +75,24 @@ public partial class NotificationCentre : IAsyncDisposable
     }
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if(true == firstRender)
-        { 
-            ((NotificationService)NotificationService).OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
-            await ((NotificationService)NotificationService).RegisterService();
-           
+        var service = ((NotificationService)NotificationService);
+
+        if (true == firstRender)
+        {
+            service.OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
+            
+            await service.RegisterService();
+            await service.RegisterCentreShortcut(_centreShortcut);
+
+            _lastShortcut = _centreShortcut;
         }
 
+
+        if (_centreShortcut != _lastShortcut)
+        {
+            _lastShortcut = _centreShortcut;
+            await service.SetCentreShortcut(_centreShortcut);
+        }
     }
 
 

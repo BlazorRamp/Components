@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BlazorRamp.Notifications.Common.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,6 +15,9 @@ internal class GlobalValues
 
     public const string JS_Module_File_Path              = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
     public const string JS_Register_Service_Func         = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)
+
+    public const string JS_Register_Centre_Shortcut_Func = "registerCentreShortcut";//(dialogElementId: string, centreShortcut: CentreShortcut):
+
     public const string JS_Unregister_Service_Func       = "unregisterNotificationService"; // (serviceId: string)
     public const string JS_Add_Notification_Func         = "addNotificationItem"; //(notificationItem: NotificationItem)
     public const string JS_Add_Notifications_Func        = "addNotificationItems"; //(notificationItems: NotificationItem[]) returns bool
@@ -27,6 +31,9 @@ internal class GlobalValues
     public const string JS_Initialise_Notification_Store = "initialiseNotificationStore";
 
     public const string JS_Set_Focus_Func               = "setFocus";//elementId
+
+    public const string JS_Set_Centre_Shortcut_Func = "setCentreShortcut";
+
     public const string Blazor_Ramp_ID = "blazor-ramp";
 
     public const string Notification_Centre_Dialog_ID = $"{Blazor_Ramp_ID}-notification-centre";
@@ -79,5 +86,9 @@ internal class GlobalValues
     public const string Notification_Trigger_Icon_Class = $"{Notification_Trigger_Class}__icon";
 
     public const string Notification_Trigger_Counter_Class = $"{Notification_Trigger_Class}__counter";
+
+
+
+    public static readonly CentreShortcut Centre_Default_Shortcut_Model = new(Key: "a", Alt: true, Ctrl: false, Shift: false, Meta: false);
 
 }

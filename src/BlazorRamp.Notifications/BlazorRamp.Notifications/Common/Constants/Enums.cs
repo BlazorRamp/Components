@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BlazorRamp.Notifications.Common.Constants;
+﻿namespace BlazorRamp.Notifications.Common.Constants;
 
 /// <summary>
-/// Specifies the type or category of a notificataion for semantic classification.
+/// Specifies the type or category of a notification for semantic classification.
 /// </summary>
 public enum NotificationType : int
 {
@@ -17,11 +11,23 @@ public enum NotificationType : int
     Info = 0,
 }
 
-
+/// <summary>
+/// Specifies which notifications to return from the store.
+/// </summary>
 public enum NotificationFilter : int
 {
+    /// <summary>
+    /// The notifications the user has not removed.
+    /// </summary>
     Active = 0,
+
+    /// <summary>
+    /// The notifications the user has removed. Only placeholders remain for these, because their text is cleared.
+    /// </summary>
     Deleted = 1,
-    All =  2
-    
+
+    /// <summary>
+    /// Both active and removed notifications.
+    /// </summary>
+    All = 2
 }
