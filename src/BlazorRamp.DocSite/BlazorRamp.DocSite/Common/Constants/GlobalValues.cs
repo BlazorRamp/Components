@@ -130,7 +130,8 @@ public class GlobalValues
 
     public const string Component_Name_Input_Errors_Summary = "Input Errors Summary";
 
-    public const string Component_Name_NavGroup     = "Nav Group";
+    public const string Component_Name_NavGroup      = "Nav Group";
+    public const string Component_Name_Notifications = "Notifications";
     public const string Component_Name_Pager        = "Pager";
     public const string Component_Name_SkipTo       = "Skip To";
     public const string Component_Name_Switch       = "Switch";
@@ -148,6 +149,8 @@ public class GlobalValues
     public const string Component_Path_Part_Disclosure      = "disclosure";
     public const string Component_Path_Part_GoTo            = "goto";
     public const string Component_Path_Part_Inputs          = "inputs";
+    public const string Component_Path_Part_NavGroup        = "nav-group";
+    public const string Component_Path_Part_Notifications   = "notifications";
     public const string Component_Path_Part_TextInput       = "text-input";
     public const string Component_Path_Part_TextAreaInput   = "textarea-input";
     public const string Component_Path_Part_TimeInput       = "time-input";
@@ -164,7 +167,6 @@ public class GlobalValues
     public const string Component_Path_Part_Tabs            = "tabs";
     public const string Component_Path_Part_Toggletip       = "toggletip";
     public const string Component_Path_Part_Tooltip         = "tooltip";
-    public const string Component_Path_Part_NavGroup        = "nav-group";
     public const string Component_Path_Part_Usage           = "usage";
 
 

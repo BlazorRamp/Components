@@ -1,0 +1,31 @@
+﻿@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}")]
+
+<PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api</PageTitle>
+
+<GoTo LabelText="Notifications API page heading" />
+
+<h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api</h1>
+
+<p>
+    Everything you need to work with the Notifications component: parameters, methods, models, enums, and CSS variables for styling.
+</p>
+
+
+
+<GoTo LabelText="Notifications API page navigation" />
+
+<div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @LayoutAlignment.JustifyContent(UnitJustifyContent.SpaceBetween) @LayoutAlignment.AlignItems(UnitAlignItems.Centre)">
+    <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Accessibility}")">
+        <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-left-arrow-circle-icon)"></span>
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Accessibility</span>
+
+    </a>
+    <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Usage}")">
+
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Usage</span>
+        <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-right-arrow-circle-icon)"></span>
+    </a>
+</div>
+@code {
+
+}

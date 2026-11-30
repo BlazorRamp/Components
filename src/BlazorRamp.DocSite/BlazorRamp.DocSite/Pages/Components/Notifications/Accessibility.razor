@@ -1,0 +1,53 @@
+﻿@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Accessibility}")]
+
+<PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Accessibility</PageTitle>
+
+<GoTo LabelText="Notifications accessibility page heading" />
+
+<h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Accessibility . . In Progress . . </h1>
+
+<p>
+
+</p>
+
+
+<h2 id="pager-keyboard">Keyboard interaction</h2>
+
+<ul aria-labelledby="pager-keyboard">
+    <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> - closes the dialog</li>
+    <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Tab, Shift + Tab</kbd> - to set focus on a link or button, and move in either direction.</li>
+    <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter or Space</kbd> - when on a button activates.</li>
+    <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> - when on a link activates it.</li>
+</ul>
+
+<h2 id="device-testing">Accessibility device testing</h2>
+
+<ul aria-labelledby="device-testing">
+    <li>JAWS, Narrator and NVDA on Windows were each paired with every one of the following browsers: Google Chrome, Microsoft Edge and Mozilla Firefox.</li>
+    <li>VoiceOver on macOS was paired with Apple's Safari.</li>
+    <li>VoiceOver on iPhone was paired with mobile Safari.</li>
+    <li>Talkback on Android was paired with mobile Google Chrome.</li>
+    <li>Voice access on Windows 11</li>
+</ul>
+
+<p>
+    <strong>Note: </strong> Testing was performed with the latest browser and assistive technologies versions that were available at the time of testing (see release history on the installation page for approximate testing dates)
+</p>
+
+<GoTo LabelText="Notifications accessibility page navigation" />
+
+<div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @LayoutAlignment.JustifyContent(UnitJustifyContent.SpaceBetween) @LayoutAlignment.AlignItems(UnitAlignItems.Centre)">
+        <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Installation}")">
+        <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-left-arrow-circle-icon)"></span>
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Installation</span>
+
+    </a>
+    <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}")">
+
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Api</span>
+        <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-right-arrow-circle-icon)"></span>
+    </a>
+</div>
+@code {
+
+}

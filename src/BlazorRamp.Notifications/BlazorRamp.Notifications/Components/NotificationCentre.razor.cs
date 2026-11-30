@@ -8,20 +8,55 @@ using Microsoft.AspNetCore.Components;
 
 namespace BlazorRamp.Notifications.Components;
 
+/// <summary>
+/// A modal dialog that lists the user's notifications, with buttons to remove one or all of them and to close it. Add it once, to a
+/// layout or router component, using an interactive render mode. It is opened by the <see cref="NotificationTrigger"/>, by its
+/// keyboard shortcut (see <see cref="CentreShortcut"/>), or from code with
+/// <see cref="Services.INotificationService.ShowNotificationCentre"/>.
+/// </summary>
 public partial class NotificationCentre : IAsyncDisposable
 {
     /// <summary>
-    /// Gets or sets the heading of the viewer, which also provides its accessible name. If <see langword="null"/>,
+    /// Gets or sets the heading of the notification centre, which also provides its accessible name. If <see langword="null"/>,
     /// empty or whitespace, the default text is used.
     /// </summary>
-    [Parameter] public string HeadingText         { get; set; }  = GlobalValues.Notification_Centre_Heading_Text;
-    [Parameter] public string RemoveAllText       { get; set; } = GlobalValues.Notification_Centre_Remove_All_Text;
-    [Parameter] public string RemovedAllText      { get; set; } = GlobalValues.Notification_Centre_Removed_All_Text;
-    [Parameter] public string RemoveText          { get; set; } = GlobalValues.Notification_Item_Remove_Text;
-    [Parameter] public string RemovedText         { get; set; } = GlobalValues.Notification_Item_Removed_Text;
-    [Parameter] public string CloseText           { get; set; } = GlobalValues.Notification_Centre_Close_Text;
-    [Parameter] public string NoNotificationsText { get; set; } = GlobalValues.Notification_Centre_No_Notifications_Text;
+    [Parameter] public string HeadingText { get; set; } = GlobalValues.Notification_Centre_Heading_Text;
 
+    /// <summary>
+    /// Gets or sets the text of the button that removes every notification. If it is <see langword="null"/>, empty or whitespace,
+    /// the default text is used.
+    /// </summary>
+    [Parameter] public string RemoveAllText { get; set; } = GlobalValues.Notification_Centre_Remove_All_Text;
+
+    /// <summary>
+    /// Gets or sets the text announced to screen reader users once every notification has been removed. If it is
+    /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </summary>
+    [Parameter] public string RemovedAllText { get; set; } = GlobalValues.Notification_Centre_Removed_All_Text;
+
+    /// <summary>
+    /// Gets or sets the accessible name of the remove button on each notification. <c>{title}</c> is replaced with the title of the
+    /// notification. If it is <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </summary>
+    [Parameter] public string RemoveText { get; set; } = GlobalValues.Notification_Item_Remove_Text;
+
+    /// <summary>
+    /// Gets or sets the text announced to screen reader users once a single notification has been removed. If it is
+    /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </summary>
+    [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
+
+    /// <summary>
+    /// Gets or sets the text of the button that closes the notification centre. If it is <see langword="null"/>, empty or
+    /// whitespace, the default text is used.
+    /// </summary>
+    [Parameter] public string CloseText { get; set; } = GlobalValues.Notification_Centre_Close_Text;
+
+    /// <summary>
+    /// Gets or sets the text shown when there are no notifications. If it is <see langword="null"/>, empty or whitespace, the
+    /// default text is used.
+    /// </summary>
+    [Parameter] public string NoNotificationsText { get; set; } = GlobalValues.Notification_Centre_No_Notifications_Text;
 
     /// <summary>
     /// Gets or sets the keyboard shortcut that opens the notification centre. It must be a single letter or digit combined with at least one of
@@ -33,8 +68,6 @@ public partial class NotificationCentre : IAsyncDisposable
 
     [Inject] private INotificationService NotificationService { get; set; } = default!;
     [Inject] private ILiveRegionService   LiveRegionService   { get; set; } = default!;
-
-    //[Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
     private List<NotificationItem> _notificationItems = [];
     private bool _disposed = false;
@@ -52,6 +85,9 @@ public partial class NotificationCentre : IAsyncDisposable
     private CentreShortcut _centreShortcut = GlobalValues.Centre_Default_Shortcut_Model;
     private CentreShortcut _lastShortcut   = GlobalValues.Centre_Default_Shortcut_Model;
 
+    /// <summary>
+    /// Replaces blank text parameters with their defaults, trims the others, and accepts the keyboard shortcut if it is valid.
+    /// </summary>
     protected override void OnParametersSet()
     {
         _headingText         = String.IsNullOrWhiteSpace(HeadingText)         ? GlobalValues.Notification_Centre_Heading_Text          : HeadingText.Trim();
@@ -66,10 +102,11 @@ public partial class NotificationCentre : IAsyncDisposable
 
 
     }
-    protected override Task OnInitializedAsync()
-    {
-        return base.OnInitializedAsync();
-    }
+    /// <summary>
+    /// On first render, subscribes to changes in the notifications and registers the service and the keyboard shortcut with
+    /// JavaScript. After that, the shortcut is only sent again when it has changed.
+    /// </summary>
+    /// <param name="firstRender"><see langword="true"/> the first time the component is rendered; otherwise <see langword="false"/>.</param>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         var service = ((NotificationService)NotificationService);
@@ -92,8 +129,12 @@ public partial class NotificationCentre : IAsyncDisposable
         }
     }
 
-
-
+    /// <summary>
+    /// Replaces the notifications that are listed, then moves focus to the notification named by <paramref name="focusID"/>, or to
+    /// the dialog itself when none are left.
+    /// </summary>
+    /// <param name="notificationItems">The notifications that have not been removed.</param>
+    /// <param name="focusID">The ID of the notification that should receive focus, or <see langword="null"/> to leave focus where it is.</param>
     private async void NotificationCentre_OnNotificationsChanged(NotificationItem[] notificationItems, string? focusID = null)
     {
         _notificationItems.Clear();
@@ -106,7 +147,9 @@ public partial class NotificationCentre : IAsyncDisposable
         await InvokeAsync(StateHasChanged);
     }
 
-
+    /// <summary>
+    /// Announces that every notification has been removed and then removes them. Ignored while a previous call is still running.
+    /// </summary>
     private async Task RemoveNotifications()
     {
         if (true == _removeAllCalled) return;
@@ -120,11 +163,16 @@ public partial class NotificationCentre : IAsyncDisposable
         _removeAllCalled = false;
     }
 
-
-
+    /// <summary>
+    /// Closes the notification centre.
+    /// </summary>
     private async Task CloseCentre()
 
         => await NotificationService.CloseNotificationCentre();
+
+    /// <summary>
+    /// Stops listening for changes to the notifications. Any exception is ignored.
+    /// </summary>
     public async ValueTask DisposeAsync()
     {
         if (true == _disposed) return;

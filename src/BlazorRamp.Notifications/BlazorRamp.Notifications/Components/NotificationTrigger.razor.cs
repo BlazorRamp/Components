@@ -5,11 +5,28 @@ using Microsoft.AspNetCore.Components;
 
 namespace BlazorRamp.Notifications.Components;
 
+/// <summary>
+/// A button that opens the <see cref="NotificationCentre"/> and shows how many notifications the user has not removed. The page
+/// must also contain a <see cref="NotificationCentre"/>, and both must use an interactive render mode.
+/// </summary>
+/// <remarks>
+/// The count is drawn as a badge that is hidden from assistive technology. Screen reader users get it from the button's
+/// accessible name instead, and the hint in <see cref="HasPopupText"/> tells them the button opens a dialog.
+/// </remarks>
 public partial class NotificationTrigger: IDisposable
 {
-
+    /// <summary>
+    /// Gets or sets the accessible name of the button. <c>{count}</c> is replaced with the number of notifications. If it is
+    /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </summary>
     [Parameter] public string AriaLabelText { get; set; } = GlobalValues.Notification_Trigger_Text;
-    [Parameter] public string HasPopupText   { get; set; } = GlobalValues.Notification_Trigger_Popup_Text;
+ 
+    /// <summary>
+    /// Gets or sets the hint read after the button's name to tell screen reader users that it opens a dialog. If it is
+    /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </summary>
+    [Parameter] public string HasPopupText { get; set; } = GlobalValues.Notification_Trigger_Popup_Text;
+
     [Inject] private INotificationService NotificationService { get; set; } = default!;
 
     private bool _disposed = false;
@@ -21,6 +38,9 @@ public partial class NotificationTrigger: IDisposable
 
     private string _describedByID = Guid.NewGuid().ToString();
 
+    /// <summary>
+    /// Replaces blank text parameters with their defaults, trims the others, and works out the accessible name from the current count.
+    /// </summary>
     protected override void OnParametersSet()
     {
         _ariaLabelTemplateText  = String.IsNullOrWhiteSpace(AriaLabelText) ? GlobalValues.Notification_Trigger_Text : AriaLabelText.Trim();
@@ -28,6 +48,11 @@ public partial class NotificationTrigger: IDisposable
         _ariaDescribedText      = String.IsNullOrWhiteSpace(HasPopupText) ? GlobalValues.Notification_Trigger_Popup_Text : HasPopupText.Trim();
     }
 
+    /// <summary>
+    /// On first render, subscribes to changes in the notifications and loads the current count, so that notifications restored
+    /// after a page refresh are counted.
+    /// </summary>
+    /// <param name="firstRender"><see langword="true"/> the first time the component is rendered; otherwise <see langword="false"/>.</param>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (true == firstRender)
@@ -38,9 +63,11 @@ public partial class NotificationTrigger: IDisposable
         }
     }
 
-
-
-
+    /// <summary>
+    /// Updates the count and the accessible name when the notifications change.
+    /// </summary>
+    /// <param name="notificationItems">The notifications that have not been removed.</param>
+    /// <param name="focusID">Not used by the trigger.</param>
     private async void NotificationCentre_OnNotificationsChanged(NotificationItem[] notificationItems, string? focusID = null)
     {
         _notificationCount = notificationItems.Count();
@@ -49,12 +76,16 @@ public partial class NotificationTrigger: IDisposable
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>
+    /// Opens the notification centre.
+    /// </summary>
     private async Task ShowNotificaitonCentre()
 
         => await ((NotificationService)NotificationService).ShowNotificationCentre();
 
-
-
+    /// <summary>
+    /// Stops listening for changes to the notifications. Any exception is ignored.
+    /// </summary>
     public void Dispose()
     {
         if (true == _disposed) return;
