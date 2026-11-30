@@ -3,7 +3,6 @@ var NotificationType;
     NotificationType["Info"] = "Info";
 })(NotificationType || (NotificationType = {}));
 ;
-const CENTRE_HEADING_ID = "blazor-ramp-notification-centre-heading";
 const TRIGGER_ICON_SELECTOR = ".br-notification-trigger__icon";
 const RING_CLASS = "br-notification-trigger__icon--ring";
 const SESSION_STORAGE_KEY = "br-notifications";
@@ -215,8 +214,9 @@ const showNotificationCentre = (dialogElementId) => {
     const dialogElement = document.getElementById(dialogElementId);
     if (dialogElement) {
         dialogElement.showModal();
-        const heading = dialogElement.querySelector("#" + CENTRE_HEADING_ID);
-        heading?.focus();
+        const heading = dialogElement.querySelector("h1, h2, h3, h4, h5, h6");
+        if (heading)
+            heading.focus();
     }
     refreshActiveDisplayTimes();
     sendNotificationsToServices();

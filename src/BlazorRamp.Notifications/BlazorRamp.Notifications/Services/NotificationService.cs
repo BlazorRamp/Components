@@ -80,7 +80,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
     {
         var module = await GetModuleAsync();
 
-        var itemsAdded = await module.InvokeAsync<bool>(GlobalValues.JS_Add_Notifications_Func, notificationItems);
+        var itemsAdded = await module.InvokeAsync<bool>(GlobalValues.JS_Add_Notifications_Func, (object)notificationItems);
 
         announcementText = String.IsNullOrWhiteSpace(announcementText) ? GlobalValues.Notification_Item_Bulk_New_Default_Text : announcementText;
 

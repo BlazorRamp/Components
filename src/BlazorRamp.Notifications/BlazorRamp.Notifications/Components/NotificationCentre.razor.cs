@@ -47,7 +47,6 @@ public partial class NotificationCentre : IAsyncDisposable
     private string _closeText           = GlobalValues.Notification_Centre_Close_Text;
     private string _noNotificationsText = GlobalValues.Notification_Centre_No_Notifications_Text;
     private string _closeButtonID       = Guid.NewGuid().ToString();
-    private string _headingTextID = Guid.NewGuid().ToString();
     private bool _removeAllCalled = false;
 
     private CentreShortcut _centreShortcut = GlobalValues.Centre_Default_Shortcut_Model;

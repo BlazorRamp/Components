@@ -29,7 +29,6 @@ interface RegisteredService {
 
 type NotificationFilter = "Active" | "Deleted" | "All";
 
-const CENTRE_HEADING_ID = "blazor-ramp-notification-centre-heading";
 const TRIGGER_ICON_SELECTOR = ".br-notification-trigger__icon";
 const RING_CLASS = "br-notification-trigger__icon--ring";
 const SESSION_STORAGE_KEY = "br-notifications";
@@ -201,7 +200,7 @@ const addNotificationItems = (notificationItems: NotificationItem[]): boolean =>
     if (false === addNotificationItemsToMemory(notificationItems)) return false;
    
     saveAndNotifyServices();
-    ringNotificationTrigger()
+    ringNotificationTrigger();
 
     return true;
 };
@@ -320,8 +319,9 @@ const showNotificationCentre = (dialogElementId: string): void => {
 
     if (dialogElement) {
         dialogElement.showModal();
-        const heading = dialogElement.querySelector<HTMLElement>("#" + CENTRE_HEADING_ID);
-        heading?.focus();
+
+        const heading = dialogElement.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6");
+        if (heading) heading.focus();
     }
 
     refreshActiveDisplayTimes();

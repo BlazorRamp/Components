@@ -52,7 +52,7 @@ Welcome to your new app.
         var notification = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
         counter++;
         var notification2 = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
-
+        counter++;
         await _notificationService.InitialiseSession("paul", [notification, notification2]);
 
     }
@@ -62,7 +62,7 @@ Welcome to your new app.
         var notification = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
         counter++;
         var notification2 = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
-
+        counter++;
         await _notificationService.AddNotificationItems([notification, notification2]);
     }
 
