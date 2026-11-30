@@ -16,6 +16,7 @@ Welcome to your new app.
 <button @onclick="Test">Test</button>
 <button @onclick="StartTimer">Start Timer</button>
 <button @onclick="Init">Init</button>
+<button @onclick="BulkAdd">Bulk add</button>
 @code {
 
     private string _location = "Server";
@@ -53,7 +54,16 @@ Welcome to your new app.
         var notification2 = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
 
         await _notificationService.InitialiseSession("paul", [notification, notification2]);
-        
+
+    }
+
+    public async Task BulkAdd()
+    {
+        var notification = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
+        counter++;
+        var notification2 = new NotificationItem { Title = $"Test Message {counter}; ", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
+
+        await _notificationService.AddNotificationItems([notification, notification2]);
     }
 
     protected override void OnInitialized()

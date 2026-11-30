@@ -26,7 +26,7 @@ public partial class NotificationCentre : IAsyncDisposable
     /// <summary>
     /// Gets or sets the keyboard shortcut that opens the notification centre. It must be a single letter or digit combined with at least one of
     /// Alt, Ctrl or Meta, so that it isn't a character key shortcut under WCAG 2.1.4. If it is <see langword="null"/> or not valid,
-    /// it is ignored and the previous shortcut stays in place. Defaults to Alt+Z (Option+Z on macOS).
+    /// it is ignored and the previous shortcut stays in place. Defaults to Alt+A (Option+A on macOS).
     /// </summary>
     [Parameter] public CentreShortcut CentreShortcut { get; set; } = GlobalValues.Centre_Default_Shortcut_Model;
 
@@ -63,10 +63,8 @@ public partial class NotificationCentre : IAsyncDisposable
         _closeText           = String.IsNullOrWhiteSpace(CloseText)           ? GlobalValues.Notification_Centre_Close_Text            : CloseText.Trim();
         _noNotificationsText = String.IsNullOrWhiteSpace(NoNotificationsText) ? GlobalValues.Notification_Centre_No_Notifications_Text : NoNotificationsText.Trim();
 
-        if (CentreShortcut is not null && CentreShortcut.IsValid())
-        {
-            _centreShortcut = CentreShortcut with { Key = CentreShortcut.Key, Shift = CentreShortcut.Shift, Alt = CentreShortcut.Alt, Meta = CentreShortcut.Meta };
-        }
+        if (CentreShortcut is not null && CentreShortcut.IsValid()) _centreShortcut = CentreShortcut;
+
 
     }
     protected override Task OnInitializedAsync()
@@ -116,7 +114,7 @@ public partial class NotificationCentre : IAsyncDisposable
         
         _removeAllCalled = true;
         
-        await LiveRegionService.MakeAnnouncement(new Announcement(_removedAllText, AnnouncementType.Info, $"{_removeAllText} button", LiveRegionType.Assertive), false);
+        await LiveRegionService.MakeAnnouncement(new Announcement(_removedAllText, AnnouncementType.Info, $"{_removeAllText} button", LiveRegionType.Polite), false);
         await NotificationService.RemoveNotifications();
       
         

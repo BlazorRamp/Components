@@ -55,6 +55,14 @@
         font-family: var(--br-comp-notification-centre-area-header-font-family);
         color: var(--br-comp-notification-centre-area-header-text);
         background-color: var(--br-comp-notification-centre-area-header-background);
+
+        &:focus-visible {
+            border:none;
+            outline-offset: var(--br-comp-notification-centre-outline-offset);
+            outline-style: var(--br-comp-notification-centre-outline-style);
+            outline-width: var(--br-comp-notification-centre-outline-width);
+            outline-color: var(--br-comp-notification-centre-outline-colour);
+        }
     }
 
     &__dialog-actions {

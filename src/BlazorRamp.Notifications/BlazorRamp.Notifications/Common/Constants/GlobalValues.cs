@@ -37,6 +37,7 @@ internal class GlobalValues
     public const string Blazor_Ramp_ID = "blazor-ramp";
 
     public const string Notification_Centre_Dialog_ID = $"{Blazor_Ramp_ID}-notification-centre";
+    public const string Notification_Centre_Dialog_Heading_ID = $"{Blazor_Ramp_ID}-notification-centre-heading";
 
     public const string Notification_Trigger_Name     = $"{Blazor_Ramp_ID}-notification-centre-trigger";
 
@@ -50,7 +51,7 @@ internal class GlobalValues
     public const string Notification_Centre_No_Notifications_Text = "No notifications";
 
     public const string Notification_Item_New_Default_Text = "New notification";
-
+    public const string Notification_Item_Bulk_New_Default_Text = "New notifications";
     public const string Notification_Trigger_Text = "Notifications {count}";
     public const string Notification_Trigger_Popup_Text = "Open dialog";
 

@@ -1,8 +1,8 @@
 ﻿
-<dialog id="@GlobalValues.Notification_Centre_Dialog_ID" aria-labelledby="@_headingTextID" class="@GlobalValues.Notification_Centre_Class" autofocus tabindex="-1" >
+<dialog id="@GlobalValues.Notification_Centre_Dialog_ID" aria-labelledby="@_headingTextID" class="@GlobalValues.Notification_Centre_Class" >
 
     <div class="@GlobalValues.Notification_Centre_Content_Area_Class">
-        <h2 id="@_headingTextID" class="@GlobalValues.Notification_Centre_Header_Class">
+        <h2 id="@GlobalValues.Notification_Centre_Dialog_Heading_ID" class="@GlobalValues.Notification_Centre_Header_Class" tabindex="-1">
             @_headingText
         </h2>
         @if (_notificationItems.Count > 0)

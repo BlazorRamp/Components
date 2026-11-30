@@ -7,7 +7,7 @@ public interface INotificationService
 {
 
     Task AddNotificationItem(NotificationItem notificationItem, string announcementText);
-    Task AddNotificationItems(NotificationItem[] notificationItems);
+    Task AddNotificationItems(NotificationItem[] notificationItems, string announcmentText = GlobalValues.Notification_Item_Bulk_New_Default_Text);
 
     Task<NotificationItem[]> GetNotifications(NotificationFilter filter = NotificationFilter.Active);
 
