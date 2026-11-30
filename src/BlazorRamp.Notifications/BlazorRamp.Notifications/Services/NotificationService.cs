@@ -5,6 +5,7 @@ using BlazorRamp.Notifications.Common.Constants;
 using BlazorRamp.Notifications.Common.Extensions;
 using BlazorRamp.Notifications.Common.Models;
 using Microsoft.JSInterop;
+using static System.Net.WebRequestMethods;
 
 namespace BlazorRamp.Notifications.Services;
 
@@ -75,6 +76,14 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         var module = await GetModuleAsync();
         return await module.InvokeAsync<NotificationItem[]>(GlobalValues.JS_Get_All_Notifications_Func, filter.ToString());
     }
+
+    public async Task<int> GetActiveNotificationCount()
+    {
+        var module = await GetModuleAsync();
+        return await module.InvokeAsync<int>(GlobalValues.JS_Get_Active_Notification_Count_Func);
+    }
+
+
 
     public async Task AddNotificationItems(NotificationItem[] notificationItems, string announcementText = GlobalValues.Notification_Item_Bulk_New_Default_Text)
     {

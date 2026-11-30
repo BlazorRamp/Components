@@ -126,6 +126,11 @@ const getAllNotifications = (filter: NotificationFilter = "Active"): Notificatio
     return filtered.sort((firstItem, secondItem) => Date.parse(secondItem.createdAt) - Date.parse(firstItem.createdAt));
 }
 
+const getActiveNotificationCount = (): number => {
+
+    return _notificationItems.filter(item => !item.isDeleted).length;
+};
+
 const saveNotificationsToSessionStorage = (): void => {
 
     if (!_userStoreKey) return;
@@ -377,5 +382,5 @@ restoreStoreFromSessionStorage();//Needed incase we have items and user does a p
 export {
     registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, 
     initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems,
-    getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut
+    getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount
 };

@@ -77,6 +77,9 @@ const getAllNotifications = (filter = "Active") => {
     const filtered = _notificationItems.filter(item => filter === "All" ? true : filter === "Deleted" ? item.isDeleted : !item.isDeleted);
     return filtered.sort((firstItem, secondItem) => Date.parse(secondItem.createdAt) - Date.parse(firstItem.createdAt));
 };
+const getActiveNotificationCount = () => {
+    return _notificationItems.filter(item => !item.isDeleted).length;
+};
 const saveNotificationsToSessionStorage = () => {
     if (!_userStoreKey)
         return;
@@ -254,5 +257,5 @@ const unregisterNotificationService = (serviceId) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
 };
 restoreStoreFromSessionStorage(); //Needed incase we have items and user does a page refresh.
-export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut };
+export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount };
 //# sourceMappingURL=notifications.js.map

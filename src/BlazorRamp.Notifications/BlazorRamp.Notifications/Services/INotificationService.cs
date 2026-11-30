@@ -18,6 +18,7 @@ public interface INotificationService
     Task CloseNotificationCentre();
     Task ShowNotificationCentre();
 
+    Task<int> GetActiveNotificationCount();
 
     Task InitialiseSession(string userStoreKey = "", NotificationItem[]? notificationItems = null);
 

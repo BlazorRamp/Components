@@ -28,11 +28,13 @@ public partial class NotificationTrigger: IDisposable
         _ariaDescribedText      = String.IsNullOrWhiteSpace(HasPopupText) ? GlobalValues.Notification_Trigger_Popup_Text : HasPopupText.Trim();
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (true == firstRender)
         {
             ((NotificationService)NotificationService).OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
+            _notificationCount = await NotificationService.GetActiveNotificationCount();
+            await InvokeAsync(StateHasChanged);
         }
     }
 

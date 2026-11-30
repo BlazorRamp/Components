@@ -13,24 +13,23 @@ internal class GlobalValues
     //export { registerNotificationService, unregisterNotificationService, initialiseNotificationStore,
     //addNotificationItem, removeNotificationItem, clearNotifications, addNotificationItems, getAllNotifications, clearNotificationStore }
 
-    public const string JS_Module_File_Path              = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
-    public const string JS_Register_Service_Func         = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)
-
-    public const string JS_Register_Centre_Shortcut_Func = "registerCentreShortcut";//(dialogElementId: string, centreShortcut: CentreShortcut):
-
-    public const string JS_Unregister_Service_Func       = "unregisterNotificationService"; // (serviceId: string)
-    public const string JS_Add_Notification_Func         = "addNotificationItem"; //(notificationItem: NotificationItem)
-    public const string JS_Add_Notifications_Func        = "addNotificationItems"; //(notificationItems: NotificationItem[]) returns bool
-    public const string JS_Remove_Notification_Func      = "removeNotificationItem";//(notificationItemId: string)
-    public const string JS_Remove_Notifications_Func     = "removeNotificationItems";
-    public const string JS_Get_All_Notifications_Func    = "getAllNotifications";
-    public const string JS_Clear_Notification_Store      = "clearNotificationStore";
-
-    public const string JS_Show_Notification_Centre      = "showNotificationCentre";
-    public const string JS_Close_Notification_Centre     = "closeNotificationCentre";
-    public const string JS_Initialise_Notification_Store = "initialiseNotificationStore";
-
-    public const string JS_Set_Focus_Func               = "setFocus";//elementId
+    public const string JS_Module_File_Path                   = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
+    public const string JS_Register_Service_Func              = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)
+                                                              
+    public const string JS_Register_Centre_Shortcut_Func      = "registerCentreShortcut";//(dialogElementId: string, centreShortcut: CentreShortcut):
+                                                              
+    public const string JS_Unregister_Service_Func            = "unregisterNotificationService"; // (serviceId: string)
+    public const string JS_Add_Notification_Func              = "addNotificationItem"; //(notificationItem: NotificationItem)
+    public const string JS_Add_Notifications_Func             = "addNotificationItems"; //(notificationItems: NotificationItem[]) returns bool
+    public const string JS_Remove_Notification_Func           = "removeNotificationItem";//(notificationItemId: string)
+    public const string JS_Remove_Notifications_Func          = "removeNotificationItems";
+    public const string JS_Get_All_Notifications_Func         = "getAllNotifications";
+    public const string JS_Get_Active_Notification_Count_Func = "getActiveNotificationCount";
+    public const string JS_Clear_Notification_Store           = "clearNotificationStore";
+    public const string JS_Show_Notification_Centre           = "showNotificationCentre";
+    public const string JS_Close_Notification_Centre          = "closeNotificationCentre";
+    public const string JS_Initialise_Notification_Store      = "initialiseNotificationStore";
+    public const string JS_Set_Focus_Func                     = "setFocus";//elementId
 
     public const string JS_Set_Centre_Shortcut_Func = "setCentreShortcut";
 
