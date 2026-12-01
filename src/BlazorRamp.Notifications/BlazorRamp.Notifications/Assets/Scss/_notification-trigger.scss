@@ -18,7 +18,7 @@
     border: none;
     border-radius: var(--br-comp-notification-trigger-button-border-radius);
     cursor: pointer;
-
+    padding: 0;
 
     &:active {
         transform: scale(var(--br-comp-notification-trigger-button-state-active-scale));
@@ -37,6 +37,11 @@
         background-color: var(--br-comp-notification-trigger-button-state-hover);
     }
 
+    &__icon-area {
+        position: relative;
+        aspect-ratio: 1/1;
+        height: 2em;
+    }
 
     &__icon {
         aspect-ratio: 1/1;
@@ -66,8 +71,8 @@
         font-weight: bold;
         width: 2em;
         position: absolute;
-        left: 1.75em;
-        top: 0.5em;
+        left: 38%;
+        top: 5%;
         forced-color-adjust: none;
     }
 }

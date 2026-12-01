@@ -18,7 +18,7 @@ public static class ServiceCollectionExtensions
     /// <returns>
     /// The same <see cref="IServiceCollection"/> instance so that additional calls can be chained.
     /// </returns>
-    public static IServiceCollection AddBlazorRampNotifications(this IServiceCollection services)
+    public static IServiceCollection AddBlazorRampNotificationsService(this IServiceCollection services)
     {
         services.AddScoped<INotificationService, NotificationService> ();
 

@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
-builder.Services.AddBlazorRampNotifications();
+builder.Services.AddBlazorRampNotificationsService();
 builder.Services.AddBlazorRampCore();
 
 var app = builder.Build();

@@ -27,6 +27,11 @@ public partial class NotificationTrigger: IDisposable
     /// </summary>
     [Parameter] public string HasPopupText { get; set; } = GlobalValues.Notification_Trigger_Popup_Text;
 
+    /// <summary>
+    /// Gets or sets additional attributes that will be applied to the component.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
     [Inject] private INotificationService NotificationService { get; set; } = default!;
 
     private bool _disposed = false;
