@@ -66,6 +66,20 @@ public interface INotificationService
     Task RemoveNotifications();
 
     /// <summary>
+    /// Permanently discards the entries kept for notifications the user has removed, and returns their IDs so that they can be
+    /// passed to your server.
+    /// </summary>
+    /// <returns>The <see cref="NotificationItem.ID"/> of each notification that was discarded.</returns>
+    /// <remarks>
+    /// Once this method returns, the IDs are no longer held, so keep them until your server has confirmed it has them. Make sure
+    /// the server stops supplying those notifications, because one that is supplied again, for example to
+    /// <see cref="InitialiseSession"/>, is added as new.
+    /// </remarks>
+    Task<string[]> PurgeRemovedNotifications();
+
+
+
+    /// <summary>
     /// Closes the <see cref="Components.NotificationCentre"/>.
     /// </summary>
     Task CloseNotificationCentre();

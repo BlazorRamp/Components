@@ -175,6 +175,14 @@ const clearNotificationStore = () => {
     }
     sendNotificationsToServices();
 };
+const purgeRemovedNotificationItems = () => {
+    const removedIds = _notificationItems.filter(item => item.isDeleted).map(item => item.id);
+    if (removedIds.length === 0)
+        return removedIds;
+    _notificationItems = _notificationItems.filter(item => !item.isDeleted);
+    saveNotificationsToSessionStorage();
+    return removedIds;
+};
 const setUserStoreKey = (userStoreKey) => {
     if (!userStoreKey || userStoreKey === _userStoreKey)
         return false;
@@ -257,5 +265,5 @@ const unregisterNotificationService = (serviceId) => {
     _registeredServices = _registeredServices.filter(registeredService => registeredService.serviceId !== serviceId);
 };
 restoreStoreFromSessionStorage(); //Needed incase we have items and user does a page refresh.
-export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount };
+export { registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems, getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount, purgeRemovedNotificationItems };
 //# sourceMappingURL=notifications.js.map

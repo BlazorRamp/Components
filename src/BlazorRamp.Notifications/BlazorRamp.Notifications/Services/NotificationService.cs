@@ -125,6 +125,13 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);
     }
 
+    public async Task<string[]> PurgeRemovedNotifications()
+    {
+        var module = await GetModuleAsync();
+        return await module.InvokeAsync<string[]>(GlobalValues.JS_Purge_Revmoed_Notifications_Func);
+    }
+
+
     public async Task CloseNotificationCentre()
     {
         var module = await GetModuleAsync();

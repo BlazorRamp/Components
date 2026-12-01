@@ -264,6 +264,18 @@ const clearNotificationStore = (): void => {
     sendNotificationsToServices();
 };
 
+const purgeRemovedNotificationItems = (): string[] => {
+
+    const removedIds = _notificationItems.filter(item => item.isDeleted).map(item => item.id);
+
+    if (removedIds.length === 0) return removedIds;
+
+    _notificationItems = _notificationItems.filter(item => !item.isDeleted);
+    saveNotificationsToSessionStorage();
+
+    return removedIds;
+};
+
 const setUserStoreKey = (userStoreKey: string): boolean => {
 
     if (!userStoreKey || userStoreKey === _userStoreKey) return false;
@@ -382,5 +394,6 @@ restoreStoreFromSessionStorage();//Needed incase we have items and user does a p
 export {
     registerNotificationService, unregisterNotificationService, showNotificationCentre, closeNotificationCentre, 
     initialiseNotificationStore, addNotificationItem, removeNotificationItem, removeNotificationItems, addNotificationItems,
-    getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount
+    getAllNotifications, clearNotificationStore, setFocus, registerCentreShortcut, setCentreShortcut, getActiveNotificationCount,
+    purgeRemovedNotificationItems
 };

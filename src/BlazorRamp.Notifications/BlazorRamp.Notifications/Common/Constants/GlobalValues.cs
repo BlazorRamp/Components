@@ -23,6 +23,7 @@ internal class GlobalValues
     public const string JS_Add_Notifications_Func             = "addNotificationItems"; //(notificationItems: NotificationItem[]) returns bool
     public const string JS_Remove_Notification_Func           = "removeNotificationItem";//(notificationItemId: string)
     public const string JS_Remove_Notifications_Func          = "removeNotificationItems";
+    public const string JS_Purge_Revmoed_Notifications_Func  = "purgeRemovedNotificationItems";
     public const string JS_Get_All_Notifications_Func         = "getAllNotifications";
     public const string JS_Get_Active_Notification_Count_Func = "getActiveNotificationCount";
     public const string JS_Clear_Notification_Store           = "clearNotificationStore";
