@@ -2,7 +2,6 @@
 
 .br-notification-trigger {
     appearance: none;
-    position: relative;
     box-sizing: border-box;
     display: flex;
     justify-content: start;
@@ -13,12 +12,12 @@
     font-size: var(--br-comp-notification-trigger-button-font-size);
     font-weight: var(--br-comp-notification-trigger-button-font-weight);
     line-height: var(--br-comp-notification-trigger-button-line-height);
-    position: relative;
-    aspect-ratio: 1/1;
     border: none;
     border-radius: var(--br-comp-notification-trigger-button-border-radius);
     cursor: pointer;
     padding: 0;
+    white-space: normal;
+    padding: var(--br-unit-space-2);
 
     &:active {
         transform: scale(var(--br-comp-notification-trigger-button-state-active-scale));
@@ -35,6 +34,18 @@
 
     &:hover {
         background-color: var(--br-comp-notification-trigger-button-state-hover);
+    }
+
+    &--text-inline-end {
+        flex-direction: row;
+        gap: var(--br-unit-space-2) calc(var(--br-unit-space-2) * 1.5);
+        padding-inline: var(--br-unit-space-3)
+    }
+
+    &--text-block-end {
+        flex-direction: column;
+        padding-inline: var(--br-unit-space-4);
+        padding-block: 0;
     }
 
     &__icon-area {
@@ -74,6 +85,9 @@
         left: 38%;
         top: 5%;
         forced-color-adjust: none;
+    }
+
+    &__text {
     }
 }
 @keyframes br-notification-ring {

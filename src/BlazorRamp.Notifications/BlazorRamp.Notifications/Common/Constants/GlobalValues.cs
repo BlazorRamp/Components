@@ -51,7 +51,9 @@ internal class GlobalValues
 
     public const string Notification_Item_New_Default_Text = "New notification";
     public const string Notification_Item_Bulk_New_Default_Text = "New notifications";
-    public const string Notification_Trigger_Text = "Notifications {count}";
+    public const string Notification_Trigger_Aria_Label_Text = "Notifications {count}";
+
+    public const string Notification_Trigger_Text = "Notifications";
     public const string Notification_Trigger_Popup_Text = "Open dialog";
 
     public const string Notification_Centre_Class              = "br-notification-centre";
@@ -86,11 +88,12 @@ internal class GlobalValues
 
     public const string Notification_Trigger_Icon_Area_Class = $"{Notification_Trigger_Class}__icon-area";
     public const string Notification_Trigger_Icon_Class = $"{Notification_Trigger_Class}__icon";
-
     public const string Notification_Trigger_Counter_Class = $"{Notification_Trigger_Class}__counter";
 
+    public const string Notification_Trigger_Text_Class = $"{Notification_Trigger_Class}__text";
 
-
+    public const string Notification_Trigger_Text_Inline_Modifier = $"{Notification_Trigger_Class}--text-inline-end";
+    public const string Notification_Trigger_Text_Block_Modifier = $"{Notification_Trigger_Class}--text-block-end";
     public static readonly CentreShortcut Centre_Default_Shortcut_Model = new(Key: "a", Alt: true, Ctrl: false, Shift: false, Meta: false);
 
 }

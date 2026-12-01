@@ -15,17 +15,22 @@ namespace BlazorRamp.Notifications.Components;
 /// </remarks>
 public partial class NotificationTrigger: IDisposable
 {
+    [Parameter] public string TriggerText { get; set; } = GlobalValues.Notification_Trigger_Text;
+
     /// <summary>
     /// Gets or sets the accessible name of the button. <c>{count}</c> is replaced with the number of notifications. If it is
     /// <see langword="null"/>, empty or whitespace, the default text is used.
     /// </summary>
-    [Parameter] public string AriaLabelText { get; set; } = GlobalValues.Notification_Trigger_Text;
+    [Parameter] public string AriaLabelText { get; set; } = GlobalValues.Notification_Trigger_Aria_Label_Text;
  
     /// <summary>
     /// Gets or sets the hint read after the button's name to tell screen reader users that it opens a dialog. If it is
     /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// This was added due to a Narrator bug with the aria-haspopup="dialog" attribute
     /// </summary>
     [Parameter] public string HasPopupText { get; set; } = GlobalValues.Notification_Trigger_Popup_Text;
+
+    [Parameter] public NotificationTriggerTextPosition TextPosition { get; set; } = NotificationTriggerTextPosition.None;
 
     /// <summary>
     /// Gets or sets additional attributes that will be applied to the component.
@@ -37,9 +42,10 @@ public partial class NotificationTrigger: IDisposable
     private bool _disposed = false;
     private int  _notificationCount = 0;
 
-    private string _ariaLabelTemplateText = GlobalValues.Notification_Trigger_Text;
+    private string _ariaLabelTemplateText = GlobalValues.Notification_Trigger_Aria_Label_Text;
     private string _ariaLabelText        = GlobalValues.Notification_Trigger_Text;
     private string _ariaDescribedText    = GlobalValues.Notification_Trigger_Popup_Text;
+    private string _triggerText          = GlobalValues.Notification_Trigger_Text;
 
     private string _describedByID = Guid.NewGuid().ToString();
 
@@ -48,9 +54,10 @@ public partial class NotificationTrigger: IDisposable
     /// </summary>
     protected override void OnParametersSet()
     {
-        _ariaLabelTemplateText  = String.IsNullOrWhiteSpace(AriaLabelText) ? GlobalValues.Notification_Trigger_Text : AriaLabelText.Trim();
+        _ariaLabelTemplateText  = String.IsNullOrWhiteSpace(AriaLabelText) ? GlobalValues.Notification_Trigger_Aria_Label_Text : AriaLabelText.Trim();
         _ariaLabelText          = _ariaLabelTemplateText.Replace("{count}", _notificationCount.ToString());
         _ariaDescribedText      = String.IsNullOrWhiteSpace(HasPopupText) ? GlobalValues.Notification_Trigger_Popup_Text : HasPopupText.Trim();
+        _triggerText            = String.IsNullOrWhiteSpace(TriggerText) ? GlobalValues.Notification_Trigger_Text : TriggerText.Trim();
     }
 
     /// <summary>
@@ -64,6 +71,7 @@ public partial class NotificationTrigger: IDisposable
         {
             ((NotificationService)NotificationService).OnNotificationsChanged += NotificationCentre_OnNotificationsChanged;
             _notificationCount = await NotificationService.GetActiveNotificationCount();
+            _ariaLabelText = _ariaLabelTemplateText.Replace("{count}", _notificationCount.ToString());
             await InvokeAsync(StateHasChanged);
         }
     }
@@ -87,6 +95,29 @@ public partial class NotificationTrigger: IDisposable
     private async Task ShowNotificaitonCentre()
 
         => await ((NotificationService)NotificationService).ShowNotificationCentre();
+
+
+
+    private string GetTriggerClasses(NotificationTriggerTextPosition textPosition)
+    {
+        var classes = GlobalValues.Notification_Trigger_Class;
+
+        if (textPosition == NotificationTriggerTextPosition.InlineEnd)
+        {
+            classes += " " + GlobalValues.Notification_Trigger_Text_Inline_Modifier;
+        }
+        else if (textPosition == NotificationTriggerTextPosition.BlockEnd)
+        {
+            classes += " " + GlobalValues.Notification_Trigger_Text_Block_Modifier;
+        }
+           
+
+        if (AdditionalAttributes?.TryGetValue("class", out var extra) == true && extra is string extraClasses && !String.IsNullOrWhiteSpace(extraClasses)) classes += " " + extraClasses.Trim();
+ 
+        return classes;
+    }
+
+
 
     /// <summary>
     /// Stops listening for changes to the notifications. Any exception is ignored.

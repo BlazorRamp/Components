@@ -1,5 +1,5 @@
 ﻿
-<button @attributes="AdditionalAttributes" class="@GlobalValues.Notification_Trigger_Class" type="button" @onclick="ShowNotificaitonCentre" aria-label="@_ariaLabelText" aria-describedby="@_describedByID">
+<button @attributes="AdditionalAttributes" class="@GetTriggerClasses(TextPosition)" type="button" @onclick="ShowNotificaitonCentre" aria-label="@_ariaLabelText" aria-describedby="@_describedByID">
     <span class="@GlobalValues.Notification_Trigger_Icon_Area_Class">
         <span class="@GlobalValues.Notification_Trigger_Icon_Class" data-br-notification-count="@_notificationCount" aria-hidden="true"></span>
         @if (_notificationCount > 0)
@@ -7,6 +7,10 @@
             <span class="@GlobalValues.Notification_Trigger_Counter_Class" aria-hidden="true">@_notificationCount</span>
         }
     </span>
+    @if(TextPosition != NotificationTriggerTextPosition.None)
+    {
+        <span aria-hidden="true">@_triggerText</span>
+    }
     <span id="@_describedByID" hidden>@_ariaDescribedText</span>
 </button>
 

@@ -7,8 +7,12 @@
 
     <main>
         <div class="top-row px-4">
-            <NotificationTrigger @rendermode="InteractiveAuto"></NotificationTrigger>
+            <NotificationTrigger @rendermode="InteractiveAuto" TextPosition="NotificationTriggerTextPosition.BlockEnd"></NotificationTrigger>
+            <NotificationTrigger @rendermode="InteractiveAuto" TextPosition="NotificationTriggerTextPosition.None"></NotificationTrigger>
+
+            <NotificationTrigger @rendermode="InteractiveAuto" TextPosition="NotificationTriggerTextPosition.InlineEnd"></NotificationTrigger>
             <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+
         </div>
 
         <article class="content px-4">

@@ -31,3 +31,11 @@ public enum NotificationFilter : int
     /// </summary>
     All = 2
 }
+
+
+public enum NotificationTriggerTextPosition : int
+{
+    None = 0,
+    InlineEnd = 1,
+    BlockEnd = 2
+}
