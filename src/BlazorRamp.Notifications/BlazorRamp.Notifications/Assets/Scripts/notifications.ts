@@ -264,16 +264,15 @@ const clearNotificationStore = (): void => {
     sendNotificationsToServices();
 };
 
-const purgeRemovedNotificationItems = (): string[] => {
+const purgeRemovedNotificationItems = (notificationItemIds: string[]): void => {
 
-    const removedIds = _notificationItems.filter(item => item.isDeleted).map(item => item.id);
+    const idsToPurge = new Set(notificationItemIds);
+    const countBefore = _notificationItems.length;
 
-    if (removedIds.length === 0) return removedIds;
+    // Only removed items are discarded, so an active notification can never be lost by passing its ID.
+    _notificationItems = _notificationItems.filter(item => !(item.isDeleted && idsToPurge.has(item.id)));
 
-    _notificationItems = _notificationItems.filter(item => !item.isDeleted);
-    saveNotificationsToSessionStorage();
-
-    return removedIds;
+    if (_notificationItems.length !== countBefore) saveNotificationsToSessionStorage();
 };
 
 const setUserStoreKey = (userStoreKey: string): boolean => {

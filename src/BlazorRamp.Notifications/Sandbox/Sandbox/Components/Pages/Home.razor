@@ -69,7 +69,9 @@ Welcome to your new app.
 
     public async Task PurgeRemoved()
     {
-        var purgedIDs = await _notificationService.PurgeRemovedNotifications();
+        var removed = await _notificationService.GetNotifications(NotificationFilter.Deleted);
+        var ids = removed.Select(item => item.ID).ToArray();
+        await _notificationService.PurgeRemovedNotifications(ids);
     }
 
     protected override void OnInitialized()

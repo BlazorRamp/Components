@@ -125,12 +125,13 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);
     }
 
-    public async Task<string[]> PurgeRemovedNotifications()
+    public async Task PurgeRemovedNotifications(string[] notificationItemIDs)
     {
         var module = await GetModuleAsync();
-        return await module.InvokeAsync<string[]>(GlobalValues.JS_Purge_Revmoed_Notifications_Func);
-    }
 
+        // Cast to object so the array is passed as one argument, not expanded into one argument per ID.
+        await module.InvokeVoidAsync(GlobalValues.JS_Purge_Removed_Notifications_Func, (object)notificationItemIDs);
+    }
 
     public async Task CloseNotificationCentre()
     {
