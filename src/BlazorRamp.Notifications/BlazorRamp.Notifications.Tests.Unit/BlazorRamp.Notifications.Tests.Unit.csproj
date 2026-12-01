@@ -6,9 +6,13 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
 	  <AssemblyOriginatorKeyFile>..\..\..\assets\BlazorRampKey.snk</AssemblyOriginatorKeyFile>
+	  <SignAssembly>True</SignAssembly>
   </PropertyGroup>
 
   <ItemGroup>
+
+
+	  <PackageReference Include="bunit" Version="2.15.2" />
 
 
 	  <PackageReference Include="FluentAssertions" Version="8.11.0" />
@@ -32,6 +36,9 @@
   </ItemGroup>
   <ItemGroup>
 	  <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Common\Models\" />
   </ItemGroup>
 
 </Project>

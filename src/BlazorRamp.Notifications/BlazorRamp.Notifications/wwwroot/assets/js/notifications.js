@@ -6,7 +6,7 @@ var NotificationType;
 const TRIGGER_ICON_SELECTOR = ".br-notification-trigger__icon";
 const RING_CLASS = "br-notification-trigger__icon--ring";
 const SESSION_STORAGE_KEY = "br-notifications";
-const MAX_NOTIFICATIONS = 99;
+const MAX_NOTIFICATIONS = 999;
 const LOCALE = navigator.language || "en-GB";
 let _userStoreKey = ""; // empty means memory only, nothing is saved to session storage
 let _notificationItems = [];

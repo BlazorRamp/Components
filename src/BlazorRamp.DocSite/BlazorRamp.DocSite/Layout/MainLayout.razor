@@ -24,20 +24,21 @@
         </a>
 </span>
 
+   
 
     <a id="github-repo" href="@GlobalValues.Web_Site_Path_GitHub_Repo" target="_blank" class="@(_isSplashScreen ? "splash-screen" : null)">
         <span aria-hidden="true"></span>
         <span>GitHub</span>
         <span class="br-visually-hidden">opens in a new window</span>
-    </a>
+    </a> 
+    
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd" style="border-radius:var(--br-unit-radius-4);padding-block:6px;padding-block-end:8px;" />
+    
     <button id="theme-toggler" type="button" aria-checked="@_checked.ToString().ToLower()" @onclick="ToggleTheme" role="switch" class="@(_isSplashScreen ? "splash-screen" : null)">
         <span aria-hidden="true" class="@(_isSplashScreen ? "splash-screen" : null)"></span>
         <span class="br-visually-hidden">Dark</span>
         <span>Theme</span>
     </button>
-    <Tooltip TooltipText="Notifications" TooltipID="paul">
-        <NotificationTrigger />
-    </Tooltip>
 
     
     <button id="menu-toggler" type="button" aria-expanded="true" aria-controls="@GlobalValues.Main_Navigation_ID" @ref="MenuButtonRef" class="@(_isSplashScreen ? "splash-screen" : null)">
