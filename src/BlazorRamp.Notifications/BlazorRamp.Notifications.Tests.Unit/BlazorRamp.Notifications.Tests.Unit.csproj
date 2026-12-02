@@ -37,8 +37,5 @@
   <ItemGroup>
 	  <Using Include="Xunit" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Common\Models\" />
-  </ItemGroup>
 
 </Project>
