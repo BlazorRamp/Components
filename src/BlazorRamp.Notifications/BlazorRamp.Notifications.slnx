@@ -6,7 +6,11 @@
     <Project Path="Sandbox/Sandbox.Client/Sandbox.Client.csproj" Id="f86dd513-3fbf-4791-8060-e7f1f6889510" />
     <Project Path="Sandbox/Sandbox/Sandbox.csproj" Id="e6819d2c-892e-4250-a295-34341e6eac37" />
   </Folder>
-  <Folder Name="/03 - Tests/">
+  <Folder Name="/03 - Tests/" />
+  <Folder Name="/03 - Tests/01 - Unit/">
     <Project Path="BlazorRamp.Notifications.Tests.Unit/BlazorRamp.Notifications.Tests.Unit.csproj" />
+  </Folder>
+  <Folder Name="/03 - Tests/02 - Integration/">
+    <Project Path="BlazorRamp.Notifications.Tests.Integration/BlazorRamp.Notifications.Tests.Integration.csproj" Id="2eb4c1d1-4a64-49ce-b1d8-88387f6a233b" />
   </Folder>
 </Solution>
