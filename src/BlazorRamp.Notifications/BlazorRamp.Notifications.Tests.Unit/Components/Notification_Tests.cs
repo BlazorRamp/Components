@@ -16,7 +16,7 @@ public class Notification_Tests
 
     public static NotificationItem _notification = new NotificationItem 
                                              { ActionFocusID="123", ActionText="View the full messagec", ActionUrl="/message", Category=NotificationType.Info, Title="Todo Task",
-                                               DisplayTime = "now" , ID = "123", IsDeleted=false, Message="You have recieved a new task, go look at the details"
+                                               DisplayTime = "Now" , ID = "123", IsDeleted=false, Message="You have recieved a new task, go look at the details"
                                             };
 
     public static (IRenderedComponent<NotificationComponent> Component, BunitJSModuleInterop ModuleInterop) CreateNotificationWithModule(BunitContext context,Action<ComponentParameterCollectionBuilder<NotificationComponent>>? parameters = null)
@@ -154,6 +154,49 @@ public class Notification_Tests
             links.Count().Should().Be(0);
 
         }
+
+        [Fact]
+        public async Task Should_display_title_from_the_notifictions_item()
+        {
+            await using var context = new BunitContext();
+
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification));
+
+            notification.Find($".{GlobalValues.Notification_Item_Title_Class}").TextContent.Should().Be(_notification.Title);
+
+        }
+        [Fact]
+        public async Task Should_display_time_from_the_notifictions_item()
+        {
+            await using var context = new BunitContext();
+
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification));
+
+            notification.Find($".{GlobalValues.Notification_Item_Time_Class}").TextContent.Should().Be(_notification.DisplayTime);
+
+        }
+
+        [Fact]
+        public async Task Should_display_the_message_from_the_notifictions_item()
+        {
+            await using var context = new BunitContext();
+
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification));
+
+            notification.Find($".{GlobalValues.Notification_Item_Content_Class}").TextContent.Should().Be(_notification.Message);
+
+        }
+
+
+
+
+
+
+
+
+
+
+
 
 
     }

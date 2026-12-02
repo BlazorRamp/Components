@@ -1,11 +1,12 @@
 ﻿using BlazorRamp.Notifications.Common.Models;
+using Microsoft.AspNetCore.Components;
 
 namespace BlazorRamp.Notifications.Common.Constants;
 
 internal class GlobalValues
 {
-    //export { registerNotificationService, unregisterNotificationService, initialiseNotificationStore,
-    //addNotificationItem, removeNotificationItem, clearNotifications, addNotificationItems, getAllNotifications, clearNotificationStore }
+    public const string Notification_Item_ID_Exception_Message = "A notification needs an ID, because it is used to stop the same notification being added twice.";
+    public const string Notification_Item_Title_Exception_Message = "A notification needs a title, because it is used in the accessible name of its remove button.";
 
     public const string JS_Module_File_Path                   = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
     public const string JS_Register_Service_Func              = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)

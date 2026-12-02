@@ -18,7 +18,7 @@ public partial class Notification
     /// Gets or sets the notification to show. The <see cref="NotificationCentre"/> always supplies it, but it must be set if the
     /// component is used on its own.
     /// </summary>
-    [Parameter] public NotificationItem? NotificationItem { get; set; }
+    [Parameter] public NotificationItem NotificationItem { get; set; } = default!;
 
     /// <summary>
     /// Gets or sets the accessible name of the remove button. <c>{title}</c> is replaced with the title of the notification. If it
@@ -38,6 +38,7 @@ public partial class Notification
     private string _removeText = GlobalValues.Notification_Item_Remove_Text;
     private string _removedText = GlobalValues.Notification_Item_Removed_Text;
 
+    private string _formattedMessage = String.Empty;
     private bool _removing = false;
 
     /// <summary>
@@ -57,6 +58,8 @@ public partial class Notification
         _removedText    = String.IsNullOrWhiteSpace(RemovedText) ? GlobalValues.Notification_Item_Removed_Text : RemovedText.Trim();
 
         _removeText    = _removeText.Replace("{title}", NotificationItem?.Title ?? "");
+
+        _formattedMessage = String.IsNullOrWhiteSpace(NotificationItem!.Message) ? "" : NotificationItem.Message.Trim().Replace("\r\n", "\n");
 
         _displayActions = (NotificationItem is null || String.IsNullOrWhiteSpace(NotificationItem.ActionText) || String.IsNullOrWhiteSpace(NotificationItem.ActionUrl)) ? false : true;
     }

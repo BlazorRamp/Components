@@ -28,7 +28,7 @@ Welcome to your new app.
              TooltipPosition="TooltipPosition.TopLeft" style="grid-column:1/2;grid-row:1/2;justify-self:start;">
         <button type="button">Top left</button>
     </Tooltip>
-    
+    @* 
     <Tooltip TooltipID="TestTwoID" TooltipText="Tooltip in the top centre cell" TooltipPosition="TooltipPosition.TopCentre" style="grid-column:2/3;grid-row:1/2;justify-self:center;">
         <button type="button" aria-describedby="TestTwoID">Top centre</button>
     </Tooltip>
@@ -60,7 +60,7 @@ Welcome to your new app.
 
     <Tooltip TooltipID="TestEightID" TooltipText="Tooltip in the bottom right cell" TooltipPosition="TooltipPosition.BottomRight" style="grid-column:3/4;grid-row:3/4;justify-self:end;">
         <button type="button" aria-describedby="TestEightID">Bottom right</button>
-    </Tooltip>
+    </Tooltip> *@
 
 </div>
 
@@ -71,5 +71,5 @@ Welcome to your new app.
 and some text after the tooltip
 
 @code{
-    public string topLeftText = "Tooltip in the top left\t cell that has a lot of a antd d tex as I would like to see it wrap to at least two or three lines and then use float to move the icon";
+    public string topLeftText = "Tooltip in the top left\t cell that has a lot of a antd d tex as I would like to see it wrap\r\n\r\n to at least two or three lines and then use float to move the icon";
 }

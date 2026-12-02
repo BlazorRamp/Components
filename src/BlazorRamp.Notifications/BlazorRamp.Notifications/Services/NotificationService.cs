@@ -4,6 +4,7 @@ using BlazorRamp.Core.Services;
 using BlazorRamp.Notifications.Common.Constants;
 using BlazorRamp.Notifications.Common.Extensions;
 using BlazorRamp.Notifications.Common.Models;
+using BlazorRamp.Notifications.Common.Utilities;
 using Microsoft.JSInterop;
 using static System.Net.WebRequestMethods;
 
@@ -87,6 +88,10 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
     public async Task AddNotificationItems(NotificationItem[] notificationItems, string announcementText = GlobalValues.Notification_Item_Bulk_New_Default_Text)
     {
+        ArgumentNullException.ThrowIfNull(notificationItems);
+
+        ValidationUtility.ValidateNotificationItems(notificationItems);
+
         var module = await GetModuleAsync();
 
         var itemsAdded = await module.InvokeAsync<bool>(GlobalValues.JS_Add_Notifications_Func, (object)notificationItems);
@@ -98,6 +103,8 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
     public async Task AddNotificationItem(NotificationItem notificationItem, string announcementText)
     {
+        ValidationUtility.ValidateNotificationItem(notificationItem);
+
         var module = await GetModuleAsync();
 
         var itemAdded = await module.InvokeAsync<bool>(GlobalValues.JS_Add_Notification_Func, notificationItem);
@@ -153,7 +160,10 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
     public async Task InitialiseSession(string userStoreKey = "", NotificationItem[]? notificationItems = null)
     {
+        if (notificationItems is not null) ValidationUtility.ValidateNotificationItems(notificationItems);
+
         var module = await GetModuleAsync();
+
         await module.InvokeVoidAsync(GlobalValues.JS_Initialise_Notification_Store, userStoreKey, notificationItems);
 
     }
