@@ -204,8 +204,6 @@ public  class NotificationTrigger_Tests
                 trigger.Find($".{GlobalValues.Notification_Trigger_Class}").GetAttribute("style").Should().Be("color:red;");
             }
 
-
-
         }
 
 
