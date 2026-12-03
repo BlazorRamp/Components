@@ -1,0 +1,26 @@
+﻿@page "/playwright"
+
+@rendermode @(new InteractiveServerRenderMode(false))
+
+@inject INotificationService _notificationService;
+
+<h1>For Playwright Do Not Remove</h1>
+
+<button @onclick="InitialiseSession">Initialise Session</button>
+<button @onclick="ClearSession">Clear Session</button>
+@code {
+    public async Task InitialiseSession()
+    {
+        var notification = new NotificationItem { Title = "Test Message PW-01.", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
+
+        var notification2 = new NotificationItem { Title = "Test Message PW-02.", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
+
+        await _notificationService.InitialiseSession("paul", [notification, notification2]);
+
+    }
+
+    public async Task ClearSession()
+    {
+        await _notificationService.ClearSession();
+    }
+}

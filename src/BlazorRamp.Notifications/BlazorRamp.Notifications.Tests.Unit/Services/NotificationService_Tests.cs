@@ -1,15 +1,12 @@
-﻿using AngleSharp.Dom;
-using BlazorRamp.Core.Common.Extensions;
+﻿using BlazorRamp.Core.Common.Extensions;
 using BlazorRamp.Notifications.Common.Constants;
 using BlazorRamp.Notifications.Common.Extensions;
 using BlazorRamp.Notifications.Common.Models;
-using BlazorRamp.Notifications.Components;
 using BlazorRamp.Notifications.Services;
 using Bunit;
 using FluentAssertions;
 using FluentAssertions.Execution;
 using Microsoft.Extensions.DependencyInjection;
-using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
 
 namespace BlazorRamp.Notifications.Tests.Unit.Services;
 
@@ -229,5 +226,60 @@ public class NotificationService_Tests
         
         moduleInterop.VerifyInvoke(GlobalValues.JS_Clear_Notification_Store);
     }
+    [Fact]
+    public async Task Should_ask_javascript_to_change_the_centre_shortcut_with_the_new_shortcut()
+    {
+        await using var context = new BunitContext();
 
+        var shortcut = new CentreShortcut("k", Ctrl: true, Shift: true);
+        var (service, moduleInterop) = CreateNotificationService(context);
+
+        moduleInterop.SetupVoid(GlobalValues.JS_Set_Centre_Shortcut_Func, _ => true).SetVoidResult();
+
+        await service.SetCentreShortcut(shortcut);
+
+        var invocation = moduleInterop.VerifyInvoke(GlobalValues.JS_Set_Centre_Shortcut_Func);
+
+        // CentreShortcut is a record, so Be() compares its values and not the instance.
+        invocation.Arguments.Should().ContainSingle().Which.Should().Be(shortcut);
+    }
+
+    [Theory]
+    [InlineData(NotificationFilter.Active, "Active")]
+    [InlineData(NotificationFilter.Deleted, "Deleted")]
+    [InlineData(NotificationFilter.All, "All")]
+    public async Task Should_ask_javascript_for_the_notifications_using_the_name_of_the_filter(NotificationFilter filter, string expectedFilterName)
+    {
+        await using var context = new BunitContext();
+
+        var items = new[] { new NotificationItem { Title = "One" }, new NotificationItem { Title = "Two" } };
+        var (service, moduleInterop) = CreateNotificationService(context);
+
+        moduleInterop.Setup<NotificationItem[]>(GlobalValues.JS_Get_All_Notifications_Func, _ => true).SetResult(items);
+
+        var result = await service.GetNotifications(filter);
+
+        var invocation = moduleInterop.VerifyInvoke(GlobalValues.JS_Get_All_Notifications_Func);
+
+        using (new AssertionScope())
+        {
+            invocation.Arguments.Should().ContainSingle().Which.Should().Be(expectedFilterName);
+            result.Should().BeEquivalentTo(items);
+        }
+    }
+
+    [Fact]
+    public async Task Should_ask_for_the_active_notifications_when_no_filter_is_given()
+    {
+        await using var context = new BunitContext();
+
+        var (service, moduleInterop) = CreateNotificationService(context);
+
+        moduleInterop.Setup<NotificationItem[]>(GlobalValues.JS_Get_All_Notifications_Func, _ => true).SetResult([]);
+
+        await service.GetNotifications();
+
+        moduleInterop.VerifyInvoke(GlobalValues.JS_Get_All_Notifications_Func)
+                     .Arguments.Should().ContainSingle().Which.Should().Be("Active");
+    }
 }

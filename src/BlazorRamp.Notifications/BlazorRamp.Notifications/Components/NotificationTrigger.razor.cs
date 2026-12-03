@@ -15,6 +15,16 @@ namespace BlazorRamp.Notifications.Components;
 /// </remarks>
 public partial class NotificationTrigger: IDisposable
 {
+    /// <summary>
+    /// Gets or sets the visible text shown with the icon. It is only shown when <see cref="TextPosition"/> is not
+    /// <see cref="NotificationTriggerTextPosition.None"/>. If it is <see langword="null"/>, empty or whitespace, the default
+    /// text is used.
+    /// </summary>
+    /// <remarks>
+    /// The visible text is hidden from assistive technology, because the button's accessible name comes from
+    /// <see cref="AriaLabelText"/>. Keep that name containing this text, so that voice control users can say what they see
+    /// (WCAG 2.5.3).
+    /// </remarks>
     [Parameter] public string TriggerText { get; set; } = GlobalValues.Notification_Trigger_Text;
 
     /// <summary>
@@ -30,6 +40,10 @@ public partial class NotificationTrigger: IDisposable
     /// </summary>
     [Parameter] public string HasPopupText { get; set; } = GlobalValues.Notification_Trigger_Popup_Text;
 
+    /// <summary>
+    /// Gets or sets where the visible text is shown in relation to the icon. Defaults to
+    /// <see cref="NotificationTriggerTextPosition.None"/>, which shows the icon only.
+    /// </summary>
     [Parameter] public NotificationTriggerTextPosition TextPosition { get; set; } = NotificationTriggerTextPosition.None;
 
     /// <summary>

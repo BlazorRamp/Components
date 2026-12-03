@@ -1,5 +1,4 @@
 ﻿using BlazorRamp.Notifications.Common.Models;
-using Microsoft.AspNetCore.Components;
 
 namespace BlazorRamp.Notifications.Common.Constants;
 
