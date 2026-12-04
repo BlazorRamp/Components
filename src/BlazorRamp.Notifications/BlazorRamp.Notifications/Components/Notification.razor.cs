@@ -89,7 +89,7 @@ public partial class Notification
     {
         if (mouseEventArgs.CtrlKey || mouseEventArgs.MetaKey || mouseEventArgs.ShiftKey) return;
 
-        await NotificationService.CloseNotificationCentre();
+        //await NotificationService.CloseNotificationCentre();
         
         if (false == String.IsNullOrWhiteSpace(NotificationItem?.ActionFocusID)) await ((NotificationService)NotificationService).SetFocus(NotificationItem.ActionFocusID);
 

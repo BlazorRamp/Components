@@ -224,6 +224,8 @@ const setFocus = (elementId, timeoutMs = 3000) => {
 const showNotificationCentre = (dialogElementId) => {
     const dialogElement = document.getElementById(dialogElementId);
     if (dialogElement) {
+        dialogElement.removeEventListener("click", closeCentreOnLinkClick);
+        dialogElement.addEventListener("click", closeCentreOnLinkClick);
         dialogElement.showModal();
         const heading = dialogElement.querySelector("h1, h2, h3, h4, h5, h6");
         if (heading)
@@ -246,6 +248,16 @@ const restoreStoreFromSessionStorage = () => {
     }
     catch { // Stored data is corrupt or unavailable, start empty.
     }
+};
+// Closing here, during the click, happens before Blazor handles the link. Focus is back on the trigger before the new page
+// renders, so the app can then move focus to its own heading.
+const closeCentreOnLinkClick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)
+        return;
+    const link = event.target.closest("a[href]");
+    if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download"))
+        return;
+    event.currentTarget.close();
 };
 const registerCentreShortcut = (dialogElementId, centreShortcut) => {
     _centreDialogId = dialogElementId;
