@@ -50,20 +50,23 @@ public interface INotificationService
     /// Announces the removal of a notification and then removes it. Focus moves to a neighbouring notification when there is one.
     /// </summary>
     /// <param name="notificationItemID">The <see cref="NotificationItem.ID"/> of the notification to remove.</param>
-    /// <param name="removedText">
+    /// <param name="removedAnnouncementText">
     /// The text announced to screen reader users. If it is <see langword="null"/>, empty or whitespace, the default text is used.
     /// </param>
     /// <remarks>
     /// A removed notification is not deleted outright. Its text is cleared and the entry is kept as a placeholder, so that
     /// adding a notification with the same <see cref="NotificationItem.ID"/> again does not bring it back.
     /// </remarks>
-    Task RemoveNotification(string notificationItemID, string removedText);
+    Task RemoveNotification(string notificationItemID, string removedAnnouncementText);
 
     /// <summary>
     /// Removes every notification. As with <see cref="RemoveNotification"/>, the entries are kept as placeholders. This method
     /// does not make an announcement.
     /// </summary>
-    Task RemoveNotifications();
+    /// <param name="removeAllAnnouncementText">
+    /// The text announced to screen reader users. If it is <see langword="null"/>, empty or whitespace, the default text is used.
+    /// </param>
+    Task RemoveNotifications(string removeAllAnnouncementText);
 
     /// <summary>
     /// Permanently discards the entries kept for notifications the user has removed. Call it once your server has recorded the

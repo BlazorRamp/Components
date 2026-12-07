@@ -156,9 +156,7 @@ public partial class NotificationCentre : IAsyncDisposable
         
         _removeAllCalled = true;
         
-        await LiveRegionService.MakeAnnouncement(new Announcement(_removedAllText, AnnouncementType.Info, $"{_removeAllText} button", LiveRegionType.Polite), false);
-        await NotificationService.RemoveNotifications();
-      
+        await NotificationService.RemoveNotifications(_removedAllText);
         
         _removeAllCalled = false;
     }

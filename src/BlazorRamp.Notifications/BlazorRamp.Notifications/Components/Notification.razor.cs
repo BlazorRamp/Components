@@ -88,9 +88,7 @@ public partial class Notification
     private async Task HandleActionClick(MouseEventArgs mouseEventArgs)
     {
         if (mouseEventArgs.CtrlKey || mouseEventArgs.MetaKey || mouseEventArgs.ShiftKey) return;
-
-        //await NotificationService.CloseNotificationCentre();
-        
+           
         if (false == String.IsNullOrWhiteSpace(NotificationItem?.ActionFocusID)) await ((NotificationService)NotificationService).SetFocus(NotificationItem.ActionFocusID);
 
     }

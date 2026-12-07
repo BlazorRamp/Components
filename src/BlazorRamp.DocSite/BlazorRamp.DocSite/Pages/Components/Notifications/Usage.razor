@@ -1,4 +1,6 @@
-﻿@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Usage}")]
+﻿
+
+@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Usage}")]
 
 <PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Usage</PageTitle>
 
@@ -40,6 +42,9 @@
 
 <GoTo LabelText="Notifications usage page navigation" />
 
+
+<button type="button" @onclick="Test">Add item</button>
+
 <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @LayoutAlignment.JustifyContent(UnitJustifyContent.SpaceBetween) @LayoutAlignment.AlignItems(UnitAlignItems.Centre)">
     <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}")">
         <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-left-arrow-circle-icon)"></span>
@@ -52,3 +57,13 @@
         <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-right-arrow-circle-icon)"></span>
     </a>
 </div>
+
+@code{
+    [Inject] INotificationService NotificationService { get; set; } = default!;
+
+    private async Task Test()
+    {
+        var notificatonItem = new NotificationItem { Title = "New notification", ID = Guid.NewGuid().ToString(), ActionText = "Go look", ActionUrl = "/components/accordion/overview" };
+        await NotificationService.AddNotificationItem(notificatonItem, $"New notification: {notificatonItem.Title}");
+    }
+}

@@ -187,34 +187,10 @@ public class Notification_Tests
 
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
     }
 
     public class ActionLink
     {
-        [Fact]
-        public async Task Should_close_the_notification_centre_when_the_link_is_clicked()
-        {
-            await using var context = new BunitContext();
-
-            var (notification, moduleInterop) = CreateNotificationWithModule(context, p => p.Add(x => x.NotificationItem, _notification));
-
-            await notification.Find("a").ClickAsync();
-
-            moduleInterop.VerifyInvoke(GlobalValues.JS_Close_Notification_Centre).Arguments[0].Should().Be(GlobalValues.Notification_Centre_Dialog_ID);
-        }
-
         [Fact]
         public async Task Should_move_focus_to_the_action_focus_id_when_the_link_is_clicked()
         {
@@ -229,26 +205,6 @@ public class Notification_Tests
             moduleInterop.VerifyInvoke(GlobalValues.JS_Set_Focus_Func).Arguments[0].Should().Be("target-element");
         }
 
-        [Theory]
-        [InlineData(null)]
-        [InlineData("")]
-        [InlineData("   ")]
-        public async Task Should_close_the_centre_but_not_move_focus_when_there_is_no_action_focus_id(string? actionFocusID)
-        {
-            await using var context = new BunitContext();
-
-            var item = _notification with { ActionFocusID = actionFocusID };
-
-            var (notification, moduleInterop) = CreateNotificationWithModule(context, p => p.Add(x => x.NotificationItem, item));
-
-            await notification.Find("a").ClickAsync();
-
-            using (new AssertionScope())
-            {
-                moduleInterop.VerifyInvoke(GlobalValues.JS_Close_Notification_Centre);
-                moduleInterop.VerifyNotInvoke(GlobalValues.JS_Set_Focus_Func);
-            }
-        }
 
         [Theory]
         [InlineData(true, false, false)]
@@ -268,6 +224,23 @@ public class Notification_Tests
                 moduleInterop.VerifyNotInvoke(GlobalValues.JS_Close_Notification_Centre);
                 moduleInterop.VerifyNotInvoke(GlobalValues.JS_Set_Focus_Func);
             }
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("   ")]
+        public async Task Should_not_move_focus_when_there_is_no_action_focus_id(string? actionFocusID)
+        {
+            await using var context = new BunitContext();
+
+            var item = _notification with { ActionFocusID = actionFocusID };
+
+            var (notification, moduleInterop) = CreateNotificationWithModule(context, p => p.Add(x => x.NotificationItem, item));
+
+            await notification.Find("a").ClickAsync();
+
+            moduleInterop.VerifyNotInvoke(GlobalValues.JS_Set_Focus_Func);
         }
     }
 

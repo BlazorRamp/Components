@@ -6,7 +6,6 @@ using BlazorRamp.Notifications.Common.Extensions;
 using BlazorRamp.Notifications.Common.Models;
 using BlazorRamp.Notifications.Common.Utilities;
 using Microsoft.JSInterop;
-using static System.Net.WebRequestMethods;
 
 namespace BlazorRamp.Notifications.Services;
 
@@ -114,19 +113,24 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         if (true == itemAdded) await _liveRegionService.MakeAnnouncement(new Announcement(announcementText, AnnouncementType.Info), true);
     }
 
-    public async Task RemoveNotification(string notificationItemID, string removedText)
+    public async Task RemoveNotification(string notificationItemID, string removedAnnouncementText)
     {
         var module = await GetModuleAsync();
 
-        removedText = String.IsNullOrWhiteSpace(removedText) ? GlobalValues.Notification_Item_Removed_Text : removedText;
+        removedAnnouncementText = String.IsNullOrWhiteSpace(removedAnnouncementText) ? GlobalValues.Notification_Item_Removed_Text : removedAnnouncementText;
 
-        await _liveRegionService.MakeAnnouncement(new Announcement(removedText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
+        await _liveRegionService.MakeAnnouncement(new Announcement(removedAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
         await Task.Delay(450);
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID);
     }
 
-    public async Task RemoveNotifications()
+    public async Task RemoveNotifications(string removaAllAnnouncementText)
     {
+
+        removaAllAnnouncementText = String.IsNullOrWhiteSpace(removaAllAnnouncementText) ? GlobalValues.Notification_Centre_Removed_All_Text : removaAllAnnouncementText.Trim();
+
+        await _liveRegionService.MakeAnnouncement(new Announcement(removaAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Polite), false);
+
         var module = await GetModuleAsync();
 
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);

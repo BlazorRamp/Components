@@ -42,9 +42,6 @@
     <SupportedPlatform Include="browser" />
   </ItemGroup>
 
-	<ItemGroup>
-		<SupportedPlatform Include="browser" />
-	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="BlazorRamp.Core" Version="1.2.0" />

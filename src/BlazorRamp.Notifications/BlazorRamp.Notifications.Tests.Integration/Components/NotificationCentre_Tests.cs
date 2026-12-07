@@ -1,7 +1,11 @@
 ﻿using BlazorRamp.Notifications.Common.Constants;
+using BlazorRamp.Notifications.Components;
 using BlazorRamp.Notifications.Tests.Integration.Fixtures;
+using Bunit;
 using Microsoft.Playwright;
 using Microsoft.Playwright.Xunit.v3;
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Text.RegularExpressions;
 namespace BlazorRamp.Notifications.Tests.Integration.Components;
 
@@ -191,4 +195,22 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
         await Expect(dialog).ToBeHiddenAsync();
         await Expect(TriggerButton).ToBeFocusedAsync();
     }
+
+    [Fact]
+    public async Task Should_close_the_dialog_when_an_action_link_is_followed()
+    {
+        await GoToAsync(_playwrightRoute);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Initialise Session" }).ClickAsync();
+        await Expect(Page.GetByText("Test Message PW-01.")).ToBeAttachedAsync();
+
+        var dialog = await OpenCentreFromTriggerAsync();
+
+        await dialog.Locator("li").Filter(new() { HasText = "Test Message PW-01." })
+                    .GetByRole(AriaRole.Link).ClickAsync();
+
+        await Expect(dialog).ToBeHiddenAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/counter"));
+    }
+
+
 }
