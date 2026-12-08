@@ -1,8 +1,11 @@
-﻿<div class="@GetItemClasses()">
-    
+﻿@* 
+    Originally had the focus set to the li after removal of a notifiaton, but JAWS seemed to cache the old values so it read the old not updated time values.
+    Moving the focus to the div seemed to resolve the issue.     
+*@
+<div class="@GetItemClasses()" id="@NotificationItem.ID" tabindex="-1">
     <div class="@GlobalValues.Notification_Item_Title_Area_Class">
-        <span class="@GlobalValues.Notification_Item_Title_Class">@NotificationItem.Title</span>
-        <span class="@GlobalValues.Notification_Item_Time_Class">@NotificationItem.DisplayTime</span>
+        <div class="@GlobalValues.Notification_Item_Title_Class">@NotificationItem.Title</div>
+        <div class="@GlobalValues.Notification_Item_Time_Class">@NotificationItem.DisplayTime</div>
     </div>
 
     <div class="@GlobalValues.Notification_Item_Content_Class">

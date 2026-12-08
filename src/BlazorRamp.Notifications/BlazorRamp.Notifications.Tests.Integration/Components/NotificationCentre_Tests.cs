@@ -115,8 +115,8 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
 
         await OpenCentreFromTriggerAsync();
 
-        var removedItem = Page.Locator("li").Filter(new() { HasText = "Test Message PW-01." });
-        var remainingItem = Page.Locator("li").Filter(new() { HasText = "Test Message PW-02." });
+        var removedItem = Page.Locator("li > div").Filter(new() { HasText = "Test Message PW-01." });
+        var remainingItem = Page.Locator("li > div").Filter(new() { HasText = "Test Message PW-02." });
 
         // Each item has one button, the remove button. The action link is an anchor, so it does not match.
         await removedItem.GetByRole(AriaRole.Button).ClickAsync();
@@ -137,8 +137,8 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
 
         var dialog = await OpenCentreFromTriggerAsync();
 
-        var first = Page.Locator("li").Filter(new() { HasText = "Test Message PW-01." });
-        var second = Page.Locator("li").Filter(new() { HasText = "Test Message PW-02." });
+        var first = Page.Locator("li > div").Filter(new() { HasText = "Test Message PW-01." });
+        var second = Page.Locator("li > div").Filter(new() { HasText = "Test Message PW-02." });
 
         await first.GetByRole(AriaRole.Button).ClickAsync();
         await Expect(second).ToBeFocusedAsync();   // the first removal has finished once focus has moved

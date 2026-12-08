@@ -238,7 +238,9 @@ const removeNotificationItem = (notificationItemId: string): void => {
         _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted) ??   // nearest earlier item
         _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted);              // otherwise nearest later item
 
+
     saveAndNotifyServices(itemToFocus?.id ?? null);
+    
 };
 
 const removeNotificationItems = (): void => {

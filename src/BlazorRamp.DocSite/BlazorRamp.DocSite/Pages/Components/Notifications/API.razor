@@ -4,13 +4,1418 @@
 
 <GoTo LabelText="Notifications API page heading" />
 
-<h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api</h1>
+<h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api . . . In Progres . . .</h1>
 
 <p>
     Everything you need to work with the Notifications component: parameters, methods, models, enums, and CSS variables for styling.
 </p>
 
+<p>
+    The notifications are shown by two components, the <span class="@CodeSpan.Base">NotificationCentre</span> and the <span class="@CodeSpan.Base">NotificationTrigger</span>, and are added and managed through the
+    <span class="@CodeSpan.Base">INotificationService</span>. Each item in the centre is drawn by a <span class="@CodeSpan.Base">Notification</span> component, which the centre creates for you, so there is no need to use it directly.
+</p>
+<p>
+    <strong>Important: </strong>Every method on the service uses JavaScript interop, so none of them can be called while the page is being prerendered.
+    Use <span class="@CodeSpan.Base">OnAfterRenderAsync</span> or an event handler instead.
+</p>
 
+<section>
+    <h2 class="mobile-centred-heading">Component parameters.</h2>
+    <p>
+        The following sections cover the two components, the <span class="@CodeSpan.Base">NotificationCentre</span> and the <span class="@CodeSpan.Base">NotificationTrigger</span>, including their parameters.
+        Neither component exposes public methods for you to call. Use the <span class="@CodeSpan.Base">INotificationService</span> to open, close and change what the centre shows.
+    </p>
+
+    <section>
+        <h3 id="notificationcentre-component-parameters" class="mobile-centred-heading">NotificationCentre component parameters</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationcentre-component-parameters">
+                <thead>
+                    <tr>
+                        <th scope="col">Parameter</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HeadingText</td>
+                        <td>string</td>
+                        <td>Gets or sets the heading of the notification centre, which is also its accessible name. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notifications".</td>
+                    </tr>
+                    <tr>
+                        <td>RemoveAllText</td>
+                        <td>string</td>
+                        <td>Gets or sets the text of the button that removes every notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove all".</td>
+                    </tr>
+                    <tr>
+                        <td>RemovedAllText</td>
+                        <td>string</td>
+                        <td>Gets or sets the text announced to screen reader users once every notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "All notifications removed".</td>
+                    </tr>
+                    <tr>
+                        <td>RemoveText</td>
+                        <td>string</td>
+                        <td>Gets or sets the accessible name of the remove button on each notification. <span class="@CodeSpan.Base">{title}</span> is replaced with the title of the notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove {title}".</td>
+                    </tr>
+                    <tr>
+                        <td>RemovedText</td>
+                        <td>string</td>
+                        <td>Gets or sets the text announced to screen reader users once a single notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notification removed".</td>
+                    </tr>
+                    <tr>
+                        <td>CloseText</td>
+                        <td>string</td>
+                        <td>Gets or sets the text of the button that closes the notification centre. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Close".</td>
+                    </tr>
+                    <tr>
+                        <td>NoNotificationsText</td>
+                        <td>string</td>
+                        <td>Gets or sets the message shown when there are no notifications. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "No notifications".</td>
+                    </tr>
+                    <tr>
+                        <td>CentreShortcut</td>
+                        <td>CentreShortcut</td>
+                        <td>
+                            Gets or sets the keyboard shortcut that opens the centre. It must be a single letter or digit combined with at least one of
+                            Alt, Ctrl or Meta, so that it isn't a character key shortcut under WCAG 2.1.4. If it is null or not valid,
+                            it is ignored and the previous shortcut stays in place. Defaults to Alt+A (Option+A on macOS).
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notificationtrigger-component-parameters" class="mobile-centred-heading">NotificationTrigger component parameters</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationtrigger-component-parameters">
+                <thead>
+                    <tr>
+                        <th scope="col">Parameter</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TriggerText</td>
+                        <td>string</td>
+                        <td>
+                            Gets or sets the visible text shown with the icon. It is only shown when <span class="@CodeSpan.Base">TextPosition</span> is not <span class="@CodeSpan.Base">None</span>. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notifications".
+                            The visible text is hidden from assistive technology, because the button's accessible name comes from <span class="@CodeSpan.Base">AriaLabelText</span>. Keep that name containing this text, so that voice control users can say what they see (WCAG 2.5.3).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>TextPosition</td>
+                        <td>NotificationTriggerTextPosition</td>
+                        <td>Gets or sets where the visible text is shown in relation to the icon. Defaults to <span class="@CodeSpan.Base">None</span>, which shows the icon only.</td>
+                    </tr>
+                    <tr>
+                        <td>AriaLabelText</td>
+                        <td>string</td>
+                        <td>Gets or sets the accessible name of the button. <span class="@CodeSpan.Base">{count}</span> is replaced with the number of notifications. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notifications {count}".</td>
+                    </tr>
+                    <tr>
+                        <td>HasPopupText</td>
+                        <td>string</td>
+                        <td>Gets or sets the hint read after the button's name to tell screen reader users that it opens a dialog. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Open dialog".</td>
+                    </tr>
+                    <tr>
+                        <td>AdditionalAttributes</td>
+                        <td>Dictionary&lt;string, object&gt;?</td>
+                        <td>
+                            Captures any attributes that don't match a parameter and applies them to the button. A <span class="@CodeSpan.Base">class</span> is added to the classes the component sets. The component sets
+                            <span class="@CodeSpan.Base">type</span>, <span class="@CodeSpan.Base">aria-label</span> and <span class="@CodeSpan.Base">aria-describedby</span> itself, so those cannot be overridden.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="centreshortcut-class" class="mobile-centred-heading">CentreShortcut record class</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="centreshortcut-class">
+                <thead>
+                    <tr>
+                        <th scope="col">Type/Return</th>
+                        <th scope="col">Property/Static Method</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>bool</td>
+                        <td>IsValid()</td>
+                        <td>Determines whether the shortcut can be used.</td>
+                    </tr>
+                    <tr>
+                        <td>string</td>
+                        <td>ToDisplayText()</td>
+                        <td>Formats the shortcut for display, for example in your own help text. The library does not show the shortcut for you.</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <b>Constructor: </b><br />
+                            new CentreShortcut(string Key, bool Alt = false, bool Ctrl = false, bool Shift = false, bool Meta = false)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</section>
+
+<section style="margin-top:1.5rem;">
+
+    <h2 id="inotificationservice-interface" class="mobile-centred-heading">INotificationService interface</h2>
+    <p>
+        The service is registered, as a scoped service, by <span class="@CodeSpan.Base">AddBlazorRampNotificationsService</span>. Inject it where you need to add, remove or show notifications.
+    </p>
+    <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+        <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="inotificationservice-interface">
+            <thead>
+                <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AddNotificationItem(NotificationItem notificationItem, string announcementText)</td>
+                    <td>
+                        Adds a notification and announces it to screen reader users. If a notification with the same <span class="@CodeSpan.Base">ID</span> is already in the store, including one the user has removed, it is ignored and nothing is announced.
+                        <span class="@CodeSpan.Base">announcementText</span> is the text announced. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "New notification". Returns a <span class="@CodeSpan.Base">Task</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>AddNotificationItems(NotificationItem[] notificationItems, string announcementText = "New notifications")</td>
+                    <td>
+                        Adds several notifications at once and makes a single announcement, however many were added. Any whose <span class="@CodeSpan.Base">ID</span> is already in the store, including ones the user has removed, are ignored.
+                        If none were added, nothing is announced. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Returns a <span class="@CodeSpan.Base">Task</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>GetNotifications(NotificationFilter filter = NotificationFilter.Active)</td>
+                    <td>Gets the notifications currently in the store that match the filter. Returns a <span class="@CodeSpan.Base">Task&lt;NotificationItem[]&gt;</span>.</td>
+                </tr>
+                <tr>
+                    <td>GetActiveNotificationCount()</td>
+                    <td>Gets the number of notifications the user has not removed. Use it instead of <span class="@CodeSpan.Base">GetNotifications</span> when only the count is needed. Returns a <span class="@CodeSpan.Base">Task&lt;int&gt;</span>.</td>
+                </tr>
+                <tr>
+                    <td>RemoveNotification(string notificationItemID, string removedAnnouncementText)</td>
+                    <td>
+                        Announces the removal of a notification and then removes it. Focus moves to a neighbouring notification when there is one. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used.
+                        A removed notification is not deleted outright. Its text is cleared and the entry is kept as a placeholder, so that adding a notification with the same <span class="@CodeSpan.Base">ID</span> again does not bring it back. Returns a <span class="@CodeSpan.Base">Task</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>RemoveNotifications(string removeAllAnnouncementText)</td>
+                    <td>Announces that every notification has been removed and then removes them. As with <span class="@CodeSpan.Base">RemoveNotification</span>, the entries are kept as placeholders. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>PurgeRemovedNotifications(string[] notificationItemIDs)</td>
+                    <td>
+                        Permanently discards the placeholders kept for notifications the user has removed. Call it once your server has recorded the removals, using the IDs from <span class="@CodeSpan.Base">GetNotifications</span> with <span class="@CodeSpan.Base">NotificationFilter.Deleted</span>.
+                        IDs of notifications that have not been removed are ignored. Make sure your server stops supplying the notifications you discard, because one that is supplied again, for example to <span class="@CodeSpan.Base">InitialiseSession</span>, is added as new. Returns a <span class="@CodeSpan.Base">Task</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>ShowNotificationCentre()</td>
+                    <td>Opens the notification centre, which must be on the page, and refreshes the times shown beside the notifications. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>CloseNotificationCentre()</td>
+                    <td>Closes the notification centre. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>InitialiseSession(string userStoreKey = "", NotificationItem[]? notificationItems = null)</td>
+                    <td>
+                        Ties the notifications to a user, so that they are kept in the browser's session storage and are still there after a page refresh. Call it on every full page load, once the user is known, and again after they log in.
+                        <span class="@CodeSpan.Base">userStoreKey</span> identifies the user, such as a hash of their user id. It is stored in the browser, so it must not be sensitive. If it is empty, the notifications are only held in memory and are lost on a refresh.
+                        <span class="@CodeSpan.Base">notificationItems</span> are notifications to add to the user's store, for example ones loaded from a server.
+                        Calling it again with the same key is harmless. A different key replaces the current store, so one user's notifications are never shown to another. An empty key leaves the current key in place, so use <span class="@CodeSpan.Base">ClearSession</span> when the user logs out.
+                        Notifications added through this method do not ring the trigger's bell and are not announced. Returns a <span class="@CodeSpan.Base">Task</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>ClearSession()</td>
+                    <td>Removes every notification from memory and from session storage, and clears the user's key. Call it when the user logs out so that the next person using the browser cannot see their notifications. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>event Action&lt;NotificationItem[], string?&gt; OnNotificationsChanged</td>
+                    <td>
+                        Occurs when the active notifications change, and when the notification centre is opened. The handler receives the notifications that have not been removed and, where focus should move, the <span class="@CodeSpan.Base">ID</span> of the notification that should receive it, otherwise <span class="@CodeSpan.Base">null</span>.
+                        Remove your handler when the subscriber is disposed.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<section>
+
+    <h2 id="notificationitem-record" class="mobile-centred-heading">NotificationItem record</h2>
+    <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+        <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationitem-record">
+            <thead>
+                <tr>
+                    <th scope="col">Property</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ID</td>
+                    <td>string</td>
+                    <td>The unique identifier of the notification. A notification is only added if no notification in the store already has the same identifier, including one the user has removed. Supply your own stable value when the same notification could be added more than once, for example one that is loaded from a server on every page load. Defaults to a new GUID.</td>
+                </tr>
+                <tr>
+                    <td>Title</td>
+                    <td>string</td>
+                    <td>The heading of the notification, which also names its remove button. Required. Keep it short.</td>
+                </tr>
+                <tr>
+                    <td>Message</td>
+                    <td>string</td>
+                    <td>The body text of the notification. Defaults to empty.</td>
+                </tr>
+                <tr>
+                    <td>Category</td>
+                    <td>NotificationType (enum)</td>
+                    <td>The category of the notification. Defaults to <span class="@CodeSpan.Base">Info</span>.</td>
+                </tr>
+                <tr>
+                    <td>ActionUrl</td>
+                    <td>string?</td>
+                    <td>The address of the link shown with the notification. The link is only shown when both <span class="@CodeSpan.Base">ActionUrl</span> and <span class="@CodeSpan.Base">ActionText</span> have a value. Defaults to <span class="@CodeSpan.Base">null</span>.</td>
+                </tr>
+                <tr>
+                    <td>ActionText</td>
+                    <td>string?</td>
+                    <td>The text of the link shown with the notification. It should make sense out of context, because screen reader users often hear links listed on their own. Defaults to <span class="@CodeSpan.Base">null</span>.</td>
+                </tr>
+                <tr>
+                    <td>ActionFocusID</td>
+                    <td>string?</td>
+                    <td>The id of the element that should receive focus when the link is followed. The centre waits a short time for the element to appear, so it can be on the page the link goes to. Without it, focus returns to the button that opened the centre, and your application can then move it, for example with Blazor's <span class="@CodeSpan.Base">FocusOnNavigate</span>. Defaults to <span class="@CodeSpan.Base">null</span>.</td>
+                </tr>
+                <tr>
+                    <td>CreatedAt</td>
+                    <td>DateTimeOffset</td>
+                    <td>The date and time the notification was created, which is used to order the notifications and to work out how long ago it was created. Defaults to the current UTC time.</td>
+                </tr>
+                <tr>
+                    <td>DisplayTime</td>
+                    <td>string</td>
+                    <td>How long ago the notification was created, in words such as "5 minutes ago". It is worked out and refreshed by the component, so there is no need to set it. Defaults to empty.</td>
+                </tr>
+                <tr>
+                    <td>IsDeleted</td>
+                    <td>bool</td>
+                    <td>Whether the user has removed the notification. A removed notification has its text cleared and is only kept so that it is not added again. It is set by the component, so there is no need to set it. Defaults to <span class="@CodeSpan.Base">false</span>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 class="mobile-centred-heading">Supporting enums</h2>
+    <section>
+        <h3 id="notificationtype-enum" class="mobile-centred-heading">NotificationType enum</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationtype-enum">
+                <thead>
+                    <tr>
+                        <th scope="col">Value</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>Info</td>
+                        <td>General informational notification.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notificationfilter-enum" class="mobile-centred-heading">NotificationFilter enum</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationfilter-enum">
+                <thead>
+                    <tr>
+                        <th scope="col">Value</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>Active</td>
+                        <td>The notifications the user has not removed.</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Deleted</td>
+                        <td>The notifications the user has removed. Only placeholders remain for these, because their text is cleared.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>All</td>
+                        <td>Both active and removed notifications.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notificationtriggertextposition-enum" class="mobile-centred-heading">NotificationTriggerTextPosition enum</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationtriggertextposition-enum">
+                <thead>
+                    <tr>
+                        <th scope="col">Value</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>None</td>
+                        <td>No visible text is shown, only the icon.</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>InlineEnd</td>
+                        <td>The text is shown after the icon, in the inline direction. That is to the right in left-to-right languages and to the left in right-to-left languages.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>BlockEnd</td>
+                        <td>The text is shown below the icon, in the block direction.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>
+
+<section>
+    <h2 class="mobile-centred-heading">CSS variables defined for the Notifications components.</h2>
+
+    <p>
+        The following sections outline all of the CSS variables that can be set to alter the styling of the notification centre, the notifications in it and the trigger button.
+        You can of course also override the style classes directly.
+    </p>
+
+    <section>
+        <h3 id="notification-centre-shadow-outline-variables" class="mobile-centred-heading">Notification centre shadow, overlay and outline variables</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-shadow-outline-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-box-shadow</td>
+                        <td>var(--br-unit-box-shadow-1)</td>
+                        <td>The shadow around the centre - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-overlay-colour</td>
+                        <td>var(--br-comp-all-overlay-colour)</td>
+                        <td>The colour of the overlay behind the centre while it is open - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-outline-style</td>
+                        <td>var(--br-comp-all-outline-style)</td>
+                        <td>The centre's outline style when it has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-outline-width</td>
+                        <td>var(--br-comp-all-outline-width)</td>
+                        <td>The centre's outline width when it has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-outline-offset</td>
+                        <td>0px</td>
+                        <td>The centre's outline offset when it has keyboard focus - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-outline-colour</td>
+                        <td>var(--br-comp-all-outline-colour)</td>
+                        <td>The centre's outline colour when it has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-pane-base-variables" class="mobile-centred-heading">Notification centre pane base variables</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-pane-base-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-background</td>
+                        <td>var(--br-comp-all-pane-base-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-border-style</td>
+                        <td>var(--br-comp-all-pane-base-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-border-colour</td>
+                        <td>var(--br-comp-all-pane-base-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-border-width</td>
+                        <td>var(--br-unit-border-1)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-border-radius</td>
+                        <td>var(--br-group-dialog-pane-base-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-pane-surface-variables" class="mobile-centred-heading">Notification centre pane surface variables</h3>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-pane-surface-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-background</td>
+                        <td>var(--br-comp-all-pane-surface-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-text</td>
+                        <td>var(--br-comp-all-pane-surface-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-font-family</td>
+                        <td>var(--br-comp-all-pane-surface-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-font-size</td>
+                        <td>var(--br-comp-all-pane-surface-font-size)</td>
+                        <td>The font size - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-font-weight</td>
+                        <td>var(--br-comp-all-pane-surface-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-line-height</td>
+                        <td>var(--br-comp-all-pane-surface-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-border-style</td>
+                        <td>var(--br-comp-all-pane-surface-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-border-colour</td>
+                        <td>var(--br-comp-all-pane-surface-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-border-width</td>
+                        <td>var(--br-comp-all-pane-surface-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-surface-border-radius</td>
+                        <td>var(--br-group-dialog-pane-surface-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-header-variables" class="mobile-centred-heading">Notification centre header area variables</h3>
+        <p>The area containing the centre's heading.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-header-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-background</td>
+                        <td>var(--br-comp-all-area-header-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-text</td>
+                        <td>var(--br-comp-all-area-header-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-font-family</td>
+                        <td>var(--br-comp-all-area-header-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-font-size</td>
+                        <td>var(--br-comp-all-area-header-font-size)</td>
+                        <td>The font size - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-font-weight</td>
+                        <td>var(--br-comp-all-area-header-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-line-height</td>
+                        <td>var(--br-comp-all-area-header-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-border-style</td>
+                        <td>var(--br-comp-all-area-header-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-border-colour</td>
+                        <td>var(--br-comp-all-area-header-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-border-width</td>
+                        <td>var(--br-comp-all-area-header-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-header-border-radius</td>
+                        <td>var(--br-group-dialog-area-header-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-content-variables" class="mobile-centred-heading">Notification centre content area variables</h3>
+        <p>The area containing the list of notifications.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-content-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-background</td>
+                        <td>var(--br-comp-all-area-content-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-text</td>
+                        <td>var(--br-comp-all-area-content-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-font-family</td>
+                        <td>var(--br-comp-all-area-content-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-font-size</td>
+                        <td>var(--br-unit-font-size-label)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-font-weight</td>
+                        <td>var(--br-comp-all-area-content-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-line-height</td>
+                        <td>var(--br-comp-all-area-content-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-border-style</td>
+                        <td>var(--br-comp-all-area-content-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-border-colour</td>
+                        <td>var(--br-comp-all-area-content-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-border-width</td>
+                        <td>var(--br-unit-border-2)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-border-radius</td>
+                        <td>var(--br-group-dialog-area-content-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-footer-variables" class="mobile-centred-heading">Notification centre footer area variables</h3>
+        <p>The area containing the close button.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-footer-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-background</td>
+                        <td>var(--br-comp-all-area-footer-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-text</td>
+                        <td>var(--br-comp-all-area-footer-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-font-family</td>
+                        <td>var(--br-comp-all-area-footer-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-font-size</td>
+                        <td>var(--br-comp-all-area-footer-font-size)</td>
+                        <td>The font size - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-font-weight</td>
+                        <td>var(--br-comp-all-area-footer-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-line-height</td>
+                        <td>var(--br-comp-all-area-footer-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-border-style</td>
+                        <td>var(--br-comp-all-area-footer-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-border-colour</td>
+                        <td>var(--br-comp-all-area-footer-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-border-width</td>
+                        <td>var(--br-comp-all-area-footer-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-footer-border-radius</td>
+                        <td>var(--br-group-dialog-area-footer-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-centre-button-variables" class="mobile-centred-heading">Notification centre button variables</h3>
+        <p>Used by the remove all button and the close button.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-centre-button-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-background</td>
+                        <td>var(--br-comp-all-button-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-text</td>
+                        <td>var(--br-comp-all-button-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-font-family</td>
+                        <td>var(--br-comp-all-button-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-font-size</td>
+                        <td>var(--br-comp-all-button-font-size)</td>
+                        <td>The font size - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-font-weight</td>
+                        <td>var(--br-comp-all-button-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-line-height</td>
+                        <td>var(--br-comp-all-button-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-border-style</td>
+                        <td>var(--br-comp-all-button-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-border-colour</td>
+                        <td>var(--br-comp-all-button-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-border-width</td>
+                        <td>var(--br-comp-all-button-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-border-radius</td>
+                        <td>var(--br-group-button-border-radius)</td>
+                        <td>The border radius - uses the shared button group variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-outline-style</td>
+                        <td>var(--br-comp-all-outline-style)</td>
+                        <td>The outline style when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-outline-width</td>
+                        <td>var(--br-comp-all-outline-width)</td>
+                        <td>The outline width when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-outline-offset</td>
+                        <td>var(--br-comp-all-outline-offset)</td>
+                        <td>The outline offset when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-outline-colour</td>
+                        <td>var(--br-comp-all-outline-colour)</td>
+                        <td>The outline colour when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-state-hover</td>
+                        <td>var(--br-comp-all-button-state-hover)</td>
+                        <td>The background colour while the pointer is over a button - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-state-active-brightness</td>
+                        <td>var(--br-comp-all-button-state-active-brightness)</td>
+                        <td>The brightness applied while a button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-button-state-active-scale</td>
+                        <td>var(--br-comp-all-button-state-active-scale)</td>
+                        <td>The scale applied while a button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-item-shadow-pane-variables" class="mobile-centred-heading">Notification item shadow and pane base variables</h3>
+        <p>Each notification in the list is drawn in its own pane.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-shadow-pane-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-item-box-shadow</td>
+                        <td>var(--br-unit-box-shadow-1)</td>
+                        <td>The shadow around each notification - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-background</td>
+                        <td>var(--br-comp-all-pane-base-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-border-style</td>
+                        <td>var(--br-comp-all-pane-base-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-border-colour</td>
+                        <td>var(--br-comp-all-pane-base-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-border-width</td>
+                        <td>var(--br-unit-border-1)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-border-radius</td>
+                        <td>var(--br-group-dialog-area-content-border-radius)</td>
+                        <td>The border radius - uses the shared dialog group variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-item-header-variables" class="mobile-centred-heading">Notification item header area variables</h3>
+        <p>The area containing the notification's title and how long ago it was created.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-header-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-text</td>
+                        <td>var(--br-comp-all-area-header-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-font-family</td>
+                        <td>var(--br-comp-all-area-header-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-font-size</td>
+                        <td>var(--br-unit-font-size-1)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-font-weight</td>
+                        <td>var(--br-comp-all-area-header-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-line-height</td>
+                        <td>var(--br-comp-all-area-header-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-item-content-variables" class="mobile-centred-heading">Notification item content area variables</h3>
+        <p>The area containing the notification's message.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-content-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-text</td>
+                        <td>var(--br-comp-all-area-content-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-font-family</td>
+                        <td>var(--br-comp-all-area-content-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-font-size</td>
+                        <td>var(--br-unit-font-size-label)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-font-weight</td>
+                        <td>var(--br-comp-all-area-content-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-line-height</td>
+                        <td>var(--br-comp-all-area-content-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-item-button-variables" class="mobile-centred-heading">Notification item button variables</h3>
+        <p>Used by the remove button on each notification.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-button-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-item-button-background</td>
+                        <td>var(--br-comp-all-button-background)</td>
+                        <td>The background colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-text</td>
+                        <td>var(--br-comp-all-button-text)</td>
+                        <td>The text colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-font-family</td>
+                        <td>var(--br-comp-all-button-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-font-size</td>
+                        <td>var(--br-comp-all-button-font-size)</td>
+                        <td>The font size - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-font-weight</td>
+                        <td>var(--br-comp-all-button-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-line-height</td>
+                        <td>var(--br-comp-all-button-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-border-style</td>
+                        <td>var(--br-comp-all-button-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-border-colour</td>
+                        <td>var(--br-comp-all-button-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-border-width</td>
+                        <td>var(--br-comp-all-button-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-border-radius</td>
+                        <td>var(--br-group-button-border-radius)</td>
+                        <td>The border radius - uses the shared button group variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-outline-style</td>
+                        <td>var(--br-comp-all-outline-style)</td>
+                        <td>The outline style when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-outline-width</td>
+                        <td>var(--br-comp-all-outline-width)</td>
+                        <td>The outline width when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-outline-offset</td>
+                        <td>var(--br-comp-all-outline-offset)</td>
+                        <td>The outline offset when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-outline-colour</td>
+                        <td>var(--br-comp-all-outline-colour)</td>
+                        <td>The outline colour when a button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-state-hover</td>
+                        <td>var(--br-comp-all-button-state-hover)</td>
+                        <td>The background colour while the pointer is over a button - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-state-active-brightness</td>
+                        <td>var(--br-comp-all-button-state-active-brightness)</td>
+                        <td>The brightness applied while a button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-button-state-active-scale</td>
+                        <td>var(--br-comp-all-button-state-active-scale)</td>
+                        <td>The scale applied while a button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-item-link-variables" class="mobile-centred-heading">Notification item link variables</h3>
+        <p>The link shown when a notification has an action.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-link-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-item-link-border-radius</td>
+                        <td>var(--br-group-button-border-radius)</td>
+                        <td>The border radius - uses the shared button group variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-link-outline-style</td>
+                        <td>var(--br-comp-all-outline-style)</td>
+                        <td>The outline style when the link has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-link-outline-width</td>
+                        <td>var(--br-comp-all-outline-width)</td>
+                        <td>The outline width when the link has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-link-outline-offset</td>
+                        <td>var(--br-unit-radius-3)</td>
+                        <td>The outline offset when the link has keyboard focus - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-link-outline-colour</td>
+                        <td>var(--br-comp-all-outline-colour)</td>
+                        <td>The outline colour when the link has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-trigger-button-variables" class="mobile-centred-heading">Notification trigger button variables</h3>
+        <p>The button that opens the notification centre.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-trigger-button-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-text</td>
+                        <td>inherit</td>
+                        <td>The text colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-font-family</td>
+                        <td>var(--br-comp-all-button-font-family)</td>
+                        <td>The font family - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-font-size</td>
+                        <td>0.875em</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-font-weight</td>
+                        <td>var(--br-comp-all-button-font-weight)</td>
+                        <td>The font weight - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-line-height</td>
+                        <td>var(--br-comp-all-button-line-height)</td>
+                        <td>The line height - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-border-style</td>
+                        <td>var(--br-comp-all-button-border-style)</td>
+                        <td>The border style - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-border-colour</td>
+                        <td>var(--br-comp-all-button-border-colour)</td>
+                        <td>The border colour - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-border-width</td>
+                        <td>var(--br-comp-all-button-border-width)</td>
+                        <td>The border width - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-border-radius</td>
+                        <td>var(--br-group-button-border-radius)</td>
+                        <td>The border radius - uses the shared button group variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-outline-style</td>
+                        <td>var(--br-comp-all-outline-style)</td>
+                        <td>The outline style when the trigger button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-outline-width</td>
+                        <td>var(--br-comp-all-outline-width)</td>
+                        <td>The outline width when the trigger button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-outline-offset</td>
+                        <td>var(--br-comp-all-outline-offset)</td>
+                        <td>The outline offset when the trigger button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-outline-colour</td>
+                        <td>var(--br-comp-all-outline-colour)</td>
+                        <td>The outline colour when the trigger button has keyboard focus - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-state-hover</td>
+                        <td>var(--br-comp-all-button-state-hover)</td>
+                        <td>The background colour while the pointer is over the trigger button - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-state-active-brightness</td>
+                        <td>var(--br-comp-all-button-state-active-brightness)</td>
+                        <td>The brightness applied while the trigger button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-state-active-scale</td>
+                        <td>var(--br-comp-all-button-state-active-scale)</td>
+                        <td>The scale applied while the trigger button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="notification-trigger-counter-variables" class="mobile-centred-heading">Notification trigger counter variables</h3>
+        <p>The badge showing how many notifications there are.</p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-trigger-counter-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-trigger-counter-background</td>
+                        <td>var(--br-unit-colour-info)</td>
+                        <td>The background colour of the counter badge - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-counter-text</td>
+                        <td>white</td>
+                        <td>The text colour of the counter badge - uses a CSS value directly.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h3 id="unmapped-variables" class="mobile-centred-heading">CSS variables from the above not mapped to the --br-comp-all variables.</h3>
+        <p>
+            The following table of unmapped variables are those that needed to deviate from the underlying values provided by
+            standard mappings to the <span class="@CodeSpan.Base">--br-comp-all</span> variables.
+        </p>
+        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="unmapped-variables">
+                <thead>
+                    <tr>
+                        <th scope="col">Variable Name</th>
+                        <th scope="col">Default Value</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>--br-comp-notification-centre-box-shadow</td>
+                        <td>var(--br-unit-box-shadow-1)</td>
+                        <td>The shadow around the centre - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-outline-offset</td>
+                        <td>0px</td>
+                        <td>The centre's outline offset when it has keyboard focus - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-pane-base-border-width</td>
+                        <td>var(--br-unit-border-1)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-font-size</td>
+                        <td>var(--br-unit-font-size-label)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-centre-area-content-border-width</td>
+                        <td>var(--br-unit-border-2)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-box-shadow</td>
+                        <td>var(--br-unit-box-shadow-1)</td>
+                        <td>The shadow around each notification - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-pane-base-border-width</td>
+                        <td>var(--br-unit-border-1)</td>
+                        <td>The border width - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-header-font-size</td>
+                        <td>var(--br-unit-font-size-1)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-area-content-font-size</td>
+                        <td>var(--br-unit-font-size-label)</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-item-link-outline-offset</td>
+                        <td>var(--br-unit-radius-3)</td>
+                        <td>The outline offset when the link has keyboard focus - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-text</td>
+                        <td>inherit</td>
+                        <td>The text colour - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-button-font-size</td>
+                        <td>0.875em</td>
+                        <td>The font size - <b>does not use the shared component variable.</b></td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-counter-background</td>
+                        <td>var(--br-unit-colour-info)</td>
+                        <td>The background colour of the counter badge - uses a unit value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-trigger-counter-text</td>
+                        <td>white</td>
+                        <td>The text colour of the counter badge - uses a CSS value directly.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</section>
 
 <GoTo LabelText="Notifications API page navigation" />
 

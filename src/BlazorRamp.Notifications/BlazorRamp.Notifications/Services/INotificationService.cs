@@ -60,8 +60,9 @@ public interface INotificationService
     Task RemoveNotification(string notificationItemID, string removedAnnouncementText);
 
     /// <summary>
-    /// Removes every notification. As with <see cref="RemoveNotification"/>, the entries are kept as placeholders. This method
-    /// does not make an announcement.
+    /// Announces that every notification has been removed and then removes them. As with <see cref="RemoveNotification"/>, the
+    /// entries are kept as placeholders, so adding a notification with the same <see cref="NotificationItem.ID"/> again does
+    /// not bring it back.
     /// </summary>
     /// <param name="removeAllAnnouncementText">
     /// The text announced to screen reader users. If it is <see langword="null"/>, empty or whitespace, the default text is used.

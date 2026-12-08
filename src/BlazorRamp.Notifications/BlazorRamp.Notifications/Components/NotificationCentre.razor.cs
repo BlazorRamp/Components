@@ -67,8 +67,6 @@ public partial class NotificationCentre : IAsyncDisposable
 
 
     [Inject] private INotificationService NotificationService { get; set; } = default!;
-    [Inject] private ILiveRegionService   LiveRegionService   { get; set; } = default!;
-
     private List<NotificationItem> _notificationItems = [];
     private bool _disposed = false;
 
@@ -155,7 +153,11 @@ public partial class NotificationCentre : IAsyncDisposable
         if (true == _removeAllCalled) return;
         
         _removeAllCalled = true;
-        
+
+        //added to stop talkback readding the items even thought they are gone (some caching thing with talkback) - may be just a dev tunnels thing nut doesnt harrm;.
+
+        _notificationItems.Clear();
+
         await NotificationService.RemoveNotifications(_removedAllText);
         
         _removeAllCalled = false;

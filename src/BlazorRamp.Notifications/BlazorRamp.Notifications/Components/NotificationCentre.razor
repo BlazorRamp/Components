@@ -21,10 +21,10 @@
                 <ul role="list">
                     @foreach (var notificationItem in _notificationItems)
                     {
-                        <li @key="notificationItem.ID" id="@notificationItem.ID" tabindex="-1">
+                        <li @key="notificationItem.ID">
                             <Notification NotificationItem="notificationItem" RemoveText="@_removeText" RemovedText="@_removedText" />
                         </li>
-                       
+                      
                     }
                 </ul>
             }

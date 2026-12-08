@@ -103,13 +103,6 @@
             gap: var(--br-unit-space-5);
         }
 
-        & li:focus-visible {
-            border-radius: var(--br-comp-notification-item-pane-base-border-radius);
-            outline-offset: var(--br-unit-outline-offset-2); // var(--br-comp-notification-centre-outline-offset);
-            outline-style: var(--br-comp-notification-centre-outline-style);
-            outline-width: var(--br-comp-notification-centre-outline-width);
-            outline-color: var(--br-comp-notification-centre-outline-colour);
-        }
     }
 
     &__no-items {
