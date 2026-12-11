@@ -19,14 +19,31 @@
     Please follow the instructions in the <a class="@GlobalValues.Link_Class" href="@($"{GlobalValues.Root_Path}{GlobalValues.Common_Page_Path_Installation}")">@GlobalValues.Getting_Started_Name - @GlobalValues.Common_Page_Title_Installation</a>
     ensuring that in the <span class="@CodeSpan.Base">&lt;head&gt;</span> section you also add the Notifications stylesheet as follows:
 </p>
-@* <CodeBox CodeBlock="@NotificationsSnippets.Add_Notifications_Style_Sheet" AriaLabel="Add Notifications stylesheet code block" /> *@
+<CodeBox CodeBlock="@NotificationsSnippets.Add_Notifications_Style_Sheet" AriaLabel="Add Notifications stylesheet code block" />
+<p>
+    The Notifications Centre is designed to be globally available using a single instance; its triggering button, on the other hand does not have this restriction 
+    as such multiple instances can be used although typically one global instance is used thats always visible in the application given the message count displayed on the trigger. 
+</p>
+<p>
+    The simplest approach for the Notification Centre component is to to place this above the <span class="@CodeSpan.Base">Router</span> component which dependant on your project will either be inside the
+    <span class="@CodeSpan.Base">App.razor</span> or <span class="@CodeSpan.Base">Routes.razor</span> file, as shown below. As this site is English only I could have just used all of the defaults which most
+    will find acceptable, for the example I am showing all of the parameters with these default values including the default Notifications Centre shortcut key.
+</p>
+
+<CodeBox CodeBlock="@NotificationsSnippets.Placement_On_Router_Page" AriaLabel="Component placement for global usage example" />
+
+<p>
+    <strong>Important: </strong>If using Auto (Server and WASM) then add and set the rendermode attribute with or without prerendering <span class="@CodeSpan.Base" >@@rendermode="new InteractiveAutoRenderMode(prerender: false)"</span>
+</p>
+
+
 
 <h2 id="release-history">Release history</h2>
 
 <ol reversed class="history-list">
     <li>
         <h3>
-            Version 1.0.0 — <time datetime="2026-07-06">July 06, 2026</time>
+            Version 1.0.0 — <time datetime="2026-12-12">December 12, 2026</time>
         </h3>
         <ul>
             <li>Initial release of the <span class="@CodeSpan.Base">BlazorRamp.Notifications v1.0.0</span> NuGet package, multi-targeting <span class="@CodeSpan.Base">.NET 8.0, .NET 9.0, .NET 10.0 & .NET 11.0</span></li>

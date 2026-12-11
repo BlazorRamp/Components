@@ -212,5 +212,41 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
         await Expect(Page).ToHaveURLAsync(new Regex("/counter"));
     }
 
+    [Fact]
+    public async Task Should_remove_a_notification_when_the_service_is_asked_to_remove_it_quietly()
+    {
+        await GoToAsync(_playwrightRoute);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Initialise Session" }).ClickAsync();
+        await Expect(Page.GetByText("Test Message PW-01.")).ToBeAttachedAsync();
+        await Expect(Page.GetByText("Test Message PW-02.")).ToBeAttachedAsync();
 
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Remove PW-01", Exact = true }).ClickAsync();
+
+        await Expect(Page.GetByText("Test Message PW-01.")).ToHaveCountAsync(0);
+        await Expect(Page.GetByText("Test Message PW-02.")).ToBeAttachedAsync();
+
+        // The count reaches the trigger's accessible name, which shows the services were told.
+        await Expect(TriggerButton).ToHaveAccessibleNameAsync(new Regex(@"\b1\b"));
+    }
+
+    [Fact]
+    public async Task Should_not_move_focus_when_a_notification_is_removed_quietly_from_an_open_centre()
+    {
+        await GoToAsync(_playwrightRoute);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Initialise Session" }).ClickAsync();
+        await Expect(Page.GetByText("Test Message PW-01.")).ToBeAttachedAsync();
+
+        // The page removes the notification after three seconds, which leaves time to open the centre first.
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Remove PW-01 after 3 seconds" }).ClickAsync();
+
+        await OpenCentreFromTriggerAsync();
+
+        var removed = Page.Locator("li").Filter(new() { HasText = "Test Message PW-01." });
+        await Expect(removed).ToBeVisibleAsync();   // still there, so the removal really does happen while the centre is open
+
+        await Expect(removed).ToHaveCountAsync(0, new() { Timeout = 10_000 });
+
+        // The removal button in the centre would have moved focus to the remaining notification. This must not.
+        await Expect(Page.Locator("#blazor-ramp-notification-centre-heading")).ToBeFocusedAsync();
+    }
 }

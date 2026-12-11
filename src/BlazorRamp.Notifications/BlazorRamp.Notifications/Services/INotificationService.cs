@@ -47,10 +47,26 @@ public interface INotificationService
     Task<NotificationItem[]> GetNotifications(NotificationFilter filter = NotificationFilter.Active);
 
 
+    /// <summary>
+    /// Removes a notification without making an announcement. Use it when your application has dealt with what the notification was
+    /// about, for example when the user has completed the task its link led to. If there is no notification with the given
+    /// <see cref="NotificationItem.ID"/>, or it has already been removed, nothing happens.
+    /// </summary>
+    /// <param name="notificationItemID">The <see cref="NotificationItem.ID"/> of the notification to remove.</param>
+    /// <remarks>
+    /// A removed notification is not deleted outright. Its text is cleared and the entry is kept as a placeholder, so that adding a
+    /// notification with the same <see cref="NotificationItem.ID"/> again does not bring it back. Nothing tells a screen reader user
+    /// that the notification has gone and focus is not moved to another notification, so it is intended for when the notification
+    /// centre is closed. If the centre is open, focus can be lost when the notification that has it is removed.
+    /// </remarks>
     Task RemoveNotification(string notificationItemID);
 
-
-    //Task RemoveNotifications();
+    /// <summary>
+    /// Removes every notification without making an announcement. As with <see cref="RemoveNotification"/>, the entries are kept as
+    /// placeholders. It is intended for when the notification centre is closed. If the centre is open, focus moves to the centre
+    /// itself, because it is now empty.
+    /// </summary>
+    Task RemoveNotifications();
 
     /// <summary>
     /// Permanently discards the entries kept for notifications the user has removed. Call it once your server has recorded the

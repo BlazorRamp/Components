@@ -118,7 +118,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         var module = await GetModuleAsync();
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID, false);
     }
-    public async Task RemoveNotification(string notificationItemID, string removedAnnouncementText)
+    public async Task RemoveNotificationAndAnnounce(string notificationItemID, string removedAnnouncementText)
     {
         var module = await GetModuleAsync();
 
@@ -135,7 +135,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);
     }
-    public async Task RemoveNotifications(string removeAllAnnouncementText)
+    public async Task RemoveNotificationsAndAnnounce(string removeAllAnnouncementText)
     {
 
         removeAllAnnouncementText = String.IsNullOrWhiteSpace(removeAllAnnouncementText) ? GlobalValues.Notification_Centre_Removed_All_Text : removeAllAnnouncementText.Trim();

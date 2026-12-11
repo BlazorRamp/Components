@@ -92,7 +92,7 @@ public class NotificationService_Tests
 
         moduleInterop.SetupVoid(GlobalValues.JS_Remove_Notification_Func, _ => true).SetVoidResult();
 
-        await service.RemoveNotification(notificationID, "Remove");
+        await service.RemoveNotificationAndAnnounce(notificationID, "Remove");
 
         var invocation = moduleInterop.VerifyInvoke(GlobalValues.JS_Remove_Notification_Func);
         
@@ -109,7 +109,7 @@ public class NotificationService_Tests
 
         moduleInterop.SetupVoid(GlobalValues.JS_Remove_Notifications_Func, _ => true).SetVoidResult();
 
-        await service.RemoveNotifications(GlobalValues.Notification_Centre_Removed_All_Text);
+        await service.RemoveNotificationsAndAnnounce(GlobalValues.Notification_Centre_Removed_All_Text);
 
         moduleInterop.VerifyInvoke(GlobalValues.JS_Remove_Notifications_Func);
 

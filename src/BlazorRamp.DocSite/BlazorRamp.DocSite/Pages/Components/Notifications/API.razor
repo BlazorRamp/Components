@@ -44,7 +44,7 @@
                         <td>Gets or sets the heading of the notification centre, which is also its accessible name. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notifications".</td>
                     </tr>
                     <tr>
-                        <td>RemoveAllText</td>
+                        <td>RemoveAllButtonText</td>
                         <td>string</td>
                         <td>Gets or sets the text of the button that removes every notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove all".</td>
                     </tr>
@@ -54,7 +54,7 @@
                         <td>Gets or sets the text announced to screen reader users once every notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "All notifications removed".</td>
                     </tr>
                     <tr>
-                        <td>RemoveText</td>
+                        <td>RemoveButtonText</td>
                         <td>string</td>
                         <td>Gets or sets the accessible name of the remove button on each notification. <span class="@CodeSpan.Base">{title}</span> is replaced with the title of the notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove {title}".</td>
                     </tr>
@@ -883,6 +883,11 @@
                         <td>var(--br-comp-all-button-state-active-scale)</td>
                         <td>The scale applied while a button is being pressed - uses the shared component variable.</td>
                     </tr>
+                    <tr>
+                        <td>--br-comp-notification-remove-icon-colour</td>
+                        <td>var(--br-unit-colour-danger)</td>
+                        <td>The colour of the delete icon used for the remove all button icon and the remove button icon in the notification - uses a unit value directly.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -1129,6 +1134,11 @@
                         <td>--br-comp-notification-item-button-state-active-scale</td>
                         <td>var(--br-comp-all-button-state-active-scale)</td>
                         <td>The scale applied while a button is being pressed - uses the shared component variable.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-remove-icon-colour</td>
+                        <td>var(--br-unit-colour-danger)</td>
+                        <td>The colour of the delete icon used for the remove button icon and the remove all button icon in the notification centre - uses a unit value directly.</td>
                     </tr>
                 </tbody>
             </table>
@@ -1409,6 +1419,11 @@
                         <td>--br-comp-notification-trigger-counter-text</td>
                         <td>white</td>
                         <td>The text colour of the counter badge - uses a CSS value directly.</td>
+                    </tr>
+                    <tr>
+                        <td>--br-comp-notification-remove-icon-colour</td>
+                        <td>var(--br-unit-colour-danger)</td>
+                        <td>The colour of the delete icon used for the boht the remove button icon in the notification and the remove all button icon in the notification centre - uses a unit value directly.</td>
                     </tr>
                 </tbody>
             </table>

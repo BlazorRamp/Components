@@ -26,7 +26,7 @@ public partial class NotificationCentre : IAsyncDisposable
     /// Gets or sets the text of the button that removes every notification. If it is <see langword="null"/>, empty or whitespace,
     /// the default text is used.
     /// </summary>
-    [Parameter] public string RemoveAllText { get; set; } = GlobalValues.Notification_Centre_Remove_All_Text;
+    [Parameter] public string RemoveAllButtonText { get; set; } = GlobalValues.Notification_Centre_Remove_All_Button_Text;
 
     /// <summary>
     /// Gets or sets the text announced to screen reader users once every notification has been removed. If it is
@@ -50,7 +50,7 @@ public partial class NotificationCentre : IAsyncDisposable
     /// Gets or sets the text of the button that closes the notification centre. If it is <see langword="null"/>, empty or
     /// whitespace, the default text is used.
     /// </summary>
-    [Parameter] public string CloseText { get; set; } = GlobalValues.Notification_Centre_Close_Text;
+    [Parameter] public string CloseButtonText { get; set; } = GlobalValues.Notification_Centre_Close_Button_Text;
 
     /// <summary>
     /// Gets or sets the text shown when there are no notifications. If it is <see langword="null"/>, empty or whitespace, the
@@ -71,11 +71,11 @@ public partial class NotificationCentre : IAsyncDisposable
     private bool _disposed = false;
 
     private string _headingText         = GlobalValues.Notification_Centre_Heading_Text;
-    private string _removeAllText       = GlobalValues.Notification_Centre_Remove_All_Text;
+    private string _removeAllText       = GlobalValues.Notification_Centre_Remove_All_Button_Text;
     private string _removedAllText      = GlobalValues.Notification_Centre_Removed_All_Text;
     private string _removeText          = GlobalValues.Notification_Item_Remove_Text;
     private string _removedText         = GlobalValues.Notification_Item_Removed_Text;
-    private string _closeText           = GlobalValues.Notification_Centre_Close_Text;
+    private string _closeText           = GlobalValues.Notification_Centre_Close_Button_Text;
     private string _noNotificationsText = GlobalValues.Notification_Centre_No_Notifications_Text;
     private string _closeButtonID       = Guid.NewGuid().ToString();
     private bool _removeAllCalled = false;
@@ -89,11 +89,11 @@ public partial class NotificationCentre : IAsyncDisposable
     protected override void OnParametersSet()
     {
         _headingText         = String.IsNullOrWhiteSpace(HeadingText)         ? GlobalValues.Notification_Centre_Heading_Text          : HeadingText.Trim();
-        _removeAllText       = String.IsNullOrWhiteSpace(RemoveAllText)       ? GlobalValues.Notification_Centre_Remove_All_Text       : RemoveAllText.Trim();
+        _removeAllText       = String.IsNullOrWhiteSpace(RemoveAllButtonText)       ? GlobalValues.Notification_Centre_Remove_All_Button_Text       : RemoveAllButtonText.Trim();
         _removedAllText      = String.IsNullOrWhiteSpace(RemovedAllText)      ? GlobalValues.Notification_Centre_Removed_All_Text      : RemovedAllText.Trim();
         _removeText          = String.IsNullOrWhiteSpace(RemoveText)          ? GlobalValues.Notification_Item_Remove_Text             : RemoveText.Trim();
         _removedText         = String.IsNullOrWhiteSpace(RemovedText)         ? GlobalValues.Notification_Item_Removed_Text            : RemovedText.Trim();
-        _closeText           = String.IsNullOrWhiteSpace(CloseText)           ? GlobalValues.Notification_Centre_Close_Text            : CloseText.Trim();
+        _closeText           = String.IsNullOrWhiteSpace(CloseButtonText)           ? GlobalValues.Notification_Centre_Close_Button_Text            : CloseButtonText.Trim();
         _noNotificationsText = String.IsNullOrWhiteSpace(NoNotificationsText) ? GlobalValues.Notification_Centre_No_Notifications_Text : NoNotificationsText.Trim();
 
         if (CentreShortcut is not null && CentreShortcut.IsValid()) _centreShortcut = CentreShortcut;
@@ -158,7 +158,7 @@ public partial class NotificationCentre : IAsyncDisposable
 
         _notificationItems.Clear();
 
-        await ((NotificationService)NotificationService).RemoveNotifications(_removedAllText);
+        await ((NotificationService)NotificationService).RemoveNotificationsAndAnnounce(_removedAllText);
         
         _removeAllCalled = false;
     }

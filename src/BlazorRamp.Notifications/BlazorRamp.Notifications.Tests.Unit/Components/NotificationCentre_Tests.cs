@@ -74,7 +74,7 @@ public class NotificationCentre_Tests
 
             var removeAllText = "Remove all notifications";
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllText,removeAllText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllButtonText,removeAllText));
 
             await centreComponent.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
@@ -90,11 +90,11 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllText, removeAllText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllButtonText, removeAllText));
 
             await centreComponent.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
-            centreComponent.Find($".{GlobalValues.Notification_Centre_Button_Class} > span:last-child").TextContent.Should().Be(GlobalValues.Notification_Centre_Remove_All_Text);
+            centreComponent.Find($".{GlobalValues.Notification_Centre_Button_Class} > span:last-child").TextContent.Should().Be(GlobalValues.Notification_Centre_Remove_All_Button_Text);
         }
 
         [Fact]
@@ -103,7 +103,7 @@ public class NotificationCentre_Tests
             await using var context = new BunitContext();
             var removeAllText = "Remove all notifications";
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllText, removeAllText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllButtonText, removeAllText));
 
             var removeAllButtons = centreComponent.FindAll($".{GlobalValues.Notification_Centre_Button_Class} > span:last-child");
 
@@ -118,7 +118,7 @@ public class NotificationCentre_Tests
 
             var closeText = "Close dialog";
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.CloseText, closeText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.CloseButtonText, closeText));
             /*
                 * With no items should be the only button on the dialog. 
             */ 
@@ -134,12 +134,12 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.CloseText, closeText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.CloseButtonText, closeText));
 
             /*
                 * With no items should be the only button on the dialog. 
             */
-            centreComponent.Find($".{GlobalValues.Notification_Centre_Button_Class}").TextContent.Should().Be(GlobalValues.Notification_Centre_Close_Text);
+            centreComponent.Find($".{GlobalValues.Notification_Centre_Button_Class}").TextContent.Should().Be(GlobalValues.Notification_Centre_Close_Button_Text);
         }
 
 

@@ -63,7 +63,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: var(--br-unit-space-3);
+        gap: var(--br-unit-space-5);
     }
 
     &__link {
@@ -106,6 +106,7 @@
         aspect-ratio: 1/1;
         min-height: var(--br-unit-wcag-target-2a);
         margin-inline-start: auto;
+        flex-shrink:0;
 
         &:active {
             transform: scale(var(--br-comp-notification-item-button-state-active-scale));
@@ -129,6 +130,7 @@
         @include remove-icon;
         aspect-ratio: 1/1;
         height: 1.5rem;
+
     }
 }
 

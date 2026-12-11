@@ -565,6 +565,7 @@
   --br-comp-data-table-alternate-row: var(--br-unit-colour-neutral-70);
   --br-comp-all-button-border-colour: var(--br-unit-colour-primary-20);
   --br-comp-all-border-interactive-colour: var(--br-unit-colour-primary-20);
+  --br-comp-notification-remove-icon-colour: var(--br-unit-colour-danger-light);
   --br-cls-accent-lighter: var(--br-unit-colour-accent-darker);
   --br-cls-accent-light: var(--br-unit-colour-accent-dark);
   --br-cls-accent-dark: var(--br-unit-colour-accent-light);

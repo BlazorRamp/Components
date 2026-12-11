@@ -75,7 +75,7 @@ public partial class Notification
 
         StateHasChanged();
 
-        await ((NotificationService)NotificationService).RemoveNotification(notificationItemID, _removedText);
+        await ((NotificationService)NotificationService).RemoveNotificationAndAnnounce(notificationItemID, _removedText);
        
     }
 
