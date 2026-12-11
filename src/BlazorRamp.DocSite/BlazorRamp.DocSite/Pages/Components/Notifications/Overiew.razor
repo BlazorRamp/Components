@@ -1,5 +1,4 @@
-﻿
-@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Overview}")]
+﻿@attribute [Route($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Overview}")]
 
 <PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Overview</PageTitle>
 
@@ -7,14 +6,104 @@
 
 <h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Overview</h1>
 
+<p>
+    The Notifications component gives your users somewhere to keep the messages your application sends them. Instead of a message that appears for a few seconds and then disappears, each notification
+    waits in a notification centre until the user has read it and chosen to remove it. You place a <span class="@CodeSpan.Base">&lt;NotificationTrigger /&gt;</span>, a button that shows how many notifications
+    are waiting, wherever it suits your layout, and a single <span class="@CodeSpan.Base">&lt;NotificationCentre /&gt;</span>, added once, which lists the notifications in a dialog. Your code adds
+    notifications with the <span class="@CodeSpan.Base">INotificationService</span>. The centre opens from the trigger, or from the keyboard with
+    <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Alt/Option + A</kbd>.
+</p>
+
+<p>
+    The design follows the "messages holder" described in Adrian Roselli's article
+    <a class="@GlobalValues.Link_Class" target="_blank" href="https://adrianroselli.com/2020/01/defining-toast-messages.html">Defining 'Toast' Messages (opens in new window)</a>.
+    Toasts are easy to miss. A user with a screen magnifier may never see one, and anyone who looks away for a moment loses it. Messages that disappear after a few seconds also put you at odds with
+    WCAG 2.2.1 Timing Adjustable. The usual alternative, a live region, announces only raw text, so it can't offer a link or a button, and a message that needs either has to be a dialog with managed focus.
+    A notification centre does both jobs. The message is announced when it arrives, and it stays until the user dismisses it. It is the same idea as the notification areas in Android, iOS, Windows and macOS,
+    so users are likely to recognise it.
+</p>
+
+<p>
+    The article also lists the drawbacks of this approach, chiefly that users have to know the centre exists, and that a notification counter can seem like a dark pattern. The trigger is therefore always
+    visible on the page, shows how many notifications are waiting, and can show a text label beside or below its icon, as it does on this site. A user who prefers the keyboard can open the centre
+    with a shortcut, which can be changed if it clashes with one of your own.
+</p>
+
+<p>
+    When you add a notification, the trigger's count goes up and its bell rings, unless the user has asked for reduced motion. Screen reader users hear an announcement, with text that you provide,
+    so they know something has arrived without having their focus moved. A notification has a title, an optional message and an optional link with text such as "View this message".
+    Each notification also shows how long ago it was created, and the newest is shown first.
+</p>
+
+<p>
+    The centre is a modal dialog, so while it is open focus stays inside it and the page behind it can't be reached. It closes with the Close button or with
+    <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd>, and focus then returns to the trigger. Every notification has its own remove button, and a Remove all button removes the lot. Removals
+    are announced, and focus moves to a neighbouring notification so that keyboard and screen reader users don't lose their place. Following a notification's link closes the centre first, unless the link
+    opens in a new tab or window, in which case the centre stays open. If you give the notification an <span class="@CodeSpan.Base">ActionFocusID</span>, focus moves to that element on the page the link goes to.
+    Without one, focus returns to the trigger, and your application's own focus handling, such as Blazor's <span class="@CodeSpan.Base">FocusOnNavigate</span>, decides where it goes next.
+</p>
+
+<p>
+    Notifications live in the browser. By default they are held in memory and are lost when the page is refreshed. If you call <span class="@CodeSpan.Base">InitialiseSession</span> with a key that identifies the
+    user, such as a hash of their user id, they are also kept in the browser's session storage for that tab, so they survive a refresh, and they are never shown to anyone the key doesn't belong to. The same call
+    can add notifications loaded from your server. A notification the user has removed is remembered, so supplying it again doesn't bring it back, and once your server has recorded the removals you can discard
+    them with <span class="@CodeSpan.Base">PurgeRemovedNotifications</span>. Call <span class="@CodeSpan.Base">ClearSession</span> when the user logs out, so that the next person to use the browser can't see them.
+</p>
+
+<p>
+    The heading, button text, hint text and announcements can all be changed, which also makes them easy to localise. The shortcut can be any letter or digit combined with Alt, Ctrl or Meta, and the trigger can
+    be icon only or show its text. The appearance of the centre, the notifications and the trigger is controlled with CSS variables.
+</p>
+
+<p>
+    <strong>Important: </strong>The components only work when they are interactive, so they must be rendered with one of Blazor's interactive render modes (Server, WebAssembly or Auto).
+    Add a single <span class="@CodeSpan.Base">NotificationCentre</span>, normally to your main layout, because the trigger and the keyboard shortcut open the centre that is on the page.
+</p>
+
+<p>
+    <strong>Important: </strong>The service works by calling into the browser, so its methods can't be used while Blazor is prerendering, which is the first pass where the server builds the page
+    before it becomes interactive. Call them from an event handler, such as a button click, or from <span class="@CodeSpan.Base">OnAfterRenderAsync</span>.
+</p>
+
+<p>
+    <strong>Important: </strong>When a user follows a notification's link, you will usually want focus to land on the new page, so that screen reader users know the page has changed.
+    Blazor's <span class="@CodeSpan.Base">FocusOnNavigate</span> does this by focusing a heading as soon as the navigation finishes, so it can only focus a heading that is already on the page at that moment.
+    In an application where each page chooses its own render mode, a destination page that is interactive with prerendering turned off doesn't show its heading until after the navigation has finished.
+    Focus then stays on the trigger. To be certain that focus lands where you want, set <span class="@CodeSpan.Base">ActionFocusID</span> on the notification to the id of an element on the destination page.
+    The centre waits a short time for that element to appear before giving up.
+</p>
+
+<p>
+    <strong>Important: </strong>In Chrome on Android with TalkBack, native dialogs can be read more than once when they open, and again after focus moves inside them. This is a browser issue, not one
+    specific to this component, and it is being tracked as <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+    Firefox on Android is not affected. <strong>Talkback when paired with Firefox works as expected.</strong>
+</p>
 
 <GoTo LabelText="Notifications overview page examples" />
 
+<section class="@Section.Base @Section.Bordered @Section.Radius(SectionRadius.Content)">
+    <h2 class="@Section.Heading.Base @Section.Heading.MobileCentred @Section.Heading.FontSize(UnitFontSize.Two) @Margin.BlockEnd(UnitSpace.Five)">
+        Adding notifications
+    </h2>
+
+    <p>
+        These buttons add notifications with the <span class="@CodeSpan.Base">AddNotificationItem</span> and <span class="@CodeSpan.Base">AddNotificationItems</span> methods. Use the trigger on this site, or
+        <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Alt/Option + A</kbd>, to open the notification centre and read them. Each notification has a link to this component's API page,
+        so you can also try following one.
+    </p>
+    <p>
+        <strong>Note: </strong>A counter only defined on this page is used to add a number to the end of the message title, this will reset if you move away and come back, but each message is unique with a unique id.
+    </p>
+    <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetColGap(UnitGapSize.Four)">
+        <button type="button" class="@Button.Base" @onclick="AddNotification">Add a notification</button>
+        <button type="button" class="@Button.Base" @onclick="AddNotifications">Add three notifications</button>
+    </div>
+</section>
 
 <GoTo LabelText="Notifications overview page navigation" />
 
 <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @LayoutAlignment.JustifyContent(UnitJustifyContent.SpaceBetween) @LayoutAlignment.AlignItems(UnitAlignItems.Centre)">
-        <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_NavGroup}/{GlobalValues.Common_Page_Path_Usage}")">
+    <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_NavGroup}/{GlobalValues.Common_Page_Path_Usage}")">
         <span class="@SvgIcon.Base @SvgIcon.Size(UnitIconSize.ExtraLarge)" aria-hidden="true" style="--_svg-icon-source:var(--svg-left-arrow-circle-icon)"></span>
         <span>@GlobalValues.Component_Name_NavGroup - @GlobalValues.Common_Page_Title_Usage</span>
 
@@ -26,3 +115,47 @@
     </a>
 </div>
 
+@code {
+    [Inject] INotificationService NotificationService { get; set; } = default!;
+
+    private int _notificationCount;
+
+    private static string ApiPageUrl => $"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}";
+
+    private async Task AddNotification()
+    {
+        _notificationCount++;
+
+        var notificationItem = new NotificationItem
+        {
+            Title = $"Example notification {_notificationCount}",
+            Message = "Added from the Notifications overview page.",
+            ActionText = "View the Notifications API",
+            ActionUrl = ApiPageUrl
+        };
+
+        await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
+    }
+
+    private async Task AddNotifications()
+    {
+        var notificationItems = new NotificationItem[3];
+
+        for (var index = 0; index < notificationItems.Length; index++)
+        {
+            _notificationCount++;
+
+            await Task.Delay(10); // just so the time based ordering looks ok with the counter as otherwise it may look odd.
+
+            notificationItems[index] = new NotificationItem
+            {
+                Title = $"Example notification {_notificationCount}",
+                Message = "Added from the Notifications overview page.",
+                ActionText = "View the Notifications API",
+                ActionUrl = ApiPageUrl
+            };
+        }
+
+        await NotificationService.AddNotificationItems(notificationItems, "3 new notifications");
+    }
+}

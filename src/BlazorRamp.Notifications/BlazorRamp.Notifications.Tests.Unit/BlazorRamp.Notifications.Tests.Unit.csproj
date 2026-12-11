@@ -12,13 +12,14 @@
   <ItemGroup>
 	  <PackageReference Include="bunit" Version="2.15.2" />
 	  <PackageReference Include="FluentAssertions" Version="8.11.0" />
-	  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+	  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 	  <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-	  <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+	  <PackageReference Include="System.Text.Json" Version="11.0.1" />
+	  <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	  </PackageReference>
-	  <PackageReference Include="xunit.v3" Version="4.0.3" />
+	  <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
 
@@ -32,6 +33,11 @@
   </ItemGroup>
   <ItemGroup>
 	  <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Microsoft.Extensions.Validation">
+      <Version>11.0.1</Version>
+    </PackageReference>
   </ItemGroup>
 
 </Project>

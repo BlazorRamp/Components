@@ -113,6 +113,11 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         if (true == itemAdded) await _liveRegionService.MakeAnnouncement(new Announcement(announcementText, AnnouncementType.Info), true);
     }
 
+    public async Task RemoveNotification(string notificationItemID)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID, false);
+    }
     public async Task RemoveNotification(string notificationItemID, string removedAnnouncementText)
     {
         var module = await GetModuleAsync();
@@ -124,6 +129,12 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID);
     }
 
+    public async Task RemoveNotifications()
+    {
+        var module = await GetModuleAsync();
+
+        await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);
+    }
     public async Task RemoveNotifications(string removeAllAnnouncementText)
     {
 
@@ -131,9 +142,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         await _liveRegionService.MakeAnnouncement(new Announcement(removeAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Polite), false);
 
-        var module = await GetModuleAsync();
-
-        await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notifications_Func);
+        await RemoveNotifications();
     }
 
     public async Task PurgeRemovedNotifications(string[] notificationItemIDs)

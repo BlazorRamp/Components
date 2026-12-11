@@ -224,7 +224,7 @@ const markNotificationItemAsDeleted = (notificationItem: NotificationItem):void 
 
 };
 
-const removeNotificationItem = (notificationItemId: string): void => {
+const removeNotificationItem = (notificationItemId: string, moveFocus: boolean = true): void => {
 
     const existingItem = _notificationItems.find(item => item.id === notificationItemId);
 
@@ -234,12 +234,11 @@ const removeNotificationItem = (notificationItemId: string): void => {
 
     const itemIndex = _notificationItems.indexOf(existingItem);
 
-    const itemToFocus =
-        _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted) ??   // nearest earlier item
-        _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted);              // otherwise nearest later item
+    const itemToFocus = _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted) ??  // nearest earlier item   
+        _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted)            // otherwise nearest later item
+       
 
-
-    saveAndNotifyServices(itemToFocus?.id ?? null);
+    saveAndNotifyServices(moveFocus ? (itemToFocus?.id ?? null) : null);
     
 };
 

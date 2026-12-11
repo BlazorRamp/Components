@@ -149,15 +149,15 @@ const markNotificationItemAsDeleted = (notificationItem) => {
     notificationItem.actionFocusId = null;
     notificationItem.displayTime = "";
 };
-const removeNotificationItem = (notificationItemId) => {
+const removeNotificationItem = (notificationItemId, moveFocus = true) => {
     const existingItem = _notificationItems.find(item => item.id === notificationItemId);
     if (!existingItem || existingItem.isDeleted)
         return;
     markNotificationItemAsDeleted(existingItem);
     const itemIndex = _notificationItems.indexOf(existingItem);
-    const itemToFocus = _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted) ?? // nearest earlier item
-        _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted); // otherwise nearest later item
-    saveAndNotifyServices(itemToFocus?.id ?? null);
+    const itemToFocus = _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted) ?? // nearest earlier item   
+        _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted); // otherwise nearest later item
+    saveAndNotifyServices(moveFocus ? (itemToFocus?.id ?? null) : null);
 };
 const removeNotificationItems = () => {
     if (!_notificationItems.some(item => !item.isDeleted))

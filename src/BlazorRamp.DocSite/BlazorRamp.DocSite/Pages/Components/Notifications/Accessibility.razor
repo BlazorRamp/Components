@@ -7,7 +7,10 @@
 <h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Accessibility . . In Progress . . </h1>
 
 <p>
-
+    There isn't an established W3C ARIA Authoring Practices Guide (APG) pattern for a Notification centre, however, its a know pattern when dealing with messages to negate the 
+    issues with displaying on screen notifications. This component follows all the best practices with regards to focus management. When removing a message from the centre, focus is placed on the next
+    logical message or on the dialog itself if none exists. Closing the dialog either via the <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> key, or the close button retruns focus 
+    to the triggering elment.
 </p>
 
 
@@ -33,6 +36,17 @@
 <p>
     <strong>Note: </strong> Testing was performed with the latest browser and assistive technologies versions that were available at the time of testing (see release history on the installation page for approximate testing dates)
 </p>
+
+<h2 id="screen-reader-quirks">Screen reader quirks or known issues</h2>
+
+<ul aria-labelledby="screen-reader-quirks">
+
+    <li>
+        <b>Talkback.</b> There are know bugs with Talkback and the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox). 
+        Talkback on opening dialog elements will read the contents three times. In the case of the list of messages in the Notifications centre, it appears to cache this list as when you
+        remove an item, it then tries to read the full list three times including the item that was removed. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+    </li>
+</ul>
 
 <GoTo LabelText="Notifications accessibility page navigation" />
 

@@ -158,7 +158,7 @@ public partial class NotificationCentre : IAsyncDisposable
 
         _notificationItems.Clear();
 
-        await NotificationService.RemoveNotifications(_removedAllText);
+        await ((NotificationService)NotificationService).RemoveNotifications(_removedAllText);
         
         _removeAllCalled = false;
     }
