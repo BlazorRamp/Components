@@ -36,9 +36,22 @@ public partial class NotificationCentre : IAsyncDisposable
 
     /// <summary>
     /// Gets or sets the accessible name of the remove button on each notification. <c>{title}</c> is replaced with the title of the
-    /// notification. If it is <see langword="null"/>, empty or whitespace, the default text is used.
+    /// notification. If it is <see langword="null"/>, empty or whitespace, the default text of "Remove {title}" is used.
     /// </summary>
-    [Parameter] public string RemoveText { get; set; } = GlobalValues.Notification_Item_Remove_Text;
+    [Parameter] public string RemoveButtonAriaLabel { get; set; } = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
+
+    /// <summary>
+    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> paramenter has not been 
+    /// set to true.
+    /// If it is <see langword="null"/>, empty or whitespace, the default text of "Remove" is used.
+    /// </summary>
+    [Parameter] public string RemoveButtonText { get; set; } = GlobalValues.Notification_Item_Remove_Button_Text;
+
+    /// <summary>
+    /// Gets or sets whether the visible text on the remove button is shown or only the icon if set to true.
+    /// Defaults to false.
+    /// </summary>
+    [Parameter] public bool RemoveButtonIconOnly { get; set; } = false;
 
     /// <summary>
     /// Gets or sets the text announced to screen reader users once a single notification has been removed. If it is
@@ -73,7 +86,8 @@ public partial class NotificationCentre : IAsyncDisposable
     private string _headingText         = GlobalValues.Notification_Centre_Heading_Text;
     private string _removeAllText       = GlobalValues.Notification_Centre_Remove_All_Button_Text;
     private string _removedAllText      = GlobalValues.Notification_Centre_Removed_All_Text;
-    private string _removeText          = GlobalValues.Notification_Item_Remove_Text;
+    private string _removeAriaLabel     = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
+    private string _removeButtonText    = GlobalValues.Notification_Item_Remove_Button_Text;
     private string _removedText         = GlobalValues.Notification_Item_Removed_Text;
     private string _closeText           = GlobalValues.Notification_Centre_Close_Button_Text;
     private string _noNotificationsText = GlobalValues.Notification_Centre_No_Notifications_Text;
@@ -88,13 +102,14 @@ public partial class NotificationCentre : IAsyncDisposable
     /// </summary>
     protected override void OnParametersSet()
     {
-        _headingText         = String.IsNullOrWhiteSpace(HeadingText)         ? GlobalValues.Notification_Centre_Heading_Text          : HeadingText.Trim();
-        _removeAllText       = String.IsNullOrWhiteSpace(RemoveAllButtonText)       ? GlobalValues.Notification_Centre_Remove_All_Button_Text       : RemoveAllButtonText.Trim();
-        _removedAllText      = String.IsNullOrWhiteSpace(RemovedAllText)      ? GlobalValues.Notification_Centre_Removed_All_Text      : RemovedAllText.Trim();
-        _removeText          = String.IsNullOrWhiteSpace(RemoveText)          ? GlobalValues.Notification_Item_Remove_Text             : RemoveText.Trim();
-        _removedText         = String.IsNullOrWhiteSpace(RemovedText)         ? GlobalValues.Notification_Item_Removed_Text            : RemovedText.Trim();
-        _closeText           = String.IsNullOrWhiteSpace(CloseButtonText)           ? GlobalValues.Notification_Centre_Close_Button_Text            : CloseButtonText.Trim();
-        _noNotificationsText = String.IsNullOrWhiteSpace(NoNotificationsText) ? GlobalValues.Notification_Centre_No_Notifications_Text : NoNotificationsText.Trim();
+        _headingText         = String.IsNullOrWhiteSpace(HeadingText)           ? GlobalValues.Notification_Centre_Heading_Text             : HeadingText.Trim();
+        _removeAllText       = String.IsNullOrWhiteSpace(RemoveAllButtonText)   ? GlobalValues.Notification_Centre_Remove_All_Button_Text   : RemoveAllButtonText.Trim();
+        _removedAllText      = String.IsNullOrWhiteSpace(RemovedAllText)        ? GlobalValues.Notification_Centre_Removed_All_Text         : RemovedAllText.Trim();
+        _removeAriaLabel     = String.IsNullOrWhiteSpace(RemoveButtonAriaLabel) ? GlobalValues.Notification_Item_Remove_Button_AccName_Text : RemoveButtonAriaLabel.Trim();
+        _removeButtonText    = String.IsNullOrWhiteSpace(RemoveButtonText)      ? GlobalValues.Notification_Item_Remove_Button_Text         : RemoveButtonText.Trim();
+        _removedText         = String.IsNullOrWhiteSpace(RemovedText)           ? GlobalValues.Notification_Item_Removed_Text               : RemovedText.Trim();
+        _closeText           = String.IsNullOrWhiteSpace(CloseButtonText)       ? GlobalValues.Notification_Centre_Close_Button_Text        : CloseButtonText.Trim();
+        _noNotificationsText = String.IsNullOrWhiteSpace(NoNotificationsText)   ? GlobalValues.Notification_Centre_No_Notifications_Text    : NoNotificationsText.Trim();
 
         if (CentreShortcut is not null && CentreShortcut.IsValid()) _centreShortcut = CentreShortcut;
 

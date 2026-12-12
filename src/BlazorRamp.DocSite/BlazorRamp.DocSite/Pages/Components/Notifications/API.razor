@@ -54,9 +54,25 @@
                         <td>Gets or sets the text announced to screen reader users once every notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "All notifications removed".</td>
                     </tr>
                     <tr>
-                        <td>RemoveButtonText</td>
+                        <td>RemoveButtonAriaLabel</td>
                         <td>string</td>
                         <td>Gets or sets the accessible name of the remove button on each notification. <span class="@CodeSpan.Base">{title}</span> is replaced with the title of the notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove {title}".</td>
+                    </tr>
+                    <tr>
+                        <td>RemoveButtonText</td>
+                        <td>string</td>
+                        <td>
+                            Gets or sets the visible text used by the remove button on each notification if the <span class="@CodeSpan.Base">RemoveButtonIconOnly</span> paramenter has not been
+                            set to true.If it is <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default text of "Remove" is used.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>RemoveButtonIconOnly</td>
+                        <td>bool</td>
+                        <td>
+                            Gets or sets whether the visible text on the remove button is shown or only the icon if set to true.
+                            Defaults to false.
+                        </td>
                     </tr>
                     <tr>
                         <td>RemovedText</td>

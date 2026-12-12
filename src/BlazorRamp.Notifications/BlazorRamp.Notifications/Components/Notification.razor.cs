@@ -21,21 +21,36 @@ public partial class Notification
     [Parameter] public NotificationItem NotificationItem { get; set; } = default!;
 
     /// <summary>
-    /// Gets or sets the accessible name of the remove button. <c>{title}</c> is replaced with the title of the notification. If it
-    /// is <see langword="null"/>, empty or whitespace, the default text is used.
+    /// Gets or sets the accessible name of the remove button on each notification. <c>{title}</c> is replaced with the title of the
+    /// notification. If it is <see langword="null"/>, empty or whitespace, the default text of "Remove {title}" is used.
     /// </summary>
-    [Parameter] public string RemoveText { get; set; } = GlobalValues.Notification_Item_Remove_Text;
+    [Parameter] public string RemoveButtonAriaLabel { get; set; } = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
+
+    /// <summary>
+    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> paramenter has not been 
+    /// set to true.
+    /// If it is <see langword="null"/>, empty or whitespace, the default text of "Remove" is used.
+    /// </summary>
+    [Parameter] public string RemoveButtonText { get; set; } = GlobalValues.Notification_Item_Remove_Button_Text;
+
+    /// <summary>
+    /// Gets or sets whether the visible text on the remove button is shown or only the icon if set to true.
+    /// Defaults to false.
+    /// </summary>
+    [Parameter] public bool RemoveButtonIconOnly { get; set; } = false;
 
     /// <summary>
     /// Gets or sets the text announced to screen reader users once the notification has been removed. If it is
-    /// <see langword="null"/>, empty or whitespace, the default text is used. Unlike <see cref="RemoveText"/>, <c>{title}</c> is not replaced.
+    /// <see langword="null"/>, empty or whitespace
     /// </summary>
     [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
 
     [Inject] private INotificationService NotificationService { get; set; } = default!;
 
     private bool _displayActions = false;
-    private string _removeText = GlobalValues.Notification_Item_Remove_Text;
+    private string _removeAriaLabel = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
+
+    private string _removeButtonText = GlobalValues.Notification_Item_Remove_Button_Text;
     private string _removedText = GlobalValues.Notification_Item_Removed_Text;
 
     private string _formattedMessage = String.Empty;
@@ -54,10 +69,10 @@ public partial class Notification
     /// </summary>
     protected override void OnParametersSet()
     {
-        _removeText     = String.IsNullOrWhiteSpace(RemoveText) ? GlobalValues.Notification_Item_Remove_Text : RemoveText.Trim();
-        _removedText    = String.IsNullOrWhiteSpace(RemovedText) ? GlobalValues.Notification_Item_Removed_Text : RemovedText.Trim();
-
-        _removeText    = _removeText.Replace("{title}", NotificationItem?.Title ?? "");
+        _removeAriaLabel  = String.IsNullOrWhiteSpace(RemoveButtonAriaLabel) ? GlobalValues.Notification_Item_Remove_Button_AccName_Text : RemoveButtonAriaLabel.Trim();
+        _removeButtonText = String.IsNullOrWhiteSpace(RemoveButtonText) ? GlobalValues.Notification_Item_Remove_Button_Text : RemoveButtonText.Trim();
+        _removedText      = String.IsNullOrWhiteSpace(RemovedText) ? GlobalValues.Notification_Item_Removed_Text : RemovedText.Trim();
+        _removeAriaLabel  = _removeAriaLabel.Replace("{title}", NotificationItem?.Title ?? "");
 
         _formattedMessage = String.IsNullOrWhiteSpace(NotificationItem!.Message) ? "" : NotificationItem.Message.Trim().Replace("\r\n", "\n");
 

@@ -87,9 +87,11 @@
         display: flow;
         padding: var(--br-unit-space-2);
         margin: 0;
-        justify-content: center;
+        gap: var(--br-unit-space-3);
+        justify-content: start;
         align-items: center;
-        appearance: none;
+        padding-block: var(--br-unit-space-2);
+        padding-inline: var(--br-unit-space-4);
         background-color: var(--br-comp-notification-item-button-background);
         color: var(--br-comp-notification-item-button-text);
         font-family: var(--br-comp-notification-item-button-font-family);
@@ -103,10 +105,9 @@
         border-style: var(--br-comp-notification-item-button-border-style);
         border-color: var(--br-comp-notification-item-button-border-colour);
         cursor: pointer;
-        aspect-ratio: 1/1;
         min-height: var(--br-unit-wcag-target-2a);
-        margin-inline-start: auto;
-        flex-shrink:0;
+        flex-shrink: 0;
+
 
         &:active {
             transform: scale(var(--br-comp-notification-item-button-state-active-scale));
@@ -128,9 +129,12 @@
 
     &__remove-icon {
         @include remove-icon;
-        aspect-ratio: 1/1;
-        height: 1.5rem;
+        height: 1.75em;
+        width: 1.75em;
+    }
 
+    &--icon-only {
+        aspect-ratio: 1/1;
     }
 }
 

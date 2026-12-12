@@ -175,7 +175,7 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveText, "Delete {title} now"));
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, "Delete {title} now"));
 
             await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
@@ -195,13 +195,13 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveText, removeText));
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, removeText));
 
             await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(1)));
 
             centre.WaitForAssertion(() =>
                 centre.Find("li button[aria-label]").GetAttribute("aria-label").Should()
-                      .Be(GlobalValues.Notification_Item_Remove_Text.Replace("{title}", "Notification 1")));
+                      .Be(GlobalValues.Notification_Item_Remove_Button_AccName_Text.Replace("{title}", "Notification 1")));
         }
 
     }

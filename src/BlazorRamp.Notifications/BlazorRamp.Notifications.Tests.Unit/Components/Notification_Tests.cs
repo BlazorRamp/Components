@@ -70,7 +70,7 @@ public class Notification_Tests
 
             var removeText = "Remove {title}";
 
-            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveText,removeText));
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveButtonAriaLabel,removeText));
 
             var removeButton = notification.Find("button");
 
@@ -91,14 +91,14 @@ public class Notification_Tests
             await using var context = new BunitContext();
 
 
-            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveText, removeText));
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveButtonAriaLabel, removeText));
 
             var removeButton = notification.Find("button");
 
             using (new AssertionScope())
             {
                 removeButton.TextContent.Should().BeEmpty();
-                removeButton.GetAttribute("aria-label").Should().Be(GlobalValues.Notification_Item_Remove_Text.Replace("{title}",_notification.Title));
+                removeButton.GetAttribute("aria-label").Should().Be(GlobalValues.Notification_Item_Remove_Button_AccName_Text.Replace("{title}",_notification.Title));
             }
         }
 

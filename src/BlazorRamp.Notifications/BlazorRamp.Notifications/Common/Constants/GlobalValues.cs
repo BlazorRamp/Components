@@ -40,7 +40,9 @@ internal class GlobalValues
     public const string Notification_Centre_Remove_All_Button_Text  = "Remove all";
     public const string Notification_Centre_Removed_All_Text = "All notifications removed";
     public const string Notification_Centre_Close_Button_Text      = "Close";
-    public const string Notification_Item_Remove_Text       = "Remove {title}";
+    public const string Notification_Item_Remove_Button_AccName_Text       = "Remove {title}";
+
+    public const string Notification_Item_Remove_Button_Text = "Remove";
     public const string Notification_Item_Removed_Text      = "Notification removed";
     public const string Notification_Centre_No_Notifications_Text = "No notifications";
 
@@ -64,22 +66,20 @@ internal class GlobalValues
     public const string Notification_Centre_Button_Class = $"{Notification_Centre_Class}__button";
     public const string Notification_Centre_Remove_Icon_Class = $"{Notification_Centre_Class}__remove-icon";
 
-    public const string Notification_Item_Class            = "br-notification-item";
-    public const string Notification_Item_Title_Area_Class = $"{Notification_Item_Class}__title-area";
-    public const string Notification_Item_Title_Class      = $"{Notification_Item_Class}__title";
-    public const string Notification_Item_Time_Class       = $"{Notification_Item_Class}__time";
-    public const string Notification_Item_Content_Class    = $"{Notification_Item_Class}__content";
-
-    public const string Notification_Item_Link_Class       = $"{Notification_Item_Class}__link";
+    public const string Notification_Item_Class             = "br-notification-item";
+    public const string Notification_Item_Modifier_Class    = $"{Notification_Item_Class}--removing";
+    public const string Notification_Item_Title_Area_Class  = $"{Notification_Item_Class}__title-area";
+    public const string Notification_Item_Title_Class       = $"{Notification_Item_Class}__title";
+    public const string Notification_Item_Time_Class        = $"{Notification_Item_Class}__time";
+    public const string Notification_Item_Content_Class     = $"{Notification_Item_Class}__content";
+    public const string Notification_Item_Link_Class        = $"{Notification_Item_Class}__link";
     public const string Notification_Item_Footer_Area_Class = $"{Notification_Item_Class}__footer-area";
-
-    public const string Notification_Item_Button_Class       = $"{Notification_Item_Class}__button";
-
+    public const string Notification_Item_Button_Class      = $"{Notification_Item_Class}__button";
     public const string Notification_Item_Remove_Icon_Class = $"{Notification_Item_Class}__remove-icon";
+    public const string Notification_Trigger_Class          = "br-notification-trigger";
 
-    public const string Notification_Item_Modifier_Class = $"{Notification_Item_Class}--removing";
+    public const string Notification_Item_Icon_Only_Modifier_Class = $"{Notification_Item_Button_Class}--icon-only";
 
-    public const string Notification_Trigger_Class      = "br-notification-trigger";
 
     public const string Notification_Trigger_Icon_Area_Class = $"{Notification_Trigger_Class}__icon-area";
     public const string Notification_Trigger_Icon_Class = $"{Notification_Trigger_Class}__icon";

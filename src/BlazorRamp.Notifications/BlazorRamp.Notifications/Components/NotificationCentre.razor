@@ -22,7 +22,7 @@
                     @foreach (var notificationItem in _notificationItems)
                     {
                         <li @key="notificationItem.ID">
-                            <Notification NotificationItem="notificationItem" RemoveText="@_removeText" RemovedText="@_removedText" />
+                            <Notification NotificationItem="notificationItem" RemoveButtonAriaLabel="@_removeAriaLabel" RemoveButtonIconOnly="RemoveButtonIconOnly" RemoveButtonText="@_removeButtonText" RemovedText="@_removedText" />
                         </li>
                       
                     }
