@@ -5,6 +5,7 @@ using BlazorRamp.Notifications.Common.Models;
 using BlazorRamp.Notifications.Services;
 using Bunit;
 using FluentAssertions;
+using FluentAssertions.Execution;
 using Microsoft.Extensions.DependencyInjection;
 using NotificationsCentreComponent = BlazorRamp.Notifications.Components.NotificationCentre;
 
@@ -74,7 +75,7 @@ public class NotificationCentre_Tests
 
             var removeAllText = "Remove all notifications";
 
-            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllButtonText,removeAllText));
+            var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveAllButtonText, removeAllText));
 
             await centreComponent.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
@@ -121,7 +122,7 @@ public class NotificationCentre_Tests
             var (centreComponent, _) = CreateNotificationsCentre(context, p => p.Add(x => x.CloseButtonText, closeText));
             /*
                 * With no items should be the only button on the dialog. 
-            */ 
+            */
             centreComponent.Find($".{GlobalValues.Notification_Centre_Button_Class}").TextContent.Should().Be(closeText);
 
         }
@@ -171,7 +172,7 @@ public class NotificationCentre_Tests
 
 
         [Fact]
-        public async Task Should_pass_the_remove_text_to_each_notification_with_its_title_replaced()
+        public async Task Should_pass_the_remove_aria_label_text_to_each_notification_with_its_title_replaced()
         {
             await using var context = new BunitContext();
 
@@ -191,11 +192,11 @@ public class NotificationCentre_Tests
         [InlineData("  ")]
         [InlineData("")]
         [InlineData(null)]
-        public async Task Remove_text_should_use_a_default_if_null_empty_or_whitespace(string? removeText)
+        public async Task Remove_button_aria_label_text_should_use_a_default_if_null_empty_or_whitespace(string? ariaLabelText)
         {
             await using var context = new BunitContext();
 
-            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, removeText));
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, ariaLabelText));
 
             await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(1)));
 
@@ -204,7 +205,53 @@ public class NotificationCentre_Tests
                       .Be(GlobalValues.Notification_Item_Remove_Button_AccName_Text.Replace("{title}", "Notification 1")));
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Should_pass_the_remove_button_icon_only_value_to_each_notification(bool iconOnly)
+        {
+            await using var context = new BunitContext();
+
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonIconOnly, iconOnly));
+
+            await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(1)));
+
+            var messageSpans = centre.FindAll("li button > span");
+
+            using(new AssertionScope())
+            {
+                if(true ==iconOnly)
+                {
+                    messageSpans.Count().Should().Be(1);
+                    return;
+                }
+
+                messageSpans.Count().Should().Be(2);
+                messageSpans[1].TextContent.Should().Be(GlobalValues.Notification_Item_Remove_Button_Text);
+            }
+        }
+
+
+        [Fact]
+        public async Task Should_pass_the_remove_text_to_each_notification()
+        {
+            await using var context = new BunitContext();
+
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "Remove message").Add(x => x.RemoveButtonIconOnly, false));
+
+            await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
+
+            centre.WaitForAssertion(() =>
+            {
+                var buttonText = centre.Find("li button > span:last-child").TextContent;
+
+                buttonText.Should().Be("Remove message");
+            });
+        }
+
     }
+
+
 
 
 }

@@ -78,7 +78,7 @@ internal class GlobalValues
     public const string Notification_Item_Remove_Icon_Class = $"{Notification_Item_Class}__remove-icon";
     public const string Notification_Trigger_Class          = "br-notification-trigger";
 
-    public const string Notification_Item_Icon_Only_Modifier_Class = $"{Notification_Item_Button_Class}--icon-only";
+    public const string Notification_Item_Button_Modifier_Class = $"{Notification_Item_Button_Class}--icon-only";
 
 
     public const string Notification_Trigger_Icon_Area_Class = $"{Notification_Trigger_Class}__icon-area";

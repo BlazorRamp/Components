@@ -64,6 +64,13 @@ public partial class Notification
         => _removing ? $"{GlobalValues.Notification_Item_Class} {GlobalValues.Notification_Item_Modifier_Class}" : GlobalValues.Notification_Item_Class;
 
     /// <summary>
+    /// Gets the CSS classes for the notification button.
+    /// </summary>
+    private string GetButtonClasses()
+
+        => RemoveButtonIconOnly ? $"{GlobalValues.Notification_Item_Button_Class} {GlobalValues.Notification_Item_Button_Modifier_Class}" : GlobalValues.Notification_Item_Button_Class;
+
+    /// <summary>
     /// Replaces blank text parameters with their defaults, trims the others, replaces <c>{title}</c> in the remove button text, and
     /// works out whether the link is shown. The link only appears when both the action text and the action URL have a value.
     /// </summary>

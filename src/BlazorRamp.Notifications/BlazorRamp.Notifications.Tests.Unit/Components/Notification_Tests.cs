@@ -70,15 +70,12 @@ public class Notification_Tests
 
             var removeText = "Remove {title}";
 
-            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveButtonAriaLabel,removeText));
-
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification)
+                                                                 .Add(x => x.RemoveButtonAriaLabel, removeText));
+     
             var removeButton = notification.Find("button");
 
-            using(new AssertionScope())
-            {
-                removeButton.TextContent.Should().BeEmpty();
-                removeButton.GetAttribute("aria-label").Should().Be(removeText.Replace("{title}",_notification.Title));
-            }
+            removeButton.GetAttribute("aria-label").Should().Be(removeText.Replace("{title}", _notification.Title));
         }
 
 
@@ -86,23 +83,39 @@ public class Notification_Tests
         [InlineData("  ")]
         [InlineData("")]
         [InlineData(null)]
-        public async Task Remove_text_should_use_a_default_if_null_empty_or_whitespace(string? removeText)
+        public async Task Remove_text_for_aria_Label_should_use_a_default_if_null_empty_or_whitespace(string? removeText)
         {
             await using var context = new BunitContext();
-
 
             var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveButtonAriaLabel, removeText));
 
             var removeButton = notification.Find("button");
+            
+            removeButton.GetAttribute("aria-label").Should().Be(GlobalValues.Notification_Item_Remove_Button_AccName_Text.Replace("{title}",_notification.Title));
 
-            using (new AssertionScope())
-            {
-                removeButton.TextContent.Should().BeEmpty();
-                removeButton.GetAttribute("aria-label").Should().Be(GlobalValues.Notification_Item_Remove_Button_AccName_Text.Replace("{title}",_notification.Title));
-            }
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Remove_button_should_have_no_text_when_its_icon_only(bool iconOnly)
+        {
+            await using var context = new BunitContext();
 
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, _notification).Add(x => x.RemoveButtonIconOnly, iconOnly));
+            var spans = notification.FindAll("button > span");
+
+            using(new AssertionScope())
+            {
+                if (true == iconOnly)
+                {
+                    spans.Count.Should().Be(1);
+                    return;
+                }
+                spans.Count().Should().Be(2);
+                spans[1].TextContent.Should().Be(GlobalValues.Notification_Item_Remove_Button_Text);
+            }
+        }
 
         [Fact]
         public async Task Should_be_able_to_set_the_removed_text_used_for_announcments()
