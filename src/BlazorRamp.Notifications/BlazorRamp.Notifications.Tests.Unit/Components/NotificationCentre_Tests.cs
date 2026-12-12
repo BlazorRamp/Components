@@ -176,7 +176,7 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, "Delete {title} now"));
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonAriaLabel, "Remove {title} now"));
 
             await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
@@ -184,7 +184,7 @@ public class NotificationCentre_Tests
             {
                 var labels = centre.FindAll("li button[aria-label]").Select(button => button.GetAttribute("aria-label")).ToArray();
 
-                labels.Should().Equal("Delete Notification 1 now", "Delete Notification 2 now");
+                labels.Should().Equal("Remove Notification 1 now", "Remvoe Notification 2 now");
             });
         }
 
@@ -237,7 +237,9 @@ public class NotificationCentre_Tests
         {
             await using var context = new BunitContext();
 
-            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "Remove message").Add(x => x.RemoveButtonIconOnly, false));
+            var (centre, _) = CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "Remove message")
+            .Add(x => x.RemoveButtonAriaLabel, "Remove message label in name")
+            .Add(x => x.RemoveButtonIconOnly, false));
 
             await centre.InvokeAsync(() => GetService(context).NotificationsChanged(CreateItems(2)));
 
@@ -248,6 +250,38 @@ public class NotificationCentre_Tests
                 buttonText.Should().Be("Remove message");
             });
         }
+
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Should_throw_for_label_in_name_error_if_not_icon_only(bool iconOnly)
+        {
+            await using var context = new BunitContext();
+
+            if(false == iconOnly)
+            {
+                FluentActions.Invoking(() =>
+                {
+                    CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "missing")
+                                                                              .Add(x => x.RemoveButtonAriaLabel, "Some aria label")
+                                                                              .Add(x => x.RemoveButtonIconOnly, iconOnly));
+                }).Should().ThrowExactly<ArgumentException>().WithParameterName("RemoveButtonAriaLabel").WithMessage($"*{GlobalValues.Notificaiton_Label_In_Name_Exception_Message}*");
+            }
+            else
+            {
+                FluentActions.Invoking(() =>
+                {
+                    CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "missing")
+                                                                              .Add(x => x.RemoveButtonAriaLabel, "Some aria label")
+                                                                              .Add(x => x.RemoveButtonIconOnly, iconOnly));
+                }).Should().NotThrow();
+            }
+
+
+
+        }
+
 
     }
 

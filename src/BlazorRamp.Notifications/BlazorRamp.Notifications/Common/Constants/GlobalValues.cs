@@ -7,6 +7,8 @@ internal class GlobalValues
     public const string Notification_Item_ID_Exception_Message = "A notification needs an ID, because it is used to stop the same notification being added twice.";
     public const string Notification_Item_Title_Exception_Message = "A notification needs a title, because it is used in the accessible name of its remove button.";
 
+    public const string Notificaiton_Label_In_Name_Exception_Message = "To satisfy WCAG 2.5.3 label in name, the RemoveButtonAriaLabel must contain the RemoveButtonText";
+
     public const string JS_Module_File_Path                   = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
     public const string JS_Register_Service_Func              = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)
                                                               
@@ -30,30 +32,25 @@ internal class GlobalValues
 
     public const string Blazor_Ramp_ID = "blazor-ramp";
 
-    public const string Notification_Centre_Dialog_ID = $"{Blazor_Ramp_ID}-notification-centre";
+    public const string Notification_Centre_Dialog_ID         = $"{Blazor_Ramp_ID}-notification-centre";
     public const string Notification_Centre_Dialog_Heading_ID = $"{Blazor_Ramp_ID}-notification-centre-heading";
+    public const string Notification_Trigger_Name             = $"{Blazor_Ramp_ID}-notification-centre-trigger";
 
-    public const string Notification_Trigger_Name     = $"{Blazor_Ramp_ID}-notification-centre-trigger";
 
-
-    public const string Notification_Centre_Heading_Text     = "Notifications";
-    public const string Notification_Centre_Remove_All_Button_Text  = "Remove all";
-    public const string Notification_Centre_Removed_All_Text = "All notifications removed";
-    public const string Notification_Centre_Close_Button_Text      = "Close";
-    public const string Notification_Item_Remove_Button_AccName_Text       = "Remove {title}";
-
-    public const string Notification_Item_Remove_Button_Text = "Remove";
-    public const string Notification_Item_Removed_Text      = "Notification removed";
-    public const string Notification_Centre_No_Notifications_Text = "No notifications";
-
-    public const string Notification_Item_New_Default_Text = "New notification";
-    public const string Notification_Item_Bulk_New_Default_Text = "New notifications";
-    public const string Notification_Trigger_Aria_Label_Text = "Notifications {count}";
-
-    public const string Notification_Trigger_Text = "Notifications";
-    public const string Notification_Trigger_Popup_Text = "Open dialog";
-
-    public const string Notification_Centre_Class              = "br-notification-centre";
+    public const string Notification_Centre_Heading_Text             = "Notifications";
+    public const string Notification_Centre_Remove_All_Button_Text   = "Remove all";
+    public const string Notification_Centre_Removed_All_Text         = "All notifications removed";
+    public const string Notification_Centre_Close_Button_Text        = "Close";
+    public const string Notification_Item_Remove_Button_AccName_Text = "Remove {title}";
+    public const string Notification_Item_Remove_Button_Text         = "Remove";
+    public const string Notification_Item_Removed_Text               = "Notification removed";
+    public const string Notification_Centre_No_Notifications_Text    = "No notifications";
+    public const string Notification_Item_New_Default_Text           = "New notification";
+    public const string Notification_Item_Bulk_New_Default_Text      = "New notifications";
+    public const string Notification_Trigger_Aria_Label_Text         = "Notifications {count}";
+    public const string Notification_Trigger_Text                    = "Notifications";
+    public const string Notification_Trigger_Popup_Text              = "Open dialog";
+    public const string Notification_Centre_Class                    = "br-notification-centre";
 
     public const string Notification_Centre_Content_Area_Class = $"{Notification_Centre_Class}__content-area";
     public const String Notification_Centre_Header_Class = $"{Notification_Centre_Class}__header";

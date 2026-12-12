@@ -113,7 +113,7 @@ public partial class NotificationCentre : IAsyncDisposable
 
         if (CentreShortcut is not null && CentreShortcut.IsValid()) _centreShortcut = CentreShortcut;
 
-
+        if (false == _removeAriaLabel.Contains(_removeButtonText, StringComparison.InvariantCultureIgnoreCase) && false == RemoveButtonIconOnly) throw new ArgumentException(GlobalValues.Notificaiton_Label_In_Name_Exception_Message, nameof(RemoveButtonAriaLabel));
     }
     /// <summary>
     /// On first render, subscribes to changes in the notifications and registers the service and the keyboard shortcut with
