@@ -92,9 +92,58 @@ The following is an example of the NotificationTrigger using the same values as 
 ```
 
 
-## Using 
+## Using the Notifications Service and Components
+
+A typical usage would be that of notifying the user that some thing has occured such as a new task being assigned to them and/or the completion of some long running process.
+Both notification messages may have links to the item concerned but neither are critical requiring immediate attention. Notifications in this context are, just that simple 
+notifications that the user can view in their own time and as such should not be use for critical or immediate intervention. For these types of alerts you would show an 
+Alerts Dialog or Confirmation Dialog etc.
 
 
+As an example you may have provided a service where by the user can be notified of a report being produced. You could then use the Notification service to send a message for the user to view in the Notification Centre.
+
+```html
+@inject INotificationService NotificationService
+
+@code {
+    private async Task ReportReady()
+    {
+        var notification = new NotificationItem
+        {
+            Title = "Report ready",
+            Message = "Your monthly report has finished.",
+            ActionText = "View report",
+            ActionUrl = "/reports/monthly"
+        };
+
+        await NotificationService.AddNotificationItem(notification, "New notification: Report ready");
+    }
+}
+```
+When a notification is added:
+ 
+- The counter on the `<NotificationTrigger />` goes up and its bell rings (unless the user has asked for reduced motion).
+- Screen reader users hear the announcement text you supplied, without their focus being moved. Keep it short.
+- The notification waits in the centre until it is removed, so nothing disappears before the user has had a chance to read it.
+
+**What you and your users can do from there**
+ 
+- **Open the centre** from the trigger, or with `Alt + X` (`Option + X` on macOS).
+- **Read each notification:** its title, how long ago it was created, its message and an optional link.
+- **Follow a link.** The centre closes first. Set `ActionFocusID` to move focus to a particular element on the page the link goes to.
+- **Remove one notification, or all of them,** from the centre. Removals are announced, and focus moves to a neighbouring notification so nobody loses their place.
+- **Close the centre** with the Close button or `Escape`. Focus returns to where it was.
+- **Add several notifications at once** with `AddNotificationItems`, which makes a single announcement however many were added.
+- **Remove notifications from code,** silently, with `RemoveNotification(id)` or `RemoveNotifications()`, for example once the user has done what a notification was about.
+- **Read the notifications back** with `GetNotifications` and `GetActiveNotificationCount`, or react to changes with the `OnNotificationsChanged` event.
+- **Open or close the centre from code** with `ShowNotificationCentre` and `CloseNotificationCentre`.
+- **Keep notifications across a page refresh** by calling `InitialiseSession` with a key that identifies the user, and `ClearSession` when they log out.
+- **Synchronise with your server.** Seed the store from your server with `InitialiseSession`, read the removed notifications with `GetNotifications(NotificationFilter.Deleted)`, send them to your server, and then discard them with `PurgeRemovedNotifications`.
+- **Make it your own:** change any of the text (which also makes it easy to localise), change the keyboard shortcut, show text beside or below the trigger's icon, and restyle everything with CSS variables.
+ 
+**Note:** Every method on the service uses JavaScript interop, so none of them can be called while the page is being prerendered. Use `OnAfterRenderAsync` or an event handler instead.
+ 
+The full documentation, including typical workflows for sessions and server synchronisation, is available at https://docs.blazorramp.uk
 
 ## Using the Live Region Service (directly)
 
@@ -130,6 +179,11 @@ interrupt the screen reader immediately.
 - On macOS (Sequoia) VoiceOver was paired with Safari
 - On Android, TalkBack was paired with Chrome
 
-**Note:** Unlike the other components no testing has yet been performed using VoiceOver on iPhone.
+**Note:** Currenly, at the time of release, there is a known Chromium/TalkBack bug which causes TalkBack to announce `<dialog />` element content in triplicate. My testing also suggests
+its caching content and as such in the case of the NotificationCentre messages, when deleting a single message in a list of many, the list is re-read but with the deleted message still present 
+in the items announced. This behaviour is specific to Talkback when paired with Chromium/Edge and does not occur when TalkBack is paired with Firefox nor does it occure with any other 
+screen reader pairing I tested with.
 
-The testing matrix also includes Windows Voice access.
+In this instance given the need for the top layer and the bugs that I had to file against JAWS, Narrator and NVDA regarding the use of the `popover API` there was/is no workaround.
+
+I will update the documentaion site when the bug has been resolved by the Chromium team.
