@@ -82,15 +82,19 @@ likely you will just have one that is always visible.
 If your application uses per page/component interactivity, add a render mode to the NotificationTrigger that is placed in a layout, for example @rendermode="InteractiveAuto". 
 A component placed inside a page that already has a render mode inherits it, so don't set one.
 
-The following is an example of the NotificationTrigger using the same values as its defaults:
+The following is an example of the NotificationTrigger using the same values as its defaults which places visible text after the bell icon.
+Regardless of whether the visible text is shown or not (`NotificationTriggerTextPosition.None`) the accessible name is the `AriaLabelText`, the `{count}` token
+gets replaced with the count of notificaitons. 
+
+**Note: ** to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the `AriaLabelText` paramater value. 
 
 ```html
-<NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
-                    NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
-                    RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
-                    RemoveButtonIconOnly="false" />
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.InlineEnd" 
+                         TriggerText="Notifications"
+                         AriaLabelText="Notifications {count}" 
+                         HasPopupText="Opens Dialog" />
 ```
-
+**Note** The above example uses `TextPosition="NotificationTriggerTextPosition.None"` which means the `TriggerText` values is not visible as most will 
 
 ## Using the Notifications Service and Components
 

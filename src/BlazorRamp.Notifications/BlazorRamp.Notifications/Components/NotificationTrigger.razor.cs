@@ -42,9 +42,9 @@ public partial class NotificationTrigger: IDisposable
 
     /// <summary>
     /// Gets or sets where the visible text is shown in relation to the icon. Defaults to
-    /// <see cref="NotificationTriggerTextPosition.None"/>, which shows the icon only.
+    /// <see cref="NotificationTriggerTextPosition.InlineEnd"/>, which shows the icon only.
     /// </summary>
-    [Parameter] public NotificationTriggerTextPosition TextPosition { get; set; } = NotificationTriggerTextPosition.None;
+    [Parameter] public NotificationTriggerTextPosition TextPosition { get; set; } = NotificationTriggerTextPosition.InlineEnd;
 
     /// <summary>
     /// Gets or sets additional attributes that will be applied to the component.

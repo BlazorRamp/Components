@@ -175,7 +175,7 @@ public class NotificationTrigger_Tests
         }
 
         [Fact]
-        public async Task Text_position_should_default_to_none_to_hide_the_visible_text()
+        public async Task Text_position_should_default_to_inline_end_so_in_ltr_the_text_is_to_the_left_of_the_icon()
         {
             await using var context = new BunitContext();
 
@@ -185,11 +185,15 @@ public class NotificationTrigger_Tests
             {
                 var classList = trigger.Find("button").ClassList;
 
-                classList.Count.Should().Be(1);
-                classList[0].Should().Be(GlobalValues.Notification_Trigger_Class);
-                trigger.Instance.TextPosition.Should().Be(NotificationTriggerTextPosition.None);
+                using(new AssertionScope())
+                {
+                    classList.Count.Should().Be(2);
+                    classList[0].Should().Be(GlobalValues.Notification_Trigger_Class);
+                    classList[1].Should().Be(GlobalValues.Notification_Trigger_Text_Inline_Modifier);
+                    trigger.Instance.TextPosition.Should().Be(NotificationTriggerTextPosition.InlineEnd);
+                    trigger.FindAll("Button > span")[1].TextContent.Should().Be("My Trigger");
+                }
 
-                trigger.FindAll(VisibleTextSelector).Count.Should().Be(0);
             }
         }
 

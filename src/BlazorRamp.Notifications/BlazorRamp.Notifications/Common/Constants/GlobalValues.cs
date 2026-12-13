@@ -49,7 +49,7 @@ internal class GlobalValues
     public const string Notification_Item_Bulk_New_Default_Text      = "New notifications";
     public const string Notification_Trigger_Aria_Label_Text         = "Notifications {count}";
     public const string Notification_Trigger_Text                    = "Notifications";
-    public const string Notification_Trigger_Popup_Text              = "Open dialog";
+    public const string Notification_Trigger_Popup_Text              = "Opens dialog";
     public const string Notification_Centre_Class                    = "br-notification-centre";
 
     public const string Notification_Centre_Content_Area_Class = $"{Notification_Centre_Class}__content-area";

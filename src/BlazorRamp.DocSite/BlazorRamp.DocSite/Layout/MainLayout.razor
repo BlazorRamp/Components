@@ -32,7 +32,10 @@
         <span class="br-visually-hidden">opens in a new window</span>
     </a> 
     
-    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd" style="border-radius:var(--br-unit-radius-4);padding-block:6px;padding-block-end:8px;" />
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd" 
+                         TriggerText="Notifications"
+                         AriaLabelText="Notifications {count}" 
+                         HasPopupText="Opens Dialog" style="border-radius:var(--br-unit-radius-4);padding-block:6px;padding-block-end:8px;" />
     
     <button id="theme-toggler" type="button" aria-checked="@_checked.ToString().ToLower()" @onclick="ToggleTheme" role="switch" class="@(_isSplashScreen ? "splash-screen" : null)">
         <span aria-hidden="true" class="@(_isSplashScreen ? "splash-screen" : null)"></span>

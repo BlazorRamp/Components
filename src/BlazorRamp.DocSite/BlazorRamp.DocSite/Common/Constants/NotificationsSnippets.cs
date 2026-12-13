@@ -11,10 +11,10 @@ public class NotificationsSnippets
 
 
     public const string Placement_On_Router_Page = """
-
-        <NotificationCentre CentreShortcut="@(new(Key: "a", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
+        <NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
                             NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
-                            RemovedText="Notification removed" RemoveText="Remove {title}" />
+                            RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
+                            RemoveButtonIconOnly="false" />
 
          <Router AppAssembly="@typeof(App).Assembly" . . .
 
