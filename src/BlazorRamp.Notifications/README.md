@@ -40,15 +40,57 @@ dotnet add package BlazorRamp.Notifications
 ```
 4. Register BlazorRamp services in the Program.cs file (Both server and client if using Server and WebAssembly interactive rendermode)
 
-Add the following line to the service registration section:
+Add the following lines to the service registration section, for both the Core services and the Notifications service:
 
 ```
-@using BlazorRamp.Core.Common.Extensions;
+using BlazorRamp.Core.Common.Extensions;
+using BlazorRamp.Notifications.Common.Extensions;
 
 builder.Services.AddBlazorRampCore();
+builder.Services.AddBlazorRampNotificationsService();
 ```
 
-5. Add both the 
+5. Add both the `<AnnouncementHistory />` and the `<NotificationCentre />`component with your preferred parameter values above the Router component contained in either:
+- Blazor Web App / Blazor Server → Routes.razor
+- Blazor WebAssembly → App.razor
+ 
+ **Note:** If you are using Global InteractiveServer or Global InteractiveWebAssembly then no `@rendermode` will need assigning to
+ the `<NotificationCentre />` component. 
+ 
+ If you are using per page with interactiveAuto (so you have both InteractiveServer and InteractiveWebAssembly) then you will need to 
+ add `@rendermode="InteractiveAuto"` to the NotificationCentre Component. 
+ **Note:** this is not needed for the the `<AnnouncementHistory />` component.
+
+ The following shows an example of the NotificationCentre component with all of its paramaters completed, using the same values as any defaults.
+
+ ```html
+<AnnouncementHistory RefreshText="Refresh" ClearCloseText="Clear & Close" CloseText="Close" NoDataText="No announcements" 
+Title="Recent Announcements" TriggerVisible="true" TriggerText="Alerts" />
+
+<NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
+                    NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
+                    RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
+                    RemoveButtonIconOnly="false" />
+
+<Router AppAssembly . . .
+```
+6. Add the `<NotificationTrigger />` component to a suitable location with your preferred paramter values. You can place more than one intance of this component in any location of your chosing, but more than
+likely you will just have one that is always visible.
+
+**Note:** If your application uses global interactivity (not per page/component), no render mode is needed, because the components inherit the application's render mode.
+
+If your application uses per page/component interactivity, add a render mode to the NotificationTrigger that is placed in a layout, for example @rendermode="InteractiveAuto". 
+A component placed inside a page that already has a render mode inherits it, so don't set one.
+
+The following is an example of the NotificationTrigger using the same values as its defaults:
+
+```html
+<NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
+                    NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
+                    RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
+                    RemoveButtonIconOnly="false" />
+```
+
 
 ## Using 
 

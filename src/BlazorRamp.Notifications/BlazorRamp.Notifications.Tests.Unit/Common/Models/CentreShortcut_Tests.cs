@@ -69,14 +69,14 @@ public class CentreShortcut_Tests
     }
 
     [Fact]
-    public void Should_have_a_valid_default_shortcut_of_alt_and_a()
+    public void Should_have_a_valid_default_shortcut_of_alt_and_x()
     {
         var shortcut = GlobalValues.Centre_Default_Shortcut_Model;
 
         using (new FluentAssertions.Execution.AssertionScope())
         {
             shortcut.IsValid().Should().BeTrue();
-            shortcut.ToDisplayText().Should().Be("Alt/Option+A");
+            shortcut.ToDisplayText().Should().Be("Alt/Option+X");
         }
     }
 }

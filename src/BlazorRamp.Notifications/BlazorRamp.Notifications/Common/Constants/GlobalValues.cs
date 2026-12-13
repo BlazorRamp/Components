@@ -86,6 +86,6 @@ internal class GlobalValues
 
     public const string Notification_Trigger_Text_Inline_Modifier = $"{Notification_Trigger_Class}--text-inline-end";
     public const string Notification_Trigger_Text_Block_Modifier = $"{Notification_Trigger_Class}--text-block-end";
-    public static readonly CentreShortcut Centre_Default_Shortcut_Model = new(Key: "a", Alt: true, Ctrl: false, Shift: false, Meta: false);
+    public static readonly CentreShortcut Centre_Default_Shortcut_Model = new(Key: "x", Alt: true, Ctrl: false, Shift: false, Meta: false);
 
 }

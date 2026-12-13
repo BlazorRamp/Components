@@ -10,8 +10,10 @@
 <GoToViewer CloseButtonText="Close" ExcludeTriggerButton="false" GoToShortcut="@(new(Key:"z", Alt:true))" 
             HeadingText="Go to Markers" NoGoToMarkersText="No go to markers defined for this page." TriggerButtonText="Go to viewer"/>
 
-<NotificationCentre CentreShortcut="@(new(Key: "a", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" NoNotificationsText="No notifications"
-                    RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" RemovedText="Notification removed" RemoveText="Remove {title}" />
+<NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
+                    NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
+                    RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
+                    RemoveButtonIconOnly="false" />
 
  <Router AppAssembly="@typeof(App).Assembly">
     <Found Context="routeData">

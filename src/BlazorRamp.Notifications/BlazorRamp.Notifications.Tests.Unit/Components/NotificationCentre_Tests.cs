@@ -184,7 +184,7 @@ public class NotificationCentre_Tests
             {
                 var labels = centre.FindAll("li button[aria-label]").Select(button => button.GetAttribute("aria-label")).ToArray();
 
-                labels.Should().Equal("Remove Notification 1 now", "Remvoe Notification 2 now");
+                labels.Should().Equal("Remove Notification 1 now", "Remove Notification 2 now");
             });
         }
 

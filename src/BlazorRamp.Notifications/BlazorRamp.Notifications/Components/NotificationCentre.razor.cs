@@ -74,7 +74,7 @@ public partial class NotificationCentre : IAsyncDisposable
     /// <summary>
     /// Gets or sets the keyboard shortcut that opens the notification centre. It must be a single letter or digit combined with at least one of
     /// Alt, Ctrl or Meta, so that it isn't a character key shortcut under WCAG 2.1.4. If it is <see langword="null"/> or not valid,
-    /// it is ignored and the previous shortcut stays in place. Defaults to Alt+A (Option+A on macOS).
+    /// it is ignored and the previous shortcut stays in place. Defaults to Alt+X (Option+X on macOS).
     /// </summary>
     [Parameter] public CentreShortcut CentreShortcut { get; set; } = GlobalValues.Centre_Default_Shortcut_Model;
 

@@ -23,7 +23,7 @@
 /// Defaults to <see langword="false"/>.
 /// </param>
 /// <remarks>
-/// The modifiers must match exactly, so a shortcut defined as Alt+G isn't triggered by Alt+Shift+G.
+/// The modifiers must match exactly, so a shortcut defined as Alt+A isn't triggered by Alt+Shift+A.
 /// </remarks>
 public record CentreShortcut(string Key, bool Alt = false, bool Ctrl = false, bool Shift = false, bool Meta = false)
 {
