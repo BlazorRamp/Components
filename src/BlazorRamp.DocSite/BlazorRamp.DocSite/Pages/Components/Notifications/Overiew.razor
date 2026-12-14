@@ -86,9 +86,9 @@
         so you can also try following one.
     </p>
     <p>
-        <strong>Note: </strong>A static counter is used to add a number to the end of the message title, this will reset if you refresh the page, but each message is unique with a unique id.
+        <strong>Note: </strong>A static counter is used to add a number to the end of the message title, this will reset if you refresh the page, but each message has a unique id.
     </p>
-    <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetColGap(UnitGapSize.Four)">
+    <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetGaps(UnitGapSize.Four)">
         <button type="button" class="@Button.Base" @onclick="AddNotification">Add a notification</button>
         <button type="button" class="@Button.Base" @onclick="AddNotifications">Add three notifications</button>
     </div>
@@ -120,7 +120,7 @@
 
         var notificationItem = new NotificationItem
         {
-            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+            Title = $"Example {StaticData.NotificationMessageCounter} notification.",
             Message = "Added from the Notifications overview page. The action has no focus id so it will use the blazor router of setting focus to the h1 tag\r\n\r\n"+
                       "I have added a style to show an indicator using focus-visible so use the keyboard when activating the ink to see this.",
             ActionText = "View the Notifications API",
@@ -142,7 +142,7 @@
 
             notificationItems[index] = new NotificationItem
             {
-                Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+                Title = $"Example {StaticData.NotificationMessageCounter} notification.",
                 Message = "Added from the Notifications overview page. The action has no focus id so it will use the blazor router of setting focus to the h1 tag\r\n\r\n" +
                       "I have added a style to show an indicator using focus-visible so use the keyboard when activating the ink to see this.",
                 ActionText = "View the Notifications API",

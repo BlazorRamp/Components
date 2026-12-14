@@ -34,4 +34,99 @@ public class NotificationsSnippets
                      AriaLabelText="Notifications {count}" 
                      HasPopupText="Opens Dialog" />
         """;
+
+
+
+    public const string Add_Notification_Example = """
+        await NotificationService.AddNotificationItem(
+            new NotificationItem
+            {
+                ID = serverNotification.Id,              // use your server's id so the same notification is never added twice
+                Title = serverNotification.Title,
+                Message = serverNotification.Message,
+                ActionText = "View order",
+                ActionUrl = $"/orders/{serverNotification.OrderId}"
+            },
+            $"New notification: {serverNotification.Title}");
+        """;
+
+    public const string Initialise_Session_Example = """
+        [Inject] INotificationService NotificationService { get; set; } = default!;
+        [Inject] IMyNotificationApi Api { get; set; } = default!;        // your own service that talks to your server
+
+        protected override async Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (!firstRender) return;
+
+            var userKey = GetUserKey();                                  // for example a hash of the user's id
+            NotificationItem[] notifications = await Api.GetUnremovedNotificationsAsync();
+
+            await NotificationService.InitialiseSession(userKey, notifications);
+        }
+        """;
+
+    public const string Sync_Removed_Example = """
+        private async Task SyncRemovedNotificationsAsync()
+        {
+            var removed = await NotificationService.GetNotifications(NotificationFilter.Deleted);
+
+            if (removed.Length == 0) return;
+
+            var ids = removed.Select(notification => notification.ID).ToArray();
+
+            await Api.MarkNotificationsRemovedAsync(ids);                // your server call
+            await NotificationService.PurgeRemovedNotifications(ids);    // only after the server has confirmed
+        }
+        """;
+
+    public const string Log_Out_Example = """
+        private async Task LogOutAsync()
+        {
+            await SyncRemovedNotificationsAsync();                       // send any last removals to your server
+            await NotificationService.ClearSession();
+
+            // ...then sign the user out
+        }
+        """;
+
+
+    public const string Add_Notifications_Usage_Page_Code = """
+        @code{
+            [Inject] INotificationService NotificationService { get; set; } = default!;
+
+            private async Task AddNotificationWithLink()
+            {
+                StaticData.NotificationMessageCounter++;
+
+                var notificationItem = new NotificationItem
+                {
+                    Title = $"Example  {StaticData.NotificationMessageCounter} notification with link and a focus id.",
+                    Message = "Added from the Notifications usage page with an id of a target to set focus on Use the keyboard to 
+                               activate the link as the target uses focus-visble to show a focus indicator.", 
+                    ActionText = "View the notification accessibility device testing",
+                    ActionUrl = "/components/notifications/accessibility",
+                    ActionFocusID = "device-testing"
+
+                };
+
+                await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
+            }
+            private async Task AddNotificationNoLink()
+            {
+                StaticData.NotificationMessageCounter++;
+
+                var notificationItem = new NotificationItem
+                {
+                    Title = $"Example  {StaticData.NotificationMessageCounter} notification without any actionable link.",
+                    Message = "Added from the Notifications usage page.",
+                    ActionText = "View the notification accessibility page"
+
+                };
+
+                await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
+            }
+        }
+        """;
+
+
 }

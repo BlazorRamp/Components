@@ -13,11 +13,14 @@
     one has been placed in this sites header so one instance is always visible, but you can use as many as is needed.
 </p>
 <p>
-    As this site had its own custom GitHub link and Theme switch the NotificationTrigger was configured to blend in by setting its the <span class="@CodeSpan.Base">TextPosition="NotificationTriggerTextPosition.InlineEnd"</span>
+    As this site had its own custom GitHub link and Theme switch the NotificationTrigger was configured to blend in by setting <span class="@CodeSpan.Base">TextPosition="NotificationTriggerTextPosition.BlockEnd"</span>
     and then adjusting the padding using attribute splatting via the <span class="@CodeSpan.Base">AdditionalAttributes</span> parameter. The following shows the configured component.
 </p>
 
 <CodeBox CodeBlock="@NotificationsSnippets.Notification_Trigger_Example" AriaLabel="Notification Trigger code example" /> 
+<p>
+    The <span class="@CodeSpan.Base">{count}</span> within the AriaLabelText paramter values is a replacement token that gets replaced with the total number of messages.
+</p>
 <p>
     <strong>Note: </strong> when showing visible text, as the accessible name comes from the <span>AriaLabelText</span> value, ensure this contains the visible text used by the
     <span class="@CodeSpan.Base">TriggerText</span> to satisify WCAG 2.5.3 Label in Name.
@@ -30,7 +33,10 @@
 <p>
     <strong>Note: </strong> you should always set the <span class="@CodeSpan.Base">ActionFocusID</span> when you want to target a specific element on the page. 
     In conjuction with this you can also add a fragment i.e appending the url with the # symbol and id of the elment if you want the user to be able to open the link in a new window and to 
-    scroll to the location. The notification centre remains open when opening in a new window via the shortcut keys or mouse context menus.
+    scroll to that location. The notification centre remains open when opening in a new window via the shortcut keys or mouse context menus.
+</p>
+<p>
+    To see how focus management is handled for you add and remove a few messages only with your keyboard. And better still, use a screen reader and listen to whats announced.
 </p>
 <section class="@Section.Base @Section.Bordered @Section.Radius(SectionRadius.Content)">
     <h2 class="@Section.Heading.Base @Section.Heading.MobileCentred @Section.Heading.FontSize(UnitFontSize.Two) @Margin.BlockEnd(UnitSpace.Five)">
@@ -39,7 +45,7 @@
 
     <p>
         These buttons add notifications with the <span class="@CodeSpan.Base">AddNotificationItem</span>. Use the trigger on this site, or
-        <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Alt/Option + X</kbd>, to open the notification centre and read them. 
+        <kbd class="@Kbd.Base">Alt/Option + X</kbd>, to open the notification centre and read them. 
     </p>
     <p>
         <strong>Note: </strong>A static counter is used to add a number to the end of the message title, this will reset if you refresh the page, but each message is unique with a unique id.
@@ -49,27 +55,123 @@
         <button type="button" class="@Button.Base" @onclick="AddNotificationNoLink">Add a notification without a link</button>
     </div>
 </section>
+<p>
+    The code block with all of the code used by the two buttons above.
+</p>
+<CodeBox CodeBlock="@NotificationsSnippets.Add_Notifications_Usage_Page_Code" AriaLabel="Code block for the demo buttons that add  notifications" />
+<p>
+    The NotificationTrigger shown at the top of each page was configured to show text but it can be used icon-only without the text. The remove button on each meassage can also be configured for icon-only.
+</p>
+<h2 id="notifications-workflows">Typical workflows</h2>
 
+<p>
+    Notifications live in the browser, not on the server. By default they are held in the page's memory, so they disappear when the page is refreshed. If you give the service a key that identifies the user,
+    they are also kept in the browser's session storage, which survives a refresh but not closing the tab, and every tab has its own copy. If notifications need to follow a user from one visit, tab or device
+    to another, your server has to hold them, and the service has the methods to load them in and to hand the removals back. The three workflows below build on one another, so use the simplest one that suits
+    your application.
+</p>
 
-@* <GoTo LabelText="Notifications usage page weather table" />
+<p>
+    <strong>Important: </strong>Every method on the service uses JavaScript interop, so call them from <span class="@CodeSpan.Base">OnAfterRenderAsync</span> or an event handler, never while the page is being prerendered.
+</p>
 
+<h3 id="notifications-workflow-memory">1. Browser memory only</h3>
 
-<GoTo LabelText="Notifications usage page theme border controls" /> *@
+<p>
+    Use this for messages that only matter during the current visit, where losing them on a refresh does no harm.
+</p>
 
-@* <ThemeBorderTool Title="Applicable theme border tools" ThemeToolHeadingLevel="ThemeToolHeadingLevel.H2" style="margin-top:var(--br-unit-space-9);">
+<ol aria-labelledby="notifications-workflow-memory">
+    <li>Inject the <span class="@CodeSpan.Base">INotificationService</span> into the component or class where the event happens.</li>
+    <li>
+        Call <span class="@CodeSpan.Base">AddNotificationItem</span>, or <span class="@CodeSpan.Base">AddNotificationItems</span> for several at once, with the notification and the text to announce to screen reader users.
+        The trigger's counter goes up, its bell rings and the notification waits in the centre.
+    </li>
+    <li>
+        The user removes notifications in the centre. If your application deals with one itself, for example when the user completes the task it was about, call
+        <span class="@CodeSpan.Base">RemoveNotification</span> with its <span class="@CodeSpan.Base">ID</span>. This is silent: nothing is announced and focus doesn't move.
+    </li>
+    <li>When the page is refreshed, everything is gone.</li>
+</ol>
+
+@* <CodeBox CodeBlock="@NotificationsSnippets.Add_Notification_Example" AriaLabel="Add a notification code" /> *@
+
+<h3 id="notifications-workflow-session">2. Keep notifications across a page refresh</h3>
+
+<p>
+    Use this when a refresh shouldn't lose the user's notifications but you don't need to store them on a server. You tell the service who the user is by giving it a key.
+</p>
+
+<ol aria-labelledby="notifications-workflow-session">
+    <li>The user logs in, using your application's own sign-in.</li>
+    <li>
+        As soon as you know who they are, for example in <span class="@CodeSpan.Base">OnAfterRenderAsync</span> in your layout, call <span class="@CodeSpan.Base">InitialiseSession</span> with a key that identifies the user.
+        The key must be stable and shouldn't be sensitive, because it is stored in the browser. A hash of the user's id is a good choice.
+    </li>
+    <li>Add notifications as in the first workflow. They are now kept in the browser's session storage as well as in memory.</li>
+    <li>
+        When the page is refreshed, your layout calls <span class="@CodeSpan.Base">InitialiseSession</span> again with the same key and the notifications are back. Calling it again with the same key is harmless.
+        A different key replaces the store, so two users of one browser never see each other's notifications.
+    </li>
+    <li>When the user logs out, call <span class="@CodeSpan.Base">ClearSession</span>, so that the next person to use the browser can't see them.</li>
+</ol>
+
+<h3 id="notifications-workflow-server">3. Synchronise with your server</h3>
+
+<p>
+    Use this when your server holds each user's notifications and knows which ones they have dismissed. The server is the source of truth, and the browser keeps a working copy.
+</p>
+
+<ol aria-labelledby="notifications-workflow-server">
+    <li>The user logs in.</li>
+    <li>Ask your server for that user's notifications that haven't been removed. Use the server's id for each notification's <span class="@CodeSpan.Base">ID</span>.</li>
+    <li>
+        Call <span class="@CodeSpan.Base">InitialiseSession</span> with the user's key and those notifications. They are added without an announcement or the bell ringing, any that are already in the store are ignored,
+        and any the user has already removed in this tab stay removed, so a notification your server sends again doesn't come back.
+    </li>
+    <li>
+        While the user is working, when your server tells you about a new notification, for example through SignalR or by polling, call <span class="@CodeSpan.Base">AddNotificationItem</span> with the server's id.
+        This one is announced and rings the bell.
+    </li>
+    <li>
+        When the user removes notifications in the centre, the service keeps a placeholder for each one. At a suitable moment, such as when the <span class="@CodeSpan.Base">OnNotificationsChanged</span> event fires,
+        on a timer, or just before logging out, call <span class="@CodeSpan.Base">GetNotifications</span> with <span class="@CodeSpan.Base">NotificationFilter.Deleted</span> and send those ids to your server so it can
+        mark them as removed.
+    </li>
+    <li>
+        Once your server has confirmed, call <span class="@CodeSpan.Base">PurgeRemovedNotifications</span> with the same ids to discard the placeholders. Don't purge before the server has confirmed, or a failed
+        request would lose the removal. Make sure your server stops sending those notifications, because one that is supplied again after it has been purged is added as new.
+    </li>
+    <li>When the user logs out, send any last removals to your server in the same way, and then call <span class="@CodeSpan.Base">ClearSession</span>.</li>
+    <li>
+        When the page is refreshed, your layout repeats steps two and three. Session storage ends with the tab, so removals that haven't reached your server are lost if the tab is closed, which is why it's worth
+        sending them soon after the user makes them.
+    </li>
+</ol>
+
+<CodeBox CodeBlock="@NotificationsSnippets.Initialise_Session_Example" AriaLabel="Initialise a session with notifications from your server code" />
+
+<CodeBox CodeBlock="@NotificationsSnippets.Sync_Removed_Example" AriaLabel="Synchronise removed notifications with your server code" />
+
+<CodeBox CodeBlock="@NotificationsSnippets.Log_Out_Example" AriaLabel="Log out code" />
+
+<p>
+    The <span class="@CodeSpan.Base">INotificationService</span> allows for many different scenarios, please see the API page for more details.
+</p>
+
+<GoTo LabelText="Notifications usage page theme border controls" />
+
+<ThemeBorderTool Title="Applicable theme border tools" ThemeToolHeadingLevel="ThemeToolHeadingLevel.H2" style="margin-block:var(--br-unit-space-11);">
     <BorderGroups>
-        <BorderGroup Title="Container borders">
-            <BorderRadius LabelText="Content radius" ResetText="Reset content radius" MaxRangeValue="@GlobalValues.Radius_Container_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Container_Radius_Content)])" />
-            <BorderRadius LabelText="Header radius" ResetText="Reset header radius" MaxRangeValue="@GlobalValues.Radius_Container_Header_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Container_Radius_Header)])" />
-        </BorderGroup>
-        <BorderGroup Title="Input borders">
-            <BorderRadius LabelText="Input radius" ResetText="Reset input radius" MaxRangeValue="@GlobalValues.Radius_Input_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Input_Radius_Base)])" />
+        <BorderGroup Title="Dialog borders">
+            <BorderRadius LabelText="Outer radius" ResetText="Reset outer radius" MaxRangeValue="@GlobalValues.Radius_Dialog_Surface_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Dialog_Radius_Surface), new(CoreCssVariables.Group_Dialog_Radius_Base)])" />
+            <BorderRadius LabelText="Inner radius" ResetText="Reset inner radius" MaxRangeValue="@GlobalValues.Radius_Dialog_Content_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Dialog_Radius_Content)])" />
         </BorderGroup>
         <BorderGroup Title="Button/link borders">
             <BorderRadius LabelText="Button radius" ResetText="Reset button radius" MaxRangeValue="@GlobalValues.Radius_Button_Max_Range_Value" CssProperties="@([new(CoreCssVariables.Group_Button_Radius)])" />
         </BorderGroup>
     </BorderGroups>
-</ThemeBorderTool> *@
+</ThemeBorderTool>
 
 
 <GoTo LabelText="Notifications usage page navigation" />
@@ -98,8 +200,8 @@
 
         var notificationItem = new NotificationItem
         {
-            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
-            Message = "Added from the Notifications usage page with an id of a target to set focus on (use the keyboard to activate the link as the target uses focus-visble to show a focus indicator).", 
+            Title = $"Example {StaticData.NotificationMessageCounter} notification with link and a focus id.",
+            Message = "Added from the Notifications usage page with an id of a target to set focus on. Use the keyboard to activate the link as the target uses focus-visble to show a focus indicator.", 
             ActionText = "View the notification accessibility device testing",
             ActionUrl = "/components/notifications/accessibility",
             ActionFocusID = "device-testing"
@@ -114,7 +216,7 @@
 
         var notificationItem = new NotificationItem
         {
-            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+            Title = $"Example {StaticData.NotificationMessageCounter} notification without any actionable link.",
             Message = "Added from the Notifications usage page.",
             ActionText = "View the notification accessibility page"
 
