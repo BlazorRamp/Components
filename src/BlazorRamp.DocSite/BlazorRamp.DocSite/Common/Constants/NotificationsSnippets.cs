@@ -19,4 +19,19 @@ public class NotificationsSnippets
          <Router AppAssembly="@typeof(App).Assembly" . . .
 
         """;
+
+
+    public const string Notification_Trigger_Example = """
+        <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd" 
+                     TriggerText="Notifications"
+                     AriaLabelText="Notifications {count}" 
+                     HasPopupText="Opens Dialog" style="border-radius:var(--br-unit-radius-4);padding-block:6px;padding-block-end:8px;" />
+        """;
+
+    public const string Notification_Trigger_Default_Settings = """
+        <NotificationTrigger TextPosition="NotificationTriggerTextPosition.InlineEnd" 
+                     TriggerText="Notifications"
+                     AriaLabelText="Notifications {count}" 
+                     HasPopupText="Opens Dialog" />
+        """;
 }

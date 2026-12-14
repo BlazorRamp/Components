@@ -102,11 +102,9 @@
     /*
         * Notification Item root variables
     */
-    --br-comp-notification-item-box-shadow: var(--br-unit-box-shadow-1);
-    //
-    --br-comp-notification-item-pane-base-background: var(--br-comp-all-pane-base-background);
+    --br-comp-notification-item-pane-base-background: transparent; 
     --br-comp-notification-item-pane-base-border-style: var(--br-comp-all-pane-base-border-style);
-    --br-comp-notification-item-pane-base-border-colour: var(--br-comp-all-pane-base-border-colour);
+    --br-comp-notification-item-pane-base-border-colour: var(--br-comp-all-divider-colour); 
     --br-comp-notification-item-pane-base-border-width: var(--br-unit-border-1);
     --br-comp-notification-item-pane-base-border-radius: var(--br-group-dialog-area-content-border-radius);
     //

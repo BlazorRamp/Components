@@ -4,7 +4,7 @@
 
 <GoTo LabelText="Notifications API page heading" />
 
-<h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api . . . In Progres . . .</h1>
+<h1 tabindex="-1" class="@FocusOutline.Base @Radius.All(UnitRadius.Three)">@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Api . . . In Progres . . .</h1>
 
 <p>
     Everything you need to work with the Notifications component: parameters, methods, models, enums, and CSS variables for styling.
@@ -126,7 +126,10 @@
                     <tr>
                         <td>TextPosition</td>
                         <td>NotificationTriggerTextPosition</td>
-                        <td>Gets or sets where the visible text is shown in relation to the icon. Defaults to <span class="@CodeSpan.Base">None</span>, which shows the icon only.</td>
+                        <td>
+                            Gets or sets where the visible text is shown in relation to the icon. Defaults to <span class="@CodeSpan.Base">InlineEnd</span>, which shows 
+                            the text to the right of the icon in LTR.
+                         </td>
                     </tr>
                     <tr>
                         <td>AriaLabelText</td>
@@ -136,7 +139,8 @@
                     <tr>
                         <td>HasPopupText</td>
                         <td>string</td>
-                        <td>Gets or sets the hint read after the button's name to tell screen reader users that it opens a dialog. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Open dialog".</td>
+                        <td>Gets or sets the hint read after the button's name to tell screen reader users that it opens a dialog. Leading and trailing whitespace is trimmed. 
+                            If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Opens dialog".</td>
                     </tr>
                     <tr>
                         <td>AdditionalAttributes</td>
@@ -910,10 +914,10 @@
     </section>
 
     <section>
-        <h3 id="notification-item-shadow-pane-variables" class="mobile-centred-heading">Notification item shadow and pane base variables</h3>
+        <h3 id="notification-item-pane-variables" class="mobile-centred-heading">Notification item pane base variables</h3>
         <p>Each notification in the list is drawn in its own pane.</p>
         <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
-            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-shadow-pane-variables">
+            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notification-item-pane-variables">
                 <thead>
                     <tr>
                         <th scope="col">Variable Name</th>
@@ -923,14 +927,9 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>--br-comp-notification-item-box-shadow</td>
-                        <td>var(--br-unit-box-shadow-1)</td>
-                        <td>The shadow around each notification - uses a unit value directly.</td>
-                    </tr>
-                    <tr>
                         <td>--br-comp-notification-item-pane-base-background</td>
-                        <td>var(--br-comp-all-pane-base-background)</td>
-                        <td>The background colour - uses the shared component variable.</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
                     </tr>
                     <tr>
                         <td>--br-comp-notification-item-pane-base-border-style</td>
@@ -1336,7 +1335,7 @@
     </section>
 
     <section>
-        <h3 id="unmapped-variables" class="mobile-centred-heading">CSS variables from the above not mapped to the --br-comp-all variables.</h3>
+        <h3 id="unmapped-variables" class="mobile-centred-heading @FocusOutline.Base">CSS variables from the above not mapped to the --br-comp-all variables.</h3>
         <p>
             The following table of unmapped variables are those that needed to deviate from the underlying values provided by
             standard mappings to the <span class="@CodeSpan.Base">--br-comp-all</span> variables.
@@ -1377,9 +1376,9 @@
                         <td>The border width - <b>does not use the shared component variable.</b></td>
                     </tr>
                     <tr>
-                        <td>--br-comp-notification-item-box-shadow</td>
-                        <td>var(--br-unit-box-shadow-1)</td>
-                        <td>The shadow around each notification - uses a unit value directly.</td>
+                        <td>--br-comp-notification-item-pane-base-background</td>
+                        <td>transparent</td>
+                        <td>The background colour - <b>does not use the shared component variable.</b></td>
                     </tr>
                     <tr>
                         <td>--br-comp-notification-item-pane-base-border-width</td>

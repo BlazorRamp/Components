@@ -24,12 +24,6 @@
 </p>
 
 <p>
-    The article also lists the drawbacks of this approach, chiefly that users have to know the centre exists, and that a notification counter can seem like a dark pattern. The trigger is therefore always
-    visible on the page, shows how many notifications are waiting, and can show a text label beside or below its icon, as it does on this site. A user who prefers the keyboard can open the centre
-    with a shortcut, which can be changed if it clashes with one of your own.
-</p>
-
-<p>
     When you add a notification, the trigger's count goes up and its bell rings, unless the user has asked for reduced motion. Screen reader users hear an announcement, with text that you provide,
     so they know something has arrived without having their focus moved. A notification has a title, an optional message and an optional link with text such as "View this message".
     Each notification also shows how long ago it was created, and the newest is shown first.
@@ -92,7 +86,7 @@
         so you can also try following one.
     </p>
     <p>
-        <strong>Note: </strong>A counter only defined on this page is used to add a number to the end of the message title, this will reset if you move away and come back, but each message is unique with a unique id.
+        <strong>Note: </strong>A static counter is used to add a number to the end of the message title, this will reset if you refresh the page, but each message is unique with a unique id.
     </p>
     <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetColGap(UnitGapSize.Four)">
         <button type="button" class="@Button.Base" @onclick="AddNotification">Add a notification</button>
@@ -118,18 +112,17 @@
 @code {
     [Inject] INotificationService NotificationService { get; set; } = default!;
 
-    private int _notificationCount;
-
     private static string ApiPageUrl => $"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}";
 
     private async Task AddNotification()
     {
-        _notificationCount++;
+        StaticData.NotificationMessageCounter++;
 
         var notificationItem = new NotificationItem
         {
-            Title = $"Example notification {_notificationCount}",
-            Message = "Added from the Notifications overview page.",
+            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+            Message = "Added from the Notifications overview page. The action has no focus id so it will use the blazor router of setting focus to the h1 tag\r\n\r\n"+
+                      "I have added a style to show an indicator using focus-visible so use the keyboard when activating the ink to see this.",
             ActionText = "View the Notifications API",
             ActionUrl = ApiPageUrl
         };
@@ -143,14 +136,15 @@
 
         for (var index = 0; index < notificationItems.Length; index++)
         {
-            _notificationCount++;
+            StaticData.NotificationMessageCounter++;
 
             await Task.Delay(10); // just so the time based ordering looks ok with the counter as otherwise it may look odd.
 
             notificationItems[index] = new NotificationItem
             {
-                Title = $"Example notification {_notificationCount}",
-                Message = "Added from the Notifications overview page.",
+                Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+                Message = "Added from the Notifications overview page. The action has no focus id so it will use the blazor router of setting focus to the h1 tag\r\n\r\n" +
+                      "I have added a style to show an indicator using focus-visible so use the keyboard when activating the ink to see this.",
                 ActionText = "View the Notifications API",
                 ActionUrl = ApiPageUrl
             };

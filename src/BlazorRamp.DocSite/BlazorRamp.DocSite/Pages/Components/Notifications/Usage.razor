@@ -9,12 +9,47 @@
 <h1>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Usage</h1>
 
 <p>
-    Practical examples showing the Notifications component configured with various parameters.
+    Practical examples using the Notifications components and service. The Notification Centre component and services were added as shown on the Installation page. With regards to the NotificationTrigger component,
+    one has been placed in this sites header so one instance is always visible, but you can use as many as is needed.
 </p>
 <p>
-    For this demo I basically put the Debounce Filter component with 250ms delay above the Blazor Weather Table and the Notifications component below it. I generated 100 rows of data and set the
-    items per page to 10. Ideally you should view this with a screen reader so you can see/hear how it all fits together.
+    As this site had its own custom GitHub link and Theme switch the NotificationTrigger was configured to blend in by setting its the <span class="@CodeSpan.Base">TextPosition="NotificationTriggerTextPosition.InlineEnd"</span>
+    and then adjusting the padding using attribute splatting via the <span class="@CodeSpan.Base">AdditionalAttributes</span> parameter. The following shows the configured component.
 </p>
+
+<CodeBox CodeBlock="@NotificationsSnippets.Notification_Trigger_Example" AriaLabel="Notification Trigger code example" /> 
+<p>
+    <strong>Note: </strong> when showing visible text, as the accessible name comes from the <span>AriaLabelText</span> value, ensure this contains the visible text used by the
+    <span class="@CodeSpan.Base">TriggerText</span> to satisify WCAG 2.5.3 Label in Name.
+</p>
+
+<p>
+    The Overview page that has buttons that will add either a single notification or three notifications that all have actions (links) but without a set focus id. This page allows you to add an example
+    message, but one that has an id of an element to focus once on the page.
+</p>
+<p>
+    <strong>Note: </strong> you should always set the <span class="@CodeSpan.Base">ActionFocusID</span> when you want to target a specific element on the page. 
+    In conjuction with this you can also add a fragment i.e appending the url with the # symbol and id of the elment if you want the user to be able to open the link in a new window and to 
+    scroll to the location. The notification centre remains open when opening in a new window via the shortcut keys or mouse context menus.
+</p>
+<section class="@Section.Base @Section.Bordered @Section.Radius(SectionRadius.Content)">
+    <h2 class="@Section.Heading.Base @Section.Heading.MobileCentred @Section.Heading.FontSize(UnitFontSize.Two) @Margin.BlockEnd(UnitSpace.Five)">
+        Adding notifications
+    </h2>
+
+    <p>
+        These buttons add notifications with the <span class="@CodeSpan.Base">AddNotificationItem</span>. Use the trigger on this site, or
+        <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Alt/Option + X</kbd>, to open the notification centre and read them. 
+    </p>
+    <p>
+        <strong>Note: </strong>A static counter is used to add a number to the end of the message title, this will reset if you refresh the page, but each message is unique with a unique id.
+    </p>
+    <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetGaps(UnitGapSize.Four)">
+        <button type="button" class="@Button.Base" @onclick="AddNotificationWithLink">Add a notification with a link and focus id</button>
+        <button type="button" class="@Button.Base" @onclick="AddNotificationNoLink">Add a notification without a link</button>
+    </div>
+</section>
+
 
 @* <GoTo LabelText="Notifications usage page weather table" />
 
@@ -35,15 +70,11 @@
         </BorderGroup>
     </BorderGroups>
 </ThemeBorderTool> *@
-@* <h2>
-    Code from the example
-</h2>
-<CodeBox CodeBlock="@PagerSnippets.Usage_Code_Example" AriaLabel="Pager usage code" /> *@
+
 
 <GoTo LabelText="Notifications usage page navigation" />
 
 
-<button type="button" @onclick="Test">Add item</button>
 
 <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @LayoutAlignment.JustifyContent(UnitJustifyContent.SpaceBetween) @LayoutAlignment.AlignItems(UnitAlignItems.Centre)">
     <a class="@Button.Base @Button.LinkStyle @Gap.SetColGap(UnitGapSize.Four)" href="@($"{GlobalValues.Root_path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Api}")">
@@ -61,9 +92,34 @@
 @code{
     [Inject] INotificationService NotificationService { get; set; } = default!;
 
-    private async Task Test()
+    private async Task AddNotificationWithLink()
     {
-        var notificatonItem = new NotificationItem { Title = "New notification", ID = Guid.NewGuid().ToString(), ActionText = "Go look", ActionUrl = "/components/accordion/overview" };
-        await NotificationService.AddNotificationItem(notificatonItem, $"New notification: {notificatonItem.Title}");
+        StaticData.NotificationMessageCounter++;
+
+        var notificationItem = new NotificationItem
+        {
+            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+            Message = "Added from the Notifications usage page with an id of a target to set focus on (use the keyboard to activate the link as the target uses focus-visble to show a focus indicator).", 
+            ActionText = "View the notification accessibility device testing",
+            ActionUrl = "/components/notifications/accessibility",
+            ActionFocusID = "device-testing"
+          
+        };
+
+        await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
+    }
+    private async Task AddNotificationNoLink()
+    {
+        StaticData.NotificationMessageCounter++;
+
+        var notificationItem = new NotificationItem
+        {
+            Title = $"Example notification {StaticData.NotificationMessageCounter}.",
+            Message = "Added from the Notifications usage page.",
+            ActionText = "View the notification accessibility page"
+
+        };
+
+        await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
     }
 }

@@ -31,13 +31,31 @@
 </p>
 
 <CodeBox CodeBlock="@NotificationsSnippets.Placement_On_Router_Page" AriaLabel="Component placement for global usage example" />
-
+<p>
+    <strong>Note: </strong><span clase="@CodeSpan.Base">RemoveButtonAriaLabel="Remove {title}</span>, the title is a replacement token that gets replaced with the title of the notification message
+    that will be removed by its associated button.
+</p>
 <p>
     <strong>Important: </strong>If using Auto (Server and WASM) then add and set the rendermode attribute with or without prerendering <span class="@CodeSpan.Base" >@@rendermode="new InteractiveAutoRenderMode(prerender: false)"</span>
 </p>
 
-
-
+<p>
+    For the NotificationTrigger (the button with the bell icon with or without visible text) although normally this will be a single instance in a header visible to all pages, there is no restriction on the number of instances
+    you can have, if you want to have different congifurations on different pages and/or layouts.
+</p>
+<p>
+    Below is an example of the NotificationTrigger with all of its default parameter values being shown which postions visible text to the right of the bell icon.
+</p>
+<CodeBox CodeBlock="@NotificationsSnippets.Notification_Trigger_Default_Settings" AriaLabel="Notificaiton trigger with its default parameter values"></CodeBox>
+<p>
+    <strong>Important:</strong> If your application uses global interactivity (not per page/component), no render mode is needed, because the components inherit the application's render mode.
+    If your application uses per page/component interactivity, add a render mode to the NotificationTrigger that is placed in a layout, for example <span class="@CodeSpan.Base">@@rendermode="InteractiveAuto"</span>.
+    A component placed inside a page that already has a render mode inherits it, so don't set one.
+</p>
+<p>
+    Irrespective of whether the trigger has visible text the accessible name for the triggering button is the value of the <span class="@CodeSpan.Base">AriaLabelText</span> parameter. "{count}" is a token that gets replaced
+    with the current number of notification messages. <strong>Note:</strong> to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the AriaLabelText paramater value.
+</p>
 <h2 id="release-history">Release history</h2>
 
 <ol reversed class="history-list">

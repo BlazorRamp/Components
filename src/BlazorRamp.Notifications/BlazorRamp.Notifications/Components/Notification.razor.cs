@@ -110,7 +110,9 @@ public partial class Notification
     private async Task HandleActionClick(MouseEventArgs mouseEventArgs)
     {
         if (mouseEventArgs.CtrlKey || mouseEventArgs.MetaKey || mouseEventArgs.ShiftKey) return;
-           
+
+        await Task.Yield();//would not scroll into view without the slight delay or yield in standalone WASM but was fin without it in the other templates
+
         if (false == String.IsNullOrWhiteSpace(NotificationItem?.ActionFocusID)) await ((NotificationService)NotificationService).SetFocus(NotificationItem.ActionFocusID);
 
     }

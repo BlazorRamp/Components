@@ -14,6 +14,11 @@ let _registeredServices = [];
 let _centreShortcut = null;
 let _centreDialogId = "";
 let _centreKeydownListenerAdded = false;
+const pageIsNotUserScrollable = () => {
+    const htmlOverflow = getComputedStyle(document.documentElement).overflowY;
+    const effective = htmlOverflow !== "visible" ? htmlOverflow : getComputedStyle(document.body).overflowY;
+    return effective === "hidden" || effective === "clip";
+};
 const matchesShortcut = (e, s) => {
     // Exact modifier match, which also rules out AltGr (reported as Ctrl + Alt) when Ctrl isn't wanted
     if (e.altKey !== s.alt || e.ctrlKey !== s.ctrl || e.shiftKey !== s.shift || e.metaKey !== s.meta)
@@ -199,19 +204,21 @@ const initialiseNotificationStore = (userStoreKey, notificationItems) => {
     if (userStoreKeyChanged || notificationItemsAdded)
         saveAndNotifyServices();
 };
-const closeNotificationCentre = (dialogElementId) => {
-    const dialogElement = document.getElementById(dialogElementId);
-    if (!dialogElement)
-        return;
-    if (dialogElement.open)
-        dialogElement.close();
-};
 const setFocus = (elementId, timeoutMs = 3000) => {
     const tryFocus = () => {
         const elementToFocus = document.getElementById(elementId);
         if (!elementToFocus)
             return false;
+        if (elementToFocus.tabIndex < 0 && !elementToFocus.hasAttribute("tabindex")) {
+            elementToFocus.tabIndex = -1;
+            elementToFocus.addEventListener("blur", () => elementToFocus.removeAttribute("tabindex"), { once: true });
+        }
         elementToFocus.focus();
+        if (pageIsNotUserScrollable()) {
+            requestAnimationFrame(() => {
+                document.documentElement.scrollTop = 0;
+            });
+        }
         return true;
     };
     if (tryFocus())
@@ -220,6 +227,13 @@ const setFocus = (elementId, timeoutMs = 3000) => {
         observer.disconnect(); });
     observer.observe(document.body, { childList: true, subtree: true });
     window.setTimeout(() => observer.disconnect(), timeoutMs);
+};
+const closeNotificationCentre = (dialogElementId) => {
+    const dialogElement = document.getElementById(dialogElementId);
+    if (!dialogElement)
+        return;
+    if (dialogElement.open)
+        dialogElement.close();
 };
 const showNotificationCentre = (dialogElementId) => {
     const dialogElement = document.getElementById(dialogElementId);

@@ -86,7 +86,7 @@ The following is an example of the NotificationTrigger using the same values as 
 Regardless of whether the visible text is shown or not (`NotificationTriggerTextPosition.None`) the accessible name is the `AriaLabelText`, the `{count}` token
 gets replaced with the count of notificaitons. 
 
-**Note: ** to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the `AriaLabelText` paramater value. 
+**Note:** to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the `AriaLabelText` paramater value. 
 
 ```html
     <NotificationTrigger TextPosition="NotificationTriggerTextPosition.InlineEnd" 

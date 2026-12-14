@@ -43,6 +43,13 @@ let _centreShortcut: CentreShortcut | null = null;
 let _centreDialogId = "";
 let _centreKeydownListenerAdded = false;
 
+
+const pageIsNotUserScrollable = (): boolean => {
+    const htmlOverflow = getComputedStyle(document.documentElement).overflowY;
+    const effective = htmlOverflow !== "visible" ? htmlOverflow : getComputedStyle(document.body).overflowY;
+    return effective === "hidden" || effective === "clip";
+};
+
 const matchesShortcut = (e: KeyboardEvent, s: CentreShortcut): boolean => {
 
     // Exact modifier match, which also rules out AltGr (reported as Ctrl + Alt) when Ctrl isn't wanted
@@ -297,18 +304,6 @@ const initialiseNotificationStore = (userStoreKey: string | null, notificationIt
     if (userStoreKeyChanged || notificationItemsAdded) saveAndNotifyServices();
 };
 
-
-const closeNotificationCentre = (dialogElementId: string): void => {
-
-    const dialogElement = document.getElementById(dialogElementId) as HTMLDialogElement;
-
-    if (!dialogElement) return;
-
-    if (dialogElement.open) dialogElement.close();
-
-};
-
-
 const setFocus = (elementId: string, timeoutMs: number = 3000): void => {
 
     const tryFocus = (): boolean => {
@@ -317,7 +312,18 @@ const setFocus = (elementId: string, timeoutMs: number = 3000): void => {
 
         if (!elementToFocus) return false;
 
+        if (elementToFocus.tabIndex < 0 && !elementToFocus.hasAttribute("tabindex")) {
+            elementToFocus.tabIndex = -1;
+            elementToFocus.addEventListener("blur", () => elementToFocus.removeAttribute("tabindex"), { once: true });
+        }
         elementToFocus.focus();
+       
+        if (pageIsNotUserScrollable()) {
+            requestAnimationFrame(() => {
+                document.documentElement.scrollTop = 0;
+            });
+        }
+
         return true;
     };
 
@@ -329,6 +335,17 @@ const setFocus = (elementId: string, timeoutMs: number = 3000): void => {
 
     window.setTimeout(() => observer.disconnect(), timeoutMs);
 };
+
+const closeNotificationCentre = (dialogElementId: string): void => {
+
+    const dialogElement = document.getElementById(dialogElementId) as HTMLDialogElement;
+
+    if (!dialogElement) return;
+
+    if (dialogElement.open) dialogElement.close();
+
+};
+
 
 const showNotificationCentre = (dialogElementId: string): void => {
 
