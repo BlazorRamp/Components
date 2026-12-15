@@ -159,6 +159,20 @@
 <p>
     The <span class="@CodeSpan.Base">INotificationService</span> allows for many different scenarios, please see the API page for more details.
 </p>
+<p>
+    Below are three Notification triggers using the default values each with a different <span class="@CodeSpan.Base">TextPosition</span> parameter value, <span class="@CodeSpan.Base">NotificationTriggerTextPosition.None</span>, 
+    <span class="@CodeSpan.Base">NotificationTriggerTextPosition.InlineEnd</span> and <span class="@CodeSpan.Base">NotificationTriggerTextPosition.BlockEnd</span> in order for you to see the button border effects with the 
+    theme tools as I overrode the triggers CSS <span class="@CodeSpan.Base">border-radius</span> property value in trigger appearing at the top of the page.
+</p>
+<p>
+    <strong>Note: </strong>when using <span>TextPosition="NotificationTriggerTextPosition.BlockEnd"</span> (text is below icon), you may need to add as style attribute to control the border-radius and padding for you desired
+    shape if the default button border radius grouping value is not suitable.
+</p>
+<p class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetGaps(UnitGapSize.Five) @LayoutAlignment.AlignItems(UnitAlignItems.Start)">
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.None" /> 
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.InlineEnd" />
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd" />
+</p>
 
 <GoTo LabelText="Notifications usage page theme border controls" />
 

@@ -17,7 +17,7 @@
     cursor: pointer;
     padding: 0;
     white-space: normal;
-    padding: var(--br-unit-space-2);
+    padding: var(--br-unit-space-3);
 
     &:active {
         transform: scale(var(--br-comp-notification-trigger-button-state-active-scale));
