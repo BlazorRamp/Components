@@ -1,15 +1,5 @@
 ﻿namespace BlazorRamp.Notifications.Common.Constants;
 
-/// <summary>
-/// Specifies the type or category of a notification for semantic classification.
-/// </summary>
-public enum NotificationType : int
-{
-    /// <summary>
-    /// General informational notification.
-    /// </summary>
-    Info = 0,
-}
 
 /// <summary>
 /// Specifies which notifications to return from the store.

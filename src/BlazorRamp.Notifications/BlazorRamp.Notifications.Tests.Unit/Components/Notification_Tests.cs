@@ -15,7 +15,7 @@ public class Notification_Tests
 {
 
     public static NotificationItem _notification = new NotificationItem 
-                                             { ActionFocusID="123", ActionText="View the full messagec", ActionUrl="/message", Category=NotificationType.Info, Title="Todo Task",
+                                             { ActionFocusID="123", ActionText="View the full messagec", ActionUrl="/message", CategoryID=1, Title="Todo Task",
                                                DisplayTime = "Now" , ID = "123", IsDeleted=false, Message="You have recieved a new task, go look at the details"
                                             };
 

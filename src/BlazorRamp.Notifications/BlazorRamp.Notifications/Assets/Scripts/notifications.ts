@@ -1,12 +1,8 @@
-﻿enum NotificationType {
-    Info = "Info"
-}
-
-interface NotificationItem {
+﻿interface NotificationItem {
     id: string;
     title: string;
     message: string;
-    category: NotificationType;
+    categoryid: number;
     actionUrl?: string | null;
     actionText?: string | null;
     actionFocusId?: string | null;

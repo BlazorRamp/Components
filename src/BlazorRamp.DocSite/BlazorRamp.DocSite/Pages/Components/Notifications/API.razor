@@ -309,9 +309,9 @@
                     <td>The body text of the notification. Defaults to empty.</td>
                 </tr>
                 <tr>
-                    <td>Category</td>
-                    <td>NotificationType (enum)</td>
-                    <td>The category of the notification. Defaults to <span class="@CodeSpan.Base">Info</span>.</td>
+                    <td>CategoryID</td>
+                    <td>int</td>
+                    <td>The category id of the notification (for future use and/or your internal usage). Defaults to <span class="@CodeSpan.Base">0</span>.</td>
                 </tr>
                 <tr>
                     <td>ActionUrl</td>
@@ -350,28 +350,6 @@
 
 <section>
     <h2 class="mobile-centred-heading">Supporting enums</h2>
-    <section>
-        <h3 id="notificationtype-enum" class="mobile-centred-heading">NotificationType enum</h3>
-        <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">
-            <table class="@Table.Base @Table.CodeTable" tabindex="0" aria-labelledby="notificationtype-enum">
-                <thead>
-                    <tr>
-                        <th scope="col">Value</th>
-                        <th scope="col">Name</th>
-                        <th scope="col">Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>0</td>
-                        <td>Info</td>
-                        <td>General informational notification.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
     <section>
         <h3 id="notificationfilter-enum" class="mobile-centred-heading">NotificationFilter enum</h3>
         <div class="@Section.Base @Section.NoPadding @Section.OverflowX(UnitScroll.Auto) @Padding.Block(UnitSpace.Four)">

@@ -1,7 +1,3 @@
-var NotificationType;
-(function (NotificationType) {
-    NotificationType["Info"] = "Info";
-})(NotificationType || (NotificationType = {}));
 ;
 const TRIGGER_ICON_SELECTOR = ".br-notification-trigger__icon";
 const RING_CLASS = "br-notification-trigger__icon--ring";

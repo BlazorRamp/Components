@@ -18,7 +18,7 @@ public class ValidationUtility_Tests
         ActionFocusID = "123",
         ActionText = "View the full messagec",
         ActionUrl = "/message",
-        Category = NotificationType.Info,
+        CategoryID = 1,
         Title = "Todo Task",
         DisplayTime = "Now",
         ID = "123",

@@ -30,11 +30,9 @@ public sealed record NotificationItem
     public string Message { get; init; } = "";
 
     /// <summary>
-    /// Gets the category of the notification. Defaults to <see cref="NotificationType.Info"/>.
+    /// Gets the categoryid of the notification. Defaults to 0 />.
     /// </summary>
-    [JsonConverter(typeof(JsonStringEnumConverter))]
-    [JsonPropertyName("category")]
-    public NotificationType Category { get; init; } = NotificationType.Info;
+    [JsonPropertyName("categoryId")] public int CategoryID { get; init; } = 0;
 
     /// <summary>
     /// Gets the address of the link shown with the notification. The link is only shown when both <see cref="ActionUrl"/> and

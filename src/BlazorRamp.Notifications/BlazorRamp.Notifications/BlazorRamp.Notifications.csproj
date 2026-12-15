@@ -9,7 +9,7 @@
     <AssemblyOriginatorKeyFile>..\..\..\assets\BlazorRampKey.snk</AssemblyOriginatorKeyFile>
     <Title>BlazorRamp.Notifications</Title>
     <Authors>Paul Kent</Authors>
-    <Description>Component and service for sending and displaying notifications.</Description>
+    <Description>Component and service for sending and displaying notification messages.</Description>
     <Copyright>Copyright (c) 2026 Paul Kent and BlazorRamp Contributors</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Notifications; Toast;</PackageTags>
