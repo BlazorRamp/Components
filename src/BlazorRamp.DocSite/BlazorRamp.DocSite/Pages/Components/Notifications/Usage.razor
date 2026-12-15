@@ -14,29 +14,30 @@
 </p>
 <p>
     As this site had its own custom GitHub link and Theme switch the NotificationTrigger was configured to blend in by setting <span class="@CodeSpan.Base">TextPosition="NotificationTriggerTextPosition.BlockEnd"</span>
-    and then adjusting the padding using attribute splatting via the <span class="@CodeSpan.Base">AdditionalAttributes</span> parameter. The following shows the configured component.
+    and then adjusting the padding using the style attribute as the NotificationTrigger supports attribute splatting. The following shows the configured component.
 </p>
 
 <CodeBox CodeBlock="@NotificationsSnippets.Notification_Trigger_Example" AriaLabel="Notification Trigger code example" /> 
 <p>
-    The <span class="@CodeSpan.Base">{count}</span> within the AriaLabelText paramter values is a replacement token that gets replaced with the total number of messages.
+    The <span class="@CodeSpan.Base">{count}</span> within the AriaLabelText parameter values is a replacement token that gets replaced with the total number of messages.
 </p>
 <p>
     <strong>Note: </strong> when showing visible text, as the accessible name comes from the <span>AriaLabelText</span> value, ensure this contains the visible text used by the
-    <span class="@CodeSpan.Base">TriggerText</span> to satisify WCAG 2.5.3 Label in Name.
+    <span class="@CodeSpan.Base">TriggerText</span> to satisfy WCAG 2.5.3 Label in Name.
 </p>
 
 <p>
     The Overview page that has buttons that will add either a single notification or three notifications that all have actions (links) but without a set focus id. This page allows you to add an example
-    message, but one that has an id of an element to focus once on the page.
+    message, but one that has an id of an element to focus on, once on that page.
 </p>
 <p>
     <strong>Note: </strong> you should always set the <span class="@CodeSpan.Base">ActionFocusID</span> when you want to target a specific element on the page. 
-    In conjuction with this you can also add a fragment i.e appending the url with the # symbol and id of the elment if you want the user to be able to open the link in a new window and to 
-    scroll to that location. The notification centre remains open when opening in a new window via the shortcut keys or mouse context menus.
+    In conjunction with this you can also add a fragment i.e appending the url with the # symbol and id of the element if you want the user to be able to open the link in a new window and to 
+    scroll to that location. The notification centre remains open when opening in a new window.
 </p>
 <p>
-    To see how focus management is handled for you add and remove a few messages only with your keyboard. And better still, use a screen reader and listen to whats announced.
+    To see how focus management is handled for you add a few messages, open the Notifications Centre and only using your keyboard remove a message from the list. 
+    And for a more involved test use a screen reader
 </p>
 <section class="@Section.Base @Section.Bordered @Section.Radius(SectionRadius.Content)">
     <h2 class="@Section.Heading.Base @Section.Heading.MobileCentred @Section.Heading.FontSize(UnitFontSize.Two) @Margin.BlockEnd(UnitSpace.Five)">

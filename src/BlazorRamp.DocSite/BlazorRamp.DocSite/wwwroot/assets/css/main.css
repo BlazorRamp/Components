@@ -1414,7 +1414,7 @@ h2:focus-visible {
 
 }*/
 .br-flex-content:has(> .br-button--link-style > .br-svg-icon) {
-  margin-block-end: var(--br-unit-space-14);
+  margin-block-end: 7rem;
 }
 @media (max-width: 576px) {
   .br-flex-content:has(> .br-button--link-style > .br-svg-icon) {
