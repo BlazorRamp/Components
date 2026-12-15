@@ -255,6 +255,19 @@ public class Notification_Tests
 
             moduleInterop.VerifyNotInvoke(GlobalValues.JS_Set_Focus_Func);
         }
+
+        [Fact]
+        public async Task Should_give_the_time_element_a_valid_datetime_attribute()
+        {
+            await using var context = new BunitContext();
+
+            var item = _notification with { CreatedAt = new DateTimeOffset(2026, 12, 14, 10, 23, 45, 678, TimeSpan.FromHours(1)) };
+
+            var notification = CreateNotification(context, p => p.Add(x => x.NotificationItem, item));
+
+            // 10:23:45 at +01:00 is 09:23:45 UTC.
+            notification.Find("time").GetAttribute("datetime").Should().Be("2026-12-14T09:23:45Z");
+        }
     }
 
 }

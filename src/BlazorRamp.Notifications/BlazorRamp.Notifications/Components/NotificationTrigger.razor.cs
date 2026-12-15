@@ -17,7 +17,7 @@ public partial class NotificationTrigger: IDisposable
 {
     /// <summary>
     /// Gets or sets the visible text shown with the icon. It is only shown when <see cref="TextPosition"/> is not
-    /// <see cref="NotificationTriggerTextPosition.None"/>. If it is <see langword="null"/>, empty or whitespace, the default
+    /// <see cref="NotificationTriggerTextPosition.InlineEnd"/>. If it is <see langword="null"/>, empty or whitespace, the default
     /// text is used.
     /// </summary>
     /// <remarks>
@@ -42,7 +42,7 @@ public partial class NotificationTrigger: IDisposable
 
     /// <summary>
     /// Gets or sets where the visible text is shown in relation to the icon. Defaults to
-    /// <see cref="NotificationTriggerTextPosition.InlineEnd"/>, which shows the icon only.
+    /// <see cref="NotificationTriggerTextPosition.InlineEnd"/>, which shows the text to the right of the icon in LTR.
     /// </summary>
     [Parameter] public NotificationTriggerTextPosition TextPosition { get; set; } = NotificationTriggerTextPosition.InlineEnd;
 

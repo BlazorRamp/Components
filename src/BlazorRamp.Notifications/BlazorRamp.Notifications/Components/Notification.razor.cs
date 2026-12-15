@@ -4,6 +4,7 @@ using BlazorRamp.Notifications.Common.Models;
 using BlazorRamp.Notifications.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using System.Globalization;
 
 namespace BlazorRamp.Notifications.Components;
 
@@ -46,6 +47,11 @@ public partial class Notification
     [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
 
     [Inject] private INotificationService NotificationService { get; set; } = default!;
+
+    // The datetime attribute needs a machine-readable value in the form HTML defines, with at most three fractional digits.
+    // InvariantCulture is essential: in a custom format string ':' becomes the current culture's time separator, which is '.' in some
+    // cultures (Finnish, for example) and would make the value invalid.
+    private string CreatedAtDateTime => NotificationItem?.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture) ?? "";
 
     private bool _displayActions = false;
     private string _removeAriaLabel = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
