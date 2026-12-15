@@ -30,7 +30,9 @@ public partial class NotificationTrigger: IDisposable
     /// <summary>
     /// Gets or sets the accessible name of the button. <c>{count}</c> is replaced with the number of notifications. If it is
     /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// In order to satisfy WCAG 2.5.3 Label in Name, this value must contain the <see cref="TriggerText"/> value when the text is visible.
     /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the label does not contain the visible text, ignored when icon-only.</exception>
     [Parameter] public string AriaLabelText { get; set; } = GlobalValues.Notification_Trigger_Aria_Label_Text;
  
     /// <summary>
@@ -72,6 +74,10 @@ public partial class NotificationTrigger: IDisposable
         _ariaLabelText          = _ariaLabelTemplateText.Replace("{count}", _notificationCount.ToString());
         _ariaDescribedText      = String.IsNullOrWhiteSpace(HasPopupText) ? GlobalValues.Notification_Trigger_Popup_Text : HasPopupText.Trim();
         _triggerText            = String.IsNullOrWhiteSpace(TriggerText) ? GlobalValues.Notification_Trigger_Text : TriggerText.Trim();
+
+
+        if (false == _ariaLabelText.Contains(_triggerText, StringComparison.InvariantCultureIgnoreCase) && TextPosition != NotificationTriggerTextPosition.None) throw new ArgumentException(GlobalValues.Notification_Label_In_Name_Exception_Message, nameof(AriaLabelText));
+
     }
 
     /// <summary>
@@ -106,7 +112,7 @@ public partial class NotificationTrigger: IDisposable
     /// <summary>
     /// Opens the notification centre.
     /// </summary>
-    private async Task ShowNotificaitonCentre()
+    private async Task ShowNotificationCentre()
 
         => await ((NotificationService)NotificationService).ShowNotificationCentre();
 

@@ -56,13 +56,18 @@
                     <tr>
                         <td>RemoveButtonAriaLabel</td>
                         <td>string</td>
-                        <td>Gets or sets the accessible name of the remove button on each notification. <span class="@CodeSpan.Base">{title}</span> is replaced with the title of the notification. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Remove {title}".</td>
+                        <td>
+                            Gets or sets the accessible name of the remove button on each notification. {title}> is replaced with the title of the
+                            notification. If it is <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default text of "Remove {title}" is used.
+                            In order to satisfy WCAG 2.5.3 Label in Name, this value must contain the <span class="@CodeSpan.Base">RemoveButtonText</span> value.
+                            <strong>Note:</strong> throws a <span class="@CodeSpan.Base">ArgumentException</span> when the label does not contain the visible text.
+                        </td>
                     </tr>
                     <tr>
                         <td>RemoveButtonText</td>
                         <td>string</td>
                         <td>
-                            Gets or sets the visible text used by the remove button on each notification if the <span class="@CodeSpan.Base">RemoveButtonIconOnly</span> paramenter has not been
+                            Gets or sets the visible text used by the remove button on each notification if the <span class="@CodeSpan.Base">RemoveButtonIconOnly</span> parameter has not been
                             set to true.If it is <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default text of "Remove" is used.
                         </td>
                     </tr>
@@ -80,7 +85,7 @@
                         <td>Gets or sets the text announced to screen reader users once a single notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notification removed".</td>
                     </tr>
                     <tr>
-                        <td>CloseText</td>
+                        <td>CloseButtonText</td>
                         <td>string</td>
                         <td>Gets or sets the text of the button that closes the notification centre. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Close".</td>
                     </tr>
@@ -134,7 +139,12 @@
                     <tr>
                         <td>AriaLabelText</td>
                         <td>string</td>
-                        <td>Gets or sets the accessible name of the button. <span class="@CodeSpan.Base">{count}</span> is replaced with the number of notifications. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notifications {count}".</td>
+                        <td>
+                            Gets or sets the accessible name of the button. {count} is replaced with the number of notifications. If it is
+                            <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default text is used.
+                            In order to satisfy WCAG 2.5.3 Label in Name, this value must contain the  <span class="@CodeSpan.Base">TriggerText</span> value when the text is visible.
+                            <strong>Note:</strong> throws a <span class="@CodeSpan.Base">ArgumentException</span> when the label does not contain the visible text.
+                        </td>
                     </tr>
                     <tr>
                         <td>HasPopupText</td>
@@ -916,7 +926,7 @@
                     </tr>
                     <tr>
                         <td>--br-comp-notification-item-pane-base-border-colour</td>
-                        <td>var(--br-comp-all-pane-base-border-colour)</td>
+                        <td>var(--br-comp-all-divider-colour)</td>
                         <td>The border colour - uses the shared component variable.</td>
                     </tr>
                     <tr>

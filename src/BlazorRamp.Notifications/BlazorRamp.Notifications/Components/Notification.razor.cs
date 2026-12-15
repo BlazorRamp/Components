@@ -27,7 +27,7 @@ public partial class Notification
     [Parameter] public string RemoveButtonAriaLabel { get; set; } = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
 
     /// <summary>
-    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> paramenter has not been 
+    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> parameter has not been 
     /// set to true.
     /// If it is <see langword="null"/>, empty or whitespace, the default text of "Remove" is used.
     /// </summary>

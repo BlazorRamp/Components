@@ -7,7 +7,7 @@ internal class GlobalValues
     public const string Notification_Item_ID_Exception_Message = "A notification needs an ID, because it is used to stop the same notification being added twice.";
     public const string Notification_Item_Title_Exception_Message = "A notification needs a title, because it is used in the accessible name of its remove button.";
 
-    public const string Notificaiton_Label_In_Name_Exception_Message = "To satisfy WCAG 2.5.3 label in name, the RemoveButtonAriaLabel must contain the RemoveButtonText";
+    public const string Notification_Label_In_Name_Exception_Message = "To satisfy WCAG 2.5.3 label in name, the ARIA label must contain the button text";
 
     public const string JS_Module_File_Path                   = "./_content/BlazorRamp.Notifications/assets/js/notifications.js";
     public const string JS_Register_Service_Func              = "registerNotificationService";// (serviceId: string, dotNetObjectReference: any, callbackName: string)

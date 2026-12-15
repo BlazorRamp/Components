@@ -2,7 +2,7 @@
     id: string;
     title: string;
     message: string;
-    categoryid: number;
+    categoryId: number;
     actionUrl?: string | null;
     actionText?: string | null;
     actionFocusId?: string | null;

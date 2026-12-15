@@ -37,11 +37,13 @@ public partial class NotificationCentre : IAsyncDisposable
     /// <summary>
     /// Gets or sets the accessible name of the remove button on each notification. <c>{title}</c> is replaced with the title of the
     /// notification. If it is <see langword="null"/>, empty or whitespace, the default text of "Remove {title}" is used.
+    /// In order to satisfy WCAG 2.5.3 Label in Name, this value must contain the <see cref="RemoveButtonText"/> value.
     /// </summary>
+    /// <exception cref="ArgumentException">Thrown when the label does not contain the visible text.</exception>
     [Parameter] public string RemoveButtonAriaLabel { get; set; } = GlobalValues.Notification_Item_Remove_Button_AccName_Text;
 
     /// <summary>
-    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> paramenter has not been 
+    /// Gets or sets the visible text used by the remove button on each notification if the <see cref="RemoveButtonIconOnly"/> parameter has not been 
     /// set to true.
     /// If it is <see langword="null"/>, empty or whitespace, the default text of "Remove" is used.
     /// </summary>
@@ -113,7 +115,7 @@ public partial class NotificationCentre : IAsyncDisposable
 
         if (CentreShortcut is not null && CentreShortcut.IsValid()) _centreShortcut = CentreShortcut;
 
-        if (false == _removeAriaLabel.Contains(_removeButtonText, StringComparison.InvariantCultureIgnoreCase) && false == RemoveButtonIconOnly) throw new ArgumentException(GlobalValues.Notificaiton_Label_In_Name_Exception_Message, nameof(RemoveButtonAriaLabel));
+        if (false == _removeAriaLabel.Contains(_removeButtonText, StringComparison.InvariantCultureIgnoreCase) && false == RemoveButtonIconOnly) throw new ArgumentException(GlobalValues.Notification_Label_In_Name_Exception_Message, nameof(RemoveButtonAriaLabel));
     }
     /// <summary>
     /// On first render, subscribes to changes in the notifications and registers the service and the keyboard shortcut with

@@ -61,7 +61,7 @@ builder.Services.AddBlazorRampNotificationsService();
  add `@rendermode="InteractiveAuto"` to the NotificationCentre Component. 
  **Note:** this is not needed for the the `<AnnouncementHistory />` component.
 
- The following shows an example of the NotificationCentre component with all of its paramaters completed, using the same values as any defaults.
+ The following shows an example of the NotificationCentre component with all of its parameters completed, using the same values as any defaults.
 
  ```html
 <AnnouncementHistory RefreshText="Refresh" ClearCloseText="Clear & Close" CloseText="Close" NoDataText="No announcements" 
@@ -74,7 +74,7 @@ Title="Recent Announcements" TriggerVisible="true" TriggerText="Alerts" />
 
 <Router AppAssembly . . .
 ```
-6. Add the `<NotificationTrigger />` component to a suitable location with your preferred paramter values. You can place more than one intance of this component in any location of your chosing, but more than
+6. Add the `<NotificationTrigger />` component to a suitable location with your preferred parameter values. You can place more than one instance of this component in any location of your chosing, but more than
 likely you will just have one that is always visible.
 
 **Note:** If your application uses global interactivity (not per page/component), no render mode is needed, because the components inherit the application's render mode.
@@ -84,21 +84,21 @@ A component placed inside a page that already has a render mode inherits it, so 
 
 The following is an example of the NotificationTrigger using the same values as its defaults which places visible text after the bell icon.
 Regardless of whether the visible text is shown or not (`NotificationTriggerTextPosition.None`) the accessible name is the `AriaLabelText`, the `{count}` token
-gets replaced with the count of notificaitons. 
+gets replaced with the count of notifications. 
 
-**Note:** to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the `AriaLabelText` paramater value. 
+**Note:** to satisfy WCAG 2.5.3 Label In Name, ensure that the visible text, is part of that used in the `AriaLabelText` parameter value. 
 
 ```html
     <NotificationTrigger TextPosition="NotificationTriggerTextPosition.InlineEnd" 
                          TriggerText="Notifications"
                          AriaLabelText="Notifications {count}" 
-                         HasPopupText="Opens Dialog" />
+                         HasPopupText="Opens dialog" />
 ```
 **Note** The above example uses `TextPosition="NotificationTriggerTextPosition.None"` which means the `TriggerText` values is not visible as most will 
 
 ## Using the Notifications Service and Components
 
-A typical usage would be that of notifying the user that some thing has occured such as a new task being assigned to them and/or the completion of some long running process.
+A typical usage would be that of notifying the user that some thing has occurred such as a new task being assigned to them and/or the completion of some long running process.
 Both notification messages may have links to the item concerned but neither are critical requiring immediate attention. Notifications in this context are, just that simple 
 notifications that the user can view in their own time and as such should not be use for critical or immediate intervention. For these types of alerts you would show an 
 Alerts Dialog or Confirmation Dialog etc.

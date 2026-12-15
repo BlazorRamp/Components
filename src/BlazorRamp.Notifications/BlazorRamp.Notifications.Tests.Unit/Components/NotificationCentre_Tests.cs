@@ -266,7 +266,7 @@ public class NotificationCentre_Tests
                     CreateNotificationsCentre(context, p => p.Add(x => x.RemoveButtonText, "missing")
                                                                               .Add(x => x.RemoveButtonAriaLabel, "Some aria label")
                                                                               .Add(x => x.RemoveButtonIconOnly, iconOnly));
-                }).Should().ThrowExactly<ArgumentException>().WithParameterName("RemoveButtonAriaLabel").WithMessage($"*{GlobalValues.Notificaiton_Label_In_Name_Exception_Message}*");
+                }).Should().ThrowExactly<ArgumentException>().WithParameterName("RemoveButtonAriaLabel").WithMessage($"*{GlobalValues.Notification_Label_In_Name_Exception_Message}*");
             }
             else
             {

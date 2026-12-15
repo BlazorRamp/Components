@@ -57,7 +57,7 @@ public class NotificationTrigger_Tests
 
             var triggerText = "My Trigger";
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, triggerText)
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, triggerText).Add(x => x.AriaLabelText, "Contains my trigger text to stop exception being thrown")
                                                                         .Add(x => x.TextPosition, NotificationTriggerTextPosition.BlockEnd));
 
             using (new AssertionScope())
@@ -86,7 +86,7 @@ public class NotificationTrigger_Tests
         {
             await using var context = new BunitContext();
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "  My Trigger  ")
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "  My Trigger  ").Add(x => x.AriaLabelText,"My trigger name in label")
                                                                         .Add(x => x.TextPosition, NotificationTriggerTextPosition.InlineEnd));
 
             trigger.Find(VisibleTextSelector).TextContent.Should().Be("My Trigger");
@@ -97,9 +97,9 @@ public class NotificationTrigger_Tests
         {
             await using var context = new BunitContext();
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.AriaLabelText, "My {count} label"));
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.AriaLabelText, "Notifications {count} label").Add(x => x.TriggerText, "Notifications"));//trigger text must be in the name
 
-            trigger.Find("button").GetAttribute("aria-label").Should().Be($"My {Default_Item_Count} label");
+            trigger.Find("button").GetAttribute("aria-label").Should().Be($"Notifications {Default_Item_Count} label");
         }
 
         [Theory]
@@ -110,7 +110,7 @@ public class NotificationTrigger_Tests
         {
             await using var context = new BunitContext();
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.AriaLabelText, ariaLabelText));
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.AriaLabelText, ariaLabelText).Add(x => x.TriggerText, "Notifications"));//trigger text must be in the name
 
                 trigger.Find("button").GetAttribute("aria-label").Should().Be(GlobalValues.Notification_Trigger_Aria_Label_Text.Replace("{count}", Default_Item_Count.ToString()));
         }
@@ -161,7 +161,7 @@ public class NotificationTrigger_Tests
         {
             await using var context = new BunitContext();
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "My Trigger").Add(x => x.TextPosition, textPosition));
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "My Trigger").Add(x => x.TextPosition, textPosition).Add(x => x.AriaLabelText, "My trigger text in label name"));
 
             using (new AssertionScope())
             {
@@ -179,7 +179,7 @@ public class NotificationTrigger_Tests
         {
             await using var context = new BunitContext();
 
-            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "My Trigger"));
+            var (trigger, _) = CreateNotificationsTrigger(context, p => p.Add(x => x.TriggerText, "My Trigger").Add(x => x.AriaLabelText, "My trigger text in label name"));
 
             using (new AssertionScope())
             {
@@ -238,6 +238,16 @@ public class NotificationTrigger_Tests
             var (trigger, _) = CreateNotificationsTrigger(context, p => p.AddUnmatched("type", "submit"));
 
             trigger.Find("button").GetAttribute("type").Should().Be("button");
+        }
+
+        [Fact]
+        public async Task Should_throw_when_trigger_text_is_not_in_the_aria_label()
+        {
+            await using var context = new BunitContext();
+
+           FluentActions.Invoking(() => CreateNotificationsTrigger(context, p => p.Add(x => x.AriaLabelText,"Label without button text").Add(x => x.TriggerText, "My trigger text")))
+                .Should().ThrowExactly<ArgumentException>();
+                
         }
     }
 
@@ -429,6 +439,8 @@ public class NotificationTrigger_Tests
             // Still showing the loaded count, because the change was not seen.
             trigger.Find(CounterSelector).TextContent.Should().Be(Default_Item_Count.ToString());
         }
+
+
 
         [Fact]
         public async Task Should_be_safe_to_dispose_more_than_once()
