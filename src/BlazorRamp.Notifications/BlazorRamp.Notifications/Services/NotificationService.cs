@@ -140,8 +140,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         removeAllAnnouncementText = String.IsNullOrWhiteSpace(removeAllAnnouncementText) ? GlobalValues.Notification_Centre_Removed_All_Text : removeAllAnnouncementText.Trim();
 
-        await _liveRegionService.MakeAnnouncement(new Announcement(removeAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Polite), false);
-
+        await _liveRegionService.MakeAnnouncement(new Announcement(removeAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
         await RemoveNotifications();
     }
 

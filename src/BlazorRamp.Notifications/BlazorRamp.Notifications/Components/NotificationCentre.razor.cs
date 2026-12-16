@@ -171,10 +171,6 @@ public partial class NotificationCentre : IAsyncDisposable
         
         _removeAllCalled = true;
 
-        //added to stop talkback readding the items even thought they are gone (some caching thing with talkback) - may be just a dev tunnels thing nut doesnt harrm;.
-
-        _notificationItems.Clear();
-
         await ((NotificationService)NotificationService).RemoveNotificationsAndAnnounce(_removedAllText);
         
         _removeAllCalled = false;

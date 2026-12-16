@@ -74,7 +74,7 @@ Title="Recent Announcements" TriggerVisible="true" TriggerText="Alerts" />
 
 <Router AppAssembly . . .
 ```
-6. Add the `<NotificationTrigger />` component to a suitable location with your preferred parameter values. You can place more than one instance of this component in any location of your chosing, but more than
+6. Add the `<NotificationTrigger />` component to a suitable location with your preferred parameter values. You can place more than one instance of this component in any location of your choosing, but more than
 likely you will just have one that is always visible.
 
 **Note:** If your application uses global interactivity (not per page/component), no render mode is needed, because the components inherit the application's render mode.
@@ -94,7 +94,6 @@ gets replaced with the count of notifications.
                          AriaLabelText="Notifications {count}" 
                          HasPopupText="Opens dialog" />
 ```
-**Note** The above example uses `TextPosition="NotificationTriggerTextPosition.None"` which means the `TriggerText` values is not visible as most will 
 
 ## Using the Notifications Service and Components
 
@@ -171,7 +170,7 @@ Inject the `ILiveRegionService` into your desired component or class and make th
 The announcement object has the following constructor parameters:
 
 - **Message** - a string value containing the message to be announced.
-- **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnoucementType.Info`,
+- **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnouncementType.Info`,
 - **AnnouncementTrigger** - an optional string value with the user friendly display name of the element that triggered the announcement such as 'Save Button'
 - **LiveRegionType** - the urgency of the announcement. Polite announcements wait for the screen reader to finish current speech before announcing where as assertive announcements 
 interrupt the screen reader immediately. 
