@@ -39,8 +39,8 @@
         max-width: calc(100vw - var(--br-unit-space-5));
         line-height: var(--br-comp-notification-centre-pane-surface-line-height);
         margin: 0;
-        max-height: 90vh;
-
+        height: 85vh;
+        min-height:85vh;
        
     }
 
@@ -92,7 +92,6 @@
         line-height: var(--br-comp-notification-centre-area-content-line-height);
         white-space: normal;
         outline: none;
-        min-height: 50vh;
         display: flex;
         flex-direction: column;
 
