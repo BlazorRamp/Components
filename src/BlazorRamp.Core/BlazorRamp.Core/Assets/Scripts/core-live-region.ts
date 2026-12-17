@@ -132,8 +132,8 @@ const makeAnnouncement = async (queueItem: QueueItem): Promise<void> => {
 
     _toggleChar = !_toggleChar;
 
-    element.textContent = "\u200B";
-
+    //element.textContent = "\u200B";//change in safari 27 that now reads this character
+    element.textContent = "";
     await delay(400)
 
     element.textContent = _toggleChar ? messageText : messageText + nbsp;
