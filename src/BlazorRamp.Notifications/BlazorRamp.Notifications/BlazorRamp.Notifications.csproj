@@ -21,7 +21,9 @@
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	  <Deterministic>true</Deterministic>  
 	  
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>  
+	  
+    <PackageProjectUrl>https://github.com/BlazorRamp/Components</PackageProjectUrl>
 
   </PropertyGroup>
 

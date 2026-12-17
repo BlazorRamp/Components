@@ -2,6 +2,9 @@
 
 The Blazor Ramp project aims to provide a suite of modular, accessibility-first Blazor components. 
 
+Notifications is an accessibility-focused notification component a notification trigger and notification centre to keep users informed of important messages and updates. 
+It supports individual and bulk notifications, actionable links, dismissal, optional session persistence, screen reader announcements, and a configurable keyboard shortcut 
+for quick access to the notification centre, with careful attention to keyboard interaction, focus management and an inclusive user experience.
 
 ## Requirements
 It is a requirement that the Blazor Ramp Core script, Live Region Service, and associated Announcement History component are added alongside this component’s specific 
