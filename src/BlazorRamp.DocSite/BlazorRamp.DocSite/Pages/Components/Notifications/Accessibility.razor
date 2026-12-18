@@ -40,7 +40,11 @@
 <h2 id="screen-reader-quirks">Screen reader quirks or known issues</h2>
 
 <ul aria-labelledby="screen-reader-quirks">
-
+    <li>
+        <b>VoiceOver on iPhone</b> When removing a single notification an announcement is made such as "Notification removed" before the next logical item is focused. VoiceOver appears to be
+        much more aggressive with focus events and will clip the announcement if its not finished before the focus event. Dependent on the users speech rate or message length this may or may not occur, 
+        test as needed.
+    </li>
     <li>
         <b>Talkback.</b> There are known bugs with Talkback and the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox). 
         Talkback on opening dialog elements will read the contents three times. In the case of the list of messages in the Notifications centre, it appears to cache this list as when you

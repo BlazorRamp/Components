@@ -103,7 +103,7 @@ public class NotificationsSnippets
                 {
                     Title = $"Example  {StaticData.NotificationMessageCounter} notification with link and a focus id.",
                     Message = "Added from the Notifications usage page with an id of a target to set focus on Use the keyboard to 
-                               activate the link as the target uses focus-visble to show a focus indicator.", 
+                               activate the link as the target uses focus-visible to show a focus indicator.", 
                     ActionText = "View the notification accessibility device testing",
                     ActionUrl = "/components/notifications/accessibility",
                     ActionFocusID = "device-testing"
