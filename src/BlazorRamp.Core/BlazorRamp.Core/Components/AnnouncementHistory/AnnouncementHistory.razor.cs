@@ -52,7 +52,7 @@ public partial class AnnouncementHistory
 
     /// <summary>
     /// Gets or sets a value indicating whether the trigger button is visible or only when its focused via the keyboard.
-    /// The default value is true, always visible.    /// </summary>
+    /// The default value is false</summary>
     [Parameter] public bool   TriggerVisible { get; set; } = false;
 
     /// <summary>
