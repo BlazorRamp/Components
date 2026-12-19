@@ -14,10 +14,10 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Notifications; Toast;</PackageTags>
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
-    <PackageReleaseNotes>Initial release of the notification components and service</PackageReleaseNotes>
-    <AssemblyVersion>1.0.0</AssemblyVersion>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0</FileVersion>
+    <PackageReleaseNotes>Added an additional parameter so the removal of single notification messages can be turned off.</PackageReleaseNotes>
+    <AssemblyVersion>1.1.0</AssemblyVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0</FileVersion>
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	  <Deterministic>true</Deterministic>  
 	  

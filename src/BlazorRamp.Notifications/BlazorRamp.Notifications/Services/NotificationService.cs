@@ -125,10 +125,14 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
         removedAnnouncementText = String.IsNullOrWhiteSpace(removedAnnouncementText) ? GlobalValues.Notification_Item_Removed_Text : removedAnnouncementText.Trim();
 
         await _liveRegionService.MakeAnnouncement(new Announcement(removedAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
-        await Task.Delay(800);
+        await Task.Delay(600);
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID);
     }
-
+    public async Task RemoveNotificationAndFocus(string notificationItemID)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID, true);
+    }
     public async Task RemoveNotifications()
     {
         var module = await GetModuleAsync();

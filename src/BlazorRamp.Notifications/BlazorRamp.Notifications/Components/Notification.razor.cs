@@ -41,9 +41,15 @@ public partial class Notification
 
     /// <summary>
     /// Gets or sets the text announced to screen reader users once the notification has been removed. If it is
-    /// <see langword="null"/>, empty or whitespace
+    /// <see langword="null"/>, empty or whitespace uses the default of "Notification removed".
     /// </summary>
     [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
+
+    /// <summary>
+    /// Gets pr sets whether the announcement is made for the removal of a single notification message
+    /// Defaults to <see langword="true"/>.
+    /// </summary>
+    [Parameter] public bool AnnounceRemovedText { get; set; } = true;
 
     [Inject] private INotificationService NotificationService { get; set; } = default!;
 
@@ -101,10 +107,15 @@ public partial class Notification
         _removing = true;
 
         await InvokeAsync(StateHasChanged);
-        
-        await ((NotificationService)NotificationService).RemoveNotificationAndAnnounce(notificationItemID, _removedText);
-        
-      
+
+        if(true == AnnounceRemovedText)
+        {
+            await ((NotificationService)NotificationService).RemoveNotificationAndAnnounce(notificationItemID, _removedText);
+
+            return;
+        }
+
+        await ((NotificationService)NotificationService).RemoveNotificationAndFocus(notificationItemID);
     }
 
     /// <summary>

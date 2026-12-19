@@ -56,10 +56,16 @@ public partial class NotificationCentre : IAsyncDisposable
     [Parameter] public bool RemoveButtonIconOnly { get; set; } = false;
 
     /// <summary>
-    /// Gets or sets the text announced to screen reader users once a single notification has been removed. If it is
-    /// <see langword="null"/>, empty or whitespace, the default text is used.
+    /// Gets or sets the text announced to screen reader when a single notification item is being removed. If it is
+    /// <see langword="null"/>, empty or whitespace uses the default of "Notification removed".
     /// </summary>
     [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
+
+    /// <summary>
+    /// Gets pr sets whether the announcement is made for the removal of a single notification message
+    /// Defaults to <see langword="true"/>.
+    /// </summary>
+    [Parameter] public bool AnnounceRemovedText { get; set; } = true;
 
     /// <summary>
     /// Gets or sets the text of the button that closes the notification centre. If it is <see langword="null"/>, empty or
