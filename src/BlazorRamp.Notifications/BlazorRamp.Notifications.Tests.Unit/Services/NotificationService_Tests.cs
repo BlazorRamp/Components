@@ -282,4 +282,23 @@ public class NotificationService_Tests
         moduleInterop.VerifyInvoke(GlobalValues.JS_Get_All_Notifications_Func)
                      .Arguments.Should().ContainSingle().Which.Should().Be("Active");
     }
+
+
+    [Fact]
+    public async Task Should_ask_javascript_to_remove_a_notification_and_move_focus_without_making_an_announcement()
+    {
+        await using var context = new BunitContext();
+
+        var notificationID = Guid.NewGuid().ToString();
+
+        var (service, moduleInterop) = CreateNotificationService(context);
+
+        moduleInterop.SetupVoid(GlobalValues.JS_Remove_Notification_Func, _ => true).SetVoidResult();
+
+        await service.RemoveNotificationAndFocus(notificationID);
+
+        var invocation = moduleInterop.VerifyInvoke(GlobalValues.JS_Remove_Notification_Func);
+
+        invocation.Arguments.Should().Equal(notificationID, true);
+    }
 }

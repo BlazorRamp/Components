@@ -200,6 +200,56 @@ public class Notification_Tests
 
         }
 
+
+
+    }
+
+    public class Removal
+    {
+        [Fact]
+        public async Task Should_announce_the_removal_by_default()
+        {
+            await using var context = new BunitContext();
+
+            var (notification, _) = CreateNotificationWithModule(context, p => p.Add(x => x.NotificationItem, _notification));
+
+            notification.Instance.AnnounceRemovedText.Should().BeTrue();
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Should_only_announce_the_removal_when_announce_removed_text_is_true(bool announceRemovedText)
+        {
+            await using var context = new BunitContext();
+
+            var (notification, moduleInterop) = CreateNotificationWithModule(context, p => p.Add(x => x.NotificationItem, _notification)
+                                                                                           .Add(x => x.AnnounceRemovedText, announceRemovedText));
+
+            var liveRegionModule = context.JSInterop.SetupModule("./_content/BlazorRamp.Core/assets/js/core-live-region.js");
+            liveRegionModule.Mode = JSRuntimeMode.Loose;
+
+            moduleInterop.SetupVoid(GlobalValues.JS_Remove_Notification_Func, _ => true).SetVoidResult();
+
+            await notification.Find("button").ClickAsync();
+
+            var removeArguments = moduleInterop.VerifyInvoke(GlobalValues.JS_Remove_Notification_Func).Arguments;
+
+            using (new AssertionScope())
+            {
+                removeArguments[0].Should().Be(_notification.ID);
+
+                if (true == announceRemovedText)
+                {
+                    removeArguments.Should().ContainSingle();
+                    liveRegionModule.Invocations.Should().ContainSingle();
+                    return;
+                }
+
+                removeArguments.Should().Equal(_notification.ID, true);
+                liveRegionModule.Invocations.Should().BeEmpty();
+            }
+        }
     }
 
     public class ActionLink

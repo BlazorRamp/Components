@@ -62,7 +62,7 @@ public partial class NotificationCentre : IAsyncDisposable
     [Parameter] public string RemovedText { get; set; } = GlobalValues.Notification_Item_Removed_Text;
 
     /// <summary>
-    /// Gets pr sets whether the announcement is made for the removal of a single notification message
+    /// Gets or sets whether the announcement for the removal of a single notification message is made.
     /// Defaults to <see langword="true"/>.
     /// </summary>
     [Parameter] public bool AnnounceRemovedText { get; set; } = true;
