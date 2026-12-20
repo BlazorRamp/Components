@@ -181,7 +181,7 @@ const sendNotificationsToServices = (singleService?: RegisteredService, focusId:
 };
 
 const saveAndNotifyServices = (focusId: string | null = null): void => {
-    refreshActiveDisplayTimes();
+    
     saveNotificationsToSessionStorage();
     sendNotificationsToServices(undefined, focusId);
 };
@@ -197,6 +197,8 @@ const addNotificationItemsToMemory = (notificationItems: NotificationItem[]): bo
         _notificationItems.push(notificationItem);
         itemsAdded = true;
     }
+
+    refreshActiveDisplayTimes();
 
     if (itemsAdded) _notificationItems = getAllNotifications("All").slice(0, MAX_NOTIFICATIONS);
 

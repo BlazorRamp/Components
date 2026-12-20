@@ -108,7 +108,7 @@ public partial class Notification
 
         await InvokeAsync(StateHasChanged);
 
-        if(true == AnnounceRemovedText)
+        if (true == AnnounceRemovedText)
         {
             await ((NotificationService)NotificationService).RemoveNotificationAndAnnounce(notificationItemID, _removedText);
 

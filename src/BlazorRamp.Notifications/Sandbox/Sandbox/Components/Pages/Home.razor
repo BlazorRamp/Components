@@ -61,9 +61,9 @@ Welcome to your new app.
 
     public async Task BulkAdd()
     {
-        var notification = new NotificationItem { Title = $"Test Message with action foucus id {counter}.", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter", ActionFocusID = "count-button" };
+        var notification = new NotificationItem { Title = $"Test Message with action foucus id {counter}.", Message = $"Some message {counter}", ActionText = "View this message", ActionUrl = "/counter", ActionFocusID = "count-button" };
         counter++;
-        var notification2 = new NotificationItem { Title = $"Test Message {counter}.", Message = "Some message", ActionText = "View this message", ActionUrl = "/counter" };
+        var notification2 = new NotificationItem { Title = $"Test Message {counter}.", Message = $"Some message {counter}", ActionText = "View this message", ActionUrl = "/counter" };
         counter++;
         await _notificationService.AddNotificationItems([notification, notification2]);
     }
