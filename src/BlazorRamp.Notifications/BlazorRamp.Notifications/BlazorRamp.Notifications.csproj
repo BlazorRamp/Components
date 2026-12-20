@@ -14,7 +14,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Notifications; Toast;</PackageTags>
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
-    <PackageReleaseNotes>Added an additional parameter so the removal announcement of single notification messages can be turned off.</PackageReleaseNotes>
+    <PackageReleaseNotes>Added an additional parameter so the removal announcement for single notification messages is now optional.. </PackageReleaseNotes>
     <AssemblyVersion>1.1.0</AssemblyVersion>
     <Version>1.1.0</Version>
     <FileVersion>1.1.0</FileVersion>
