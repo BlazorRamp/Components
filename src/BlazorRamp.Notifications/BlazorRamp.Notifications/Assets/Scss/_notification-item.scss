@@ -16,7 +16,7 @@
 
     &:focus-visible {
         border-radius: var(--br-comp-notification-item-pane-base-border-radius);
-        outline-offset: var(--br-unit-outline-offset-2); 
+        outline-offset: var(--br-unit-outline-offset-2);
         outline-style: var(--br-comp-notification-centre-outline-style);
         outline-width: var(--br-comp-notification-centre-outline-width);
         outline-color: var(--br-comp-notification-centre-outline-colour);
@@ -38,6 +38,15 @@
 
 
     &__title {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        font: inherit;
+
+        &:focus-visible {
+            outline: none;
+        }
     }
 
     &__time {
@@ -66,9 +75,8 @@
         flex-wrap: wrap;
 
         @container (max-width: 400px) {
-
-            flex-direction:column;
-            text-align:center;
+            flex-direction: column;
+            text-align: center;
 
             .br-notification-item__button {
                 margin: 0;
@@ -148,7 +156,7 @@
 }
 
 .br-notification-centre li:has(> .br-notification-item--removing) {
-    position: absolute;
+        position: absolute;
     width: 1px;
     height: 1px;
     margin: 0;
@@ -156,4 +164,5 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+
 }

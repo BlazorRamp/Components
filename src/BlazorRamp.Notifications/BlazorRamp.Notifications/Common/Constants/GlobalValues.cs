@@ -30,6 +30,8 @@ internal class GlobalValues
 
     public const string JS_Set_Centre_Shortcut_Func = "setCentreShortcut";
 
+
+    public const string Notification_Item_Title_ID_Suffix = "-title";
     public const string Blazor_Ramp_ID = "blazor-ramp";
 
     public const string Notification_Centre_Dialog_ID         = $"{Blazor_Ramp_ID}-notification-centre";

@@ -158,6 +158,13 @@ const removeNotificationItem = (notificationItemId, moveFocus = true) => {
     const itemIndex = _notificationItems.indexOf(existingItem);
     const itemToFocus = _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted) ??
         _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted);
+    if (existingItem && itemToFocus) {
+        refreshActiveDisplayTimes();
+        const element = document.getElementById(existingItem.id);
+        //debugger;
+        document.getElementById(itemToFocus.id)?.focus();
+        element?.parentElement?.setAttribute("hidden", "hidden");
+    }
     saveAndNotifyServices(moveFocus ? (itemToFocus?.id ?? null) : null);
 };
 const removeNotificationItems = () => {
