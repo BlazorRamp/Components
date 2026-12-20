@@ -72,7 +72,8 @@ Title="Recent Announcements" TriggerVisible="true" TriggerText="Alerts" />
 
 <NotificationCentre CentreShortcut="@(new(Key: "x", Alt: true))" CloseButtonText="Close" HeadingText="Notifications" 
                     NoNotificationsText="No notifications" RemoveAllButtonText="Remove all" RemovedAllText="All notifications removed" 
-                    RemovedText="Notification removed" RemoveButtonAriaLabel="Remove {title}" RemoveButtonText="Remove"
+                    RemovedText="Notification removed" AnnounceRemovedText="true" RemoveButtonAriaLabel="Remove {title}" 
+                    RemoveButtonText="Remove"
                     RemoveButtonIconOnly="false" />
 
 <Router AppAssembly . . .
