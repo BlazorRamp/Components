@@ -100,6 +100,7 @@ public static class GlobalValues
     public const string Component_Name_Errors_Summary    = "Input Errors Summary";
 
     public const string Component_Name_NavGroup  = "Nav Group";
+    public const string Component_Name_Notifications = "Notifications";
     public const string Component_Name_Pager     = "Pager";
     public const string Component_Name_SkipTo    = "Skip To";
     public const string Component_Name_Switch    = "Switch";
@@ -119,7 +120,8 @@ public static class GlobalValues
     public const string Component_Path_Part_DataTable       = "data-table";
 
     public const string Component_Path_Part_GoTo            = "goto";
-
+    public const string Component_Path_Part_NavGroup        = "nav-group";
+    public const string Component_Path_Part_Notifications = "notifications";
     public const string Component_Path_Part_Inputs          = "inputs";
     public const string Component_Path_Part_TextInput       = "text-input";
     public const string Component_Path_Part_TextAreaInput   = "textarea-input";
@@ -137,7 +139,7 @@ public static class GlobalValues
     public const string Component_Path_Part_Tabs            = "tabs";
     public const string Component_Path_Part_Toggletip       = "toggletip";
     public const string Component_Path_Part_Tooltip         = "tooltip";
-    public const string Component_Path_Part_NavGroup        = "nav-group";
+
 
     public const string Framework_Name_Modal = "Modal Dialog";
     public const string Framework_Path_Part_Modal = "modal-dialog";
@@ -189,7 +191,7 @@ public static class GlobalValues
 
     public const string Site_Link_Docs_Actions_Popover = "https://docs.blazorramp.uk/components/actions-popover/overview";
     public const string Site_Link_Docs_Nav_Group       = "https://docs.blazorramp.uk/components/nav-group/overview";
-
+    public const string Site_Link_Docs_Notifications   = "https://docs.blazorramp.uk/components/notifications/overview";
     public const string Site_Link_Docs_Inputs = "https://docs.blazorramp.uk/components/inputs/overview";
 
     public const string JAWS_Issues_Link_FS = "https://github.com/FreedomScientific/standards-support/issues/959";

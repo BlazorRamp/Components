@@ -45,7 +45,7 @@
         Screen reader users on activating a button or link will have the information that is displayed next to th the buttons or links announced.
         <strong>Note: </strong>I use the my Live Region Service for these announcements, and the pager has been configured not to add these announcements
         to the rolling log normally viewed using the announcement history dialog accessed via the Alerts Button, bottom right of the page or using the
-        key combination <kbd>Ctrl + Shift + H</kbd>.
+        key combination <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Ctrl + Shift + H</kbd>.
     </p>
     <p>
         <strong>Note:</strong> As this is a site is single page application, the links will not lose focus unless you choose ot open in a new window
@@ -61,9 +61,9 @@
     <h3 id="pager-keyboard" class="@GlobalValues.Info_Box_Heading_Class">Keyboard interaction</h3>
 
     <ul aria-labelledby="pager-keyboard">
-        <li><kbd>Tab, Shift + Tab</kbd> - to set focus on a link or button, and move in either direction.</li>
-        <li><kbd>Enter or Space</kbd> - when on a button activates it and changes the data page.</li>
-        <li><kbd>Enter</kbd> - when on a link activates it and changes result page.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Tab, Shift + Tab</kbd> - to set focus on a link or button, and move in either direction.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter or Space</kbd> - when on a button activates it and changes the data page.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> - when on a link activates it and changes result page.</li>
     </ul>
 
 </section>
@@ -170,9 +170,9 @@
 <GoTo LabelText="Paging overview and tests page navigation" />
 
 <div class="flex-content justify-content-between">
-    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Left_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_NavGroup}/{GlobalValues.Common_Page_Path_Overview_Tests}")">
+    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Left_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Quirks_Issues}")">
         <span aria-hidden="true"></span>
-        <span>@GlobalValues.Component_Name_NavGroup - @GlobalValues.Common_Page_Title_Overview_Tests</span>
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Quirks_Issues</span>
         <span aria-hidden="true"></span>
     </a>
     <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Right_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Pager}/{GlobalValues.Common_Page_Path_Quirks_Issues}")">

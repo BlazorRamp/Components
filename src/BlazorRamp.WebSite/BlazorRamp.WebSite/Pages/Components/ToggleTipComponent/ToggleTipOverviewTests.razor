@@ -12,7 +12,7 @@
     </p>
     <p>
         The implementation I chose was that of simple disclosure pattern using the new HTML popover attribute so the component has light dismiss on mouse click, has no focus trap and will remain 
-        open until closed explicitly with the <kbd>Escape</kbd> key or an additional close button and/or opening another item that uses the popover api.
+        open until closed explicitly with the <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> key or an additional close button and/or opening another item that uses the popover api.
     </p>
     <p>
         The toggletip has also been designed so it can be part of a paragraph of text with the label and icon aligning and sizing to the text.
@@ -31,11 +31,11 @@
 
     <h2 class="@GlobalValues.Info_Box_Heading_Class">Information & instructions</h2>
     <p>
-        You should be able to open and view the toggletip information by activating the components with either the mouse (on either the label or icon), the <kbd>Enter</kbd> or <kbd>Space</kbd> key
+        You should be able to open and view the toggletip information by activating the components with either the mouse (on either the label or icon), the <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> or <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Space</kbd> key
         on the keyboard (when focused on the icon), or via voice commands by saying the controls accessible name, the label that appears to the left of the toggletip, in this configuration.
     </p>
     <p>
-        You should be able to close the toggletip by either using the <kbd>Escape</kbd> key, activing the trigger again, clicking outside of the toogletip with the mouse, pressing the additional
+        You should be able to close the toggletip by either using the <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> key, activing the trigger again, clicking outside of the toogletip with the mouse, pressing the additional
         Close button that has been added or voice control users may re-say the accessible name or the close buttons accessible name (Close Keyboard Info).
     </p>
     <p>
@@ -44,14 +44,14 @@
     <p>
         The announcement history dialog also uses the popover api, so that can be used to test closing of the toggletip via opening of another item that uses the popover api.
         The non-modal <b>Announcement History dialog</b> can be accessed at any time using the keyboard shortcut <span class="br-visually-hidden">Control plus Shift plus the H key</span>
-        <span aria-hidden="true"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd></span> or by pressing the <b>Alerts button</b> located at the bottom-right
+        <span aria-hidden="true"><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Ctrl</kbd> + <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Shift</kbd> + <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">H</kbd></span> or by pressing the <b>Alerts button</b> located at the bottom-right
         of the screen.
     </p>
     <h3 id="toggletip-keyboard" class="@GlobalValues.Info_Box_Heading_Class">Keyboard interaction</h3>
     <ul aria-labelledby="toggletip-keyboard">
-        <li><kbd>Space</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
-        <li><kbd>Enter</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
-        <li><kbd>Escape</kbd> - closes the toggletip</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Space</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> - closes the toggletip</li>
     </ul>
 </section>
 
@@ -70,7 +70,7 @@
             Tabbing out of the toggletip should go to the next focusable element on the page with the toggletip remaining open.
         </li>
         <li>
-            The toggletip should close if the <kbd>Escape</kbd> key is pressed at any time whilst on the page. If focus is on the toggletip then focus should return to the trigger (the icon).
+            The toggletip should close if the <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> key is pressed at any time whilst on the page. If focus is on the toggletip then focus should return to the trigger (the icon).
         </li>
         <li>
             The toggletip should close if the "Close Keyboard Info" button is pressed with the focus returning to the trigger (the icon).
@@ -92,9 +92,9 @@
 <ToggleTip CloseText="Close Keyboard Info." Label="Keyboard info:" ShowClose="true" ShowLabel="true" ToggleTipLabelOrder="ToggleTipLabelOrder.LabelFirst" ToggleTipSize="ToggleTipSize.Small">
         <h3 id="toggletip-demo" class="@GlobalValues.Info_Box_Heading_Class">Keyboard interaction</h3>
         <ul aria-labelledby="toggletip-demo">
-            <li><kbd>Space</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
-            <li><kbd>Enter</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
-            <li><kbd>Escape</kbd> - closes the toggletip</li>
+            <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Space</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
+            <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> - when focus is on the toggletip icon, expands or collapses the content.</li>
+            <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> - closes the toggletip</li>
         </ul>
 
         <p>Lorem ipsum text below to force a scroll bar. The toggletip is responsive so if you do not see a scrollbar, just make your window narrower.</p>

@@ -85,6 +85,14 @@
                         <td>Gets or sets the text announced to screen reader users once a single notification has been removed. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Notification removed".</td>
                     </tr>
                     <tr>
+                        <td>AnnounceRemovedText</td>
+                        <td>bool</td>
+                        <td>
+                            Gets or sets whether the announcement for the removal of a single notification message is made.
+                            Defaults to <span class="@CodeSpan.Base">true</span>. <b>See note below.</b>
+                        </td>
+                    </tr>
+                    <tr>
                         <td>CloseButtonText</td>
                         <td>string</td>
                         <td>Gets or sets the text of the button that closes the notification centre. Leading and trailing whitespace is trimmed. If <span class="@CodeSpan.Base">null</span>, empty or whitespace, the default is used. Defaults to "Close".</td>
@@ -106,6 +114,11 @@
                 </tbody>
             </table>
         </div>
+        <p>
+            <strong>Note: </strong> Announcements on removal are optional (AnnounceRemovedText). When enabled (true by default), focus moves after a short delay so the announcement can finish. In some screen reader and browser combinations, 
+            notably JAWS using the virtual cursor (not tab navigation) in Firefox, the item being removed is read before the removal announcement (this should not happen). VoiceOver on iOS can also clip an announcement. 
+            Because removing a notification is usually a routine action and focus moving to the next notification already confirms it, turning the announcement off resolves these issues and may be preferable.
+        </p>
     </section>
 
     <section>

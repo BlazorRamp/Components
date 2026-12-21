@@ -1,0 +1,54 @@
+﻿@attribute [Route($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Quirks_Issues}")]
+
+<PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Quirks_Issues</PageTitle>
+
+<GoTo LabelText="Notifications quirks and issues page heading" />
+
+<section class="@GlobalValues.Info_Box_Class @GlobalValues.Info_Box_Coloured_Modifier">
+    <h1 class="@GlobalValues.Info_Box_Heading_Class @FocusOutline.Base @Radius.All(UnitRadius.Three)" tabindex="-1">@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Quirks_Issues</h1>
+
+    <p>
+        Below are all the quirks and/or issues that I experienced whilst testing the Notifications component.
+    </p>
+
+</section>
+
+<section class="section-box">
+    <h2 id="screen-reader-quirks" class="@GlobalValues.Info_Box_Heading_Class @FocusOutline.Base @Radius.All(UnitRadius.Three)" tabindex="-1">Screen reader quirks</h2>
+    <ul aria-labelledby="screen-reader-quirks">
+        <li>
+            <b>VoiceOver on iPhone</b> When removing a single notification an announcement is made such as "Notification removed" before the next logical item is focused. VoiceOver appears to be
+            much more aggressive with focus events and will clip the announcement if its not finished before the focus event. Dependent on the users speech rate or message length this may or may not occur,
+            test as needed.
+        </li>
+        <li>
+            <b>Talkback.</b> There are known bugs with Talkback and the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox).
+            Talkback on opening dialog elements will read the contents three times. In the case of the list of messages in the Notifications centre, it appears to cache this list as when you
+            remove an item, it then tries to read the full list including the item that was removed. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+        </li>
+        <li>
+            <b>JAWS with Firefox</b> Using tab key navigation is fine. However, when navigating with the virtual cursor and activating the Remove notification button JAWS first reads the message that is going to be removed, after which the removal
+            announcement is made and then the focus announcement for the focused message heading.
+        </li>
+    </ul>
+    <p>
+        <strong>Note: </strong> A parameter has been added in v1.1.0<span class="@CodeSpan.Base">AnnounceRemovedText</span> that when set to false does not not make the removed announcement.
+        This resolves both the issue with JAWS, and with out any announcement the clipping issue with VoiceOver.
+        As it is not critical for the user to hear these removal messages this may be preferable, irrespective of the issues.
+    </p>
+</section>
+
+<GoTo LabelText="Notifications quirks and issues page navigation" />
+
+<div class="flex-content justify-content-between">
+    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Left_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Overview_Tests}")">
+        <span aria-hidden="true"></span>
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Title_Overview_Tests</span>
+        <span aria-hidden="true"></span>
+    </a>
+    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Right_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Pager}/{GlobalValues.Common_Page_Path_Overview_Tests}")">
+        <span aria-hidden="true"></span>
+        <span>@GlobalValues.Component_Name_Pager - @GlobalValues.Common_Page_Title_Overview_Tests</span>
+        <span aria-hidden="true"></span>
+    </a>
+</div>

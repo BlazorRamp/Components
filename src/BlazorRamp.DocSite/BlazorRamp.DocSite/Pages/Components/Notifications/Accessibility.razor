@@ -50,7 +50,17 @@
         Talkback on opening dialog elements will read the contents three times. In the case of the list of messages in the Notifications centre, it appears to cache this list as when you
         remove an item, it then tries to read the full list including the item that was removed. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
     </li>
+    <li>
+        <b>JAWS with Firefox</b> Using tab key navigation is fine. However, when navigating with the virtual cursor and activating the Remove notification button JAWS first reads the message that is going to be removed, after which the removal
+        announcement is made and then the focus announcement for the focused message heading.
+    </li>
 </ul>
+
+<p>
+    <strong>Note: </strong> A parameter has been added in v1.1.0<span class="@CodeSpan.Base">AnnounceRemovedText</span> that when set to false does not not make the removed announcement.
+    This resolves both the issue with JAWS and with out any announcement, the clipping issue with VoiceOver. 
+    As it is not critical for the user to hear these removal messages this may be preferable, irrespective of the issues. 
+</p>
 
 <GoTo LabelText="Notifications accessibility page navigation" />
 

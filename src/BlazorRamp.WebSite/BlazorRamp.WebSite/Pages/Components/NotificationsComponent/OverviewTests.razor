@@ -1,0 +1,165 @@
+﻿
+
+@attribute [Route($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Overview_Tests}")]
+
+@inject NavigationManager _navigationManager
+
+<PageTitle>@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Overview_Tests</PageTitle>
+
+<GoTo LabelText="Notifications overview and tests page heading" />
+
+<section class="@GlobalValues.Info_Box_Class @GlobalValues.Info_Box_Coloured_Modifier">
+    <h1 class="@GlobalValues.Info_Box_Heading_Class">@GlobalValues.Component_Name_Notifications @GlobalValues.Common_Page_Title_Overview_Tests</h1>
+
+    <p>
+        Notifications is a package containing a service and components that allows developers to create, send and work with notification messages with users accessing 
+        a notification centre to view these notification messages. The notification centre is opened using either the notification button (trigger) appearing at the top of 
+        each page or by using the configurable shortcut key which defaults to <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Inverted)">Alt+X</kbd> on Windows,
+        <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Inverted)">Option+X</kbd> on macOS.
+    </p>
+    <p>
+        <b>Released: </b>Current version <b>v1.1.0</b> See the documentation site for more information: <a target="_blank" class="@GlobalValues.Link_Class" href="@GlobalValues.Site_Link_Docs_Notifications">Notifications documentation (opens in new window)</a>
+    </p>
+</section>
+
+<section class="@GlobalValues.Info_Box_Class">
+
+    <h2 class="@GlobalValues.Info_Box_Heading_Class">Information & instructions</h2>
+    <p>
+        Use the buttons below to add a single notification or three at once. Once you have added one or more notifications open the notifications centre, then perform actions such as following the links, 
+        removing individual messages or removing all messages.
+    </p>
+    <h3 id="notifications-keyboard" class="@GlobalValues.Info_Box_Heading_Class">Keyboard interaction</h3>
+
+    <ul aria-labelledby="pager-keyboard">
+        <li>
+            <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Alt/Option + X</kbd> - opens the notification centre with focus on it or its heading, dependant on content.
+            It has no effect while any modal dialog is open.
+        </li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Escape</kbd> - closes the dialog</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Tab, Shift + Tab</kbd> - to set focus on a link or button, and move in either direction.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter or Space</kbd> - when on a button activates it.</li>
+        <li><kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Enter</kbd> - when on a link activates it.</li>
+    </ul>
+
+</section>
+<section class="@GlobalValues.Info_Box_Class">
+
+    <h3 class="@GlobalValues.Info_Box_Heading_Class">Expectations</h3>
+
+    <ul>
+        <li>
+            Screen reader users should hear announcements informing them of any new notifications. For a single item, I have configured the announcement to be "New notification" followed by the title used for the notification,
+            and for adding 3 notification, the announcement heard should be "3 new notifications".
+        </li>
+        <li>
+            Sighted users should see the bell icon wiggle when notifications arrive (unless reduced motion is on). The bell icon will also show the count of messages when there are greater than zero.
+        </li>
+
+        <li>
+            Users should be able to open the notifications centre (modal dialog) either by pressing the notification button or the by using the shortcut key. 
+            Screen reader users when landing on the trigger should hear the "Notifications" followed by the count of messages including zero, such as "Notifications 0".
+        </li>
+        <li>
+            Opening the dialog should set focus on the dialog if empty or on the heading if it contains messages.
+        </li>
+
+        <li>
+            When an individual messages remove button receives focus screen reader users should hear "Remove" followed by the message title.
+        </li>
+        <li>
+            When an item is removed, focus should move to the next item proceeding the one removed or to the one preceding it if there are no more messages after it. If there are no 
+            other messages the focus should move to the dialog.
+        </li>
+        <li>
+            Links should work as normal with the dialog atomically closing.
+        </li>
+        <li>
+            The escape key or the activating the "Close" button should close the dialog returning focus to its previous location such as the triggering element.
+        </li>
+    </ul>
+</section>
+
+<GoTo LabelText="Notifications overview and tests page, test buttons" />
+
+<section class="@Section.Base @Section.Bordered @Section.Radius(SectionRadius.Content)">
+    <h2 class="@Section.Heading.Base @Section.Heading.MobileCentred @Section.Heading.FontSize(UnitFontSize.Two) @Margin.BlockEnd(UnitSpace.Five)">
+        Adding notifications
+    </h2>
+
+    <p>
+        The following two buttons will allow you to either add a single notification (with a link that contains the id of an element to focus on) or three at once. 
+        All links used in the test messages go to the notifications quirks and issues page.
+    </p>
+    <p>
+        <strong>Note: </strong>A static counter is used to add a number to the message title, this will reset if you refresh the page, but each message has a unique id.
+    </p>
+    <div class="@FlexContent.Base @FlexContent.Wrap(UnitFlexWrap.Wrap) @Gap.SetGaps(UnitGapSize.Four)">
+        <button type="button" class="@Button.Base" @onclick="AddNotification">Add a notification</button>
+        <button type="button" class="@Button.Base" @onclick="AddNotifications">Add three notifications</button>
+    </div>
+</section>
+
+
+
+
+<GoTo LabelText="Notifications overview and tests page navigation" />
+
+<div class="flex-content justify-content-between">
+    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Left_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_NavGroup}/{GlobalValues.Common_Page_Path_Overview_Tests}")">
+        <span aria-hidden="true"></span>
+        <span>@GlobalValues.Component_Name_NavGroup - @GlobalValues.Common_Page_Title_Overview_Tests</span>
+        <span aria-hidden="true"></span>
+    </a>
+    <a class="@GlobalValues.Link_Button_Class @GlobalValues.Link_Button_Right_Arrow_Modifier" href="@($"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Quirks_Issues}")">
+        <span aria-hidden="true"></span>
+        <span>@GlobalValues.Component_Name_Notifications - @GlobalValues.Common_Page_Path_Quirks_Issues</span>
+        <span aria-hidden="true"></span>
+    </a>
+
+</div>
+@code {
+    [Inject] INotificationService NotificationService { get; set; } = default!;
+
+    private static string _quirksPageUrl => $"{GlobalValues.Root_Path_Components}/{GlobalValues.Component_Path_Part_Notifications}/{GlobalValues.Common_Page_Path_Quirks_Issues}";
+
+    private async Task AddNotification()
+    {
+        StaticData.NotificationMessageCounter++;
+
+        var notificationItem = new NotificationItem
+        {
+            Title = $"Example {StaticData.NotificationMessageCounter} notification with a link and focus target id.",
+            Message = "Added from the Notifications overview and page with an id of a target to set focus on. Use the keyboard to activate the link as the target uses focus-visible to show a focus indicator.",
+            ActionText = "View the notification screen reader quirks",
+            ActionUrl = _quirksPageUrl,
+            ActionFocusID = "screen-reader-quirks"
+        };
+
+        await NotificationService.AddNotificationItem(notificationItem, $"New notification: {notificationItem.Title}");
+    }
+
+    private async Task AddNotifications()
+    {
+        var notificationItems = new NotificationItem[3];
+
+        for (var index = 0; index < notificationItems.Length; index++)
+        {
+            StaticData.NotificationMessageCounter++;
+
+            await Task.Delay(10); // just so the time based ordering looks ok with the counter as otherwise it may look odd.
+
+            notificationItems[index] = new NotificationItem
+            {
+                Title = $"Example {StaticData.NotificationMessageCounter} notification with a link.",
+                Message = "Added from the Notifications overview and test page. The action has no focus id so it will use the blazor router of setting focus to the h1 tag\r\n\r\n" +
+                          "when navigated to, from a different page. I have added a style to show an indicator using focus-visible so use the keyboard when activating the ink to see this.",
+                ActionText = "View the Notifications quirks and issues page",
+                ActionUrl = _quirksPageUrl,
+
+            };
+        }
+
+        await NotificationService.AddNotificationItems(notificationItems, "3 new notifications");
+    }
+}

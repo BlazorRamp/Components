@@ -1,7 +1,10 @@
 using BlazorRamp.Core.Common.Extensions;
 using BlazorRamp.DialogFramework.Common.Extensions;
+using BlazorRamp.Notifications.Common.Extensions;
+using BlazorRamp.Notifications.Services;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.Extensions.Hosting;
 
 namespace BlazorRamp.WebSite;
 
@@ -15,8 +18,15 @@ public class Program
 
         builder.Services.AddBlazorRampCore();
         builder.Services.AddBlazorRampDialogService();
+        builder.Services.AddBlazorRampNotificationsService();
         builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-        await builder.Build().RunAsync();
+        var host = builder.Build();
+
+        var notificationService = host.Services.GetRequiredService<INotificationService>();
+
+        await notificationService.InitialiseSession("Blazor_Ramp_Demo");
+
+        await host.RunAsync();
     }
 }

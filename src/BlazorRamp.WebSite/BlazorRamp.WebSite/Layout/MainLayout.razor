@@ -1,4 +1,4 @@
-﻿@using BlazorRamp.Core.Common.Models
+﻿
 
 @implements IAsyncDisposable
 
@@ -29,6 +29,11 @@
         <span aria-hidden="true"></span>
         <span>GitHub</span>
     </a>
+    <NotificationTrigger TextPosition="NotificationTriggerTextPosition.BlockEnd"
+                         TriggerText="Notifications"
+                         AriaLabelText="Notifications {count}"
+                         HasPopupText="Opens Dialog" style="border-radius:var(--br-unit-radius-4);padding-block:6px;padding-block-end:8px;" />
+
     <button id="theme-toggler" type="button" aria-checked="@_checked.ToString().ToLower()" @onclick="ToggleTheme" role="switch">
         <span aria-hidden="true"></span>
         <span class="br-visually-hidden">Dark</span>

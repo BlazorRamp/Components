@@ -95,4 +95,7 @@ public class StaticData
     }
 
     private static List<AnotherContact> _contacts100K = [];
+
+
+    public static int NotificationMessageCounter = 0;
 }
