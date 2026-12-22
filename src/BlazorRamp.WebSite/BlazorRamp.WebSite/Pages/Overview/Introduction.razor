@@ -95,7 +95,10 @@
         Please note this alert button and its parent the announcement history dialog is a Blazor component with the appropriate parameters in order to change the displayed text shown on buttons (accessible names) and headings etc. However, these are 
         not the priority of these tests which are solely to check for accessibility issues. As I only speak English (en-GB), I am only providing the testing environment in English (for now).  
     </p>
-
+    <p>
+        <strong>Important:</strong> There are known bugs with Talkback and the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox).
+        Talkback on opening dialog elements may read the contents two or three times. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+    </p>
     <h3 class="@GlobalValues.Info_Box_Heading_Class">The Live Region Service</h3>
 
     <p>

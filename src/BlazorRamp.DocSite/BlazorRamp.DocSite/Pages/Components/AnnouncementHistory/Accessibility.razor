@@ -47,7 +47,14 @@
 <p>
     <strong>Note: </strong> Testing was performed with the latest browser and assistive technologies versions that were available at the time of testing (see release history on the installation page for approximate testing dates)
 </p>
+<h2 id="screen-reader-quirks">Screen reader quirks or known issues</h2>
 
+<ul aria-labelledby="screen-reader-quirks">
+    <li>
+        <b>Talkback.</b> There are known bugs with the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox).
+        Talkback on opening dialog elements may read the contents two or three times. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+    </li>
+</ul>
 
 <GoTo LabelText="Announcement history accessibility page navigation" />
 

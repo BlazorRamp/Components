@@ -14,8 +14,12 @@
 </section>
 
 <section class="section-box">
-    <h2 id="browser-issues">Browser issues</h2>
+    <h2 id="browser-issues">Screen reader and browser issues</h2>
     <ul aria-labelledby="browser-issues">
+        <li>
+            <b>Talkback.</b> There are known bugs with the <span class="@CodeSpan.Base">&lt;dialog&gt;</span> element, when paired with Chrome (its fine with Firefox).
+            Talkback on opening dialog elements may read the contents two or three times. This issue can be found here on the Chromium issue tracker <a class="@GlobalValues.Link_Class" target="_blank" href="https://issues.chromium.org/issues/585697341">Chromium issue 585697341 (opens in new window)</a>.
+        </li>
         <li>
             <p>
                 <b>Safari browser.</b> Safari has, at the time of writing multiple issues regarding using a popover inside of nested modal dialogs and from my investigations, reordering issues of nested modal dialogs.
