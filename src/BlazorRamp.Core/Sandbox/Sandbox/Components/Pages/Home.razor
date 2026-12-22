@@ -12,7 +12,8 @@
 
 Welcome to your new app.
 
-<button type="button" @onclick="TestService">Test Live Service</button>
+<button type="button" @onclick="TestLiveRegion">Test Live Region</button>
+<button type="button" @onclick="TestAriaNotify">Test Aria Notify</button>
 
 <div @ref="MyContainer" style="overflow-y:scroll;max-height:50vh;border: 1px solid red;" role="group" aria-label="my content">
     <p>
@@ -46,13 +47,18 @@ Welcome to your new app.
 
     private ElementReference MyContainer { get; set; }
 
-    private async Task TestService()
+    private async Task TestLiveRegion()
     {
-        var announcement = new Announcement("Test replay", AnnouncementType.Info, "TestService Button", LiveRegionType.Polite);
+        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Live Region Button", LiveRegionType.Polite);
 
         await _liveRegionService.MakeAnnouncement(announcement, true);
     }
+    private async Task TestAriaNotify()
+    {
+        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Aria Notify Button", LiveRegionType.Polite);
 
+        await _liveRegionService.AriaAnnounce(announcement, true);
+    }
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if(true == firstRender)

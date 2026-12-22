@@ -201,6 +201,19 @@
 #app__header #github-repo:hover {
   background-color: var(--br-comp-all-button-state-hover);
 }
+@media (max-width: 30rem) {
+  #app__header {
+    gap: var(--br-unit-space-2);
+    padding-inline: var(--br-unit-space-3);
+  }
+  #app__header #site-logo .site-logo {
+    min-width: 72px;
+    max-width: 72px;
+  }
+  #app__header #menu-toggler, #app__header #theme-toggler, #app__header #github-repo, #app__header .br-notification-trigger {
+    padding-inline: var(--br-unit-space-2);
+  }
+}
 #app__nav {
   padding: var(--br-unit-space-5);
   padding-right: var(--br-unit-space-3);

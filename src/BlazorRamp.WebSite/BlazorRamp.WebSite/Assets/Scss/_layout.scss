@@ -19,14 +19,14 @@
         padding: var(--br-unit-space-5);
         align-items: center;
         margin-block-start: 1rem;
-        
+
         & #header-logo {
             margin-top: -0.5rem;
         }
 
         & #menu-toggler {
             flex-shrink: 0;
-            order:-1;
+            order: -1;
             appearance: none;
             border: none;
             outline: none;
@@ -164,6 +164,24 @@
 
             &:hover {
                 background-color: var(--br-comp-all-button-state-hover);
+            }
+        }
+
+
+        @media (max-width: 30rem) {
+            gap: var(--br-unit-space-2);
+            padding-inline: var(--br-unit-space-3);
+
+            & #site-logo .site-logo {
+                min-width: 72px;
+                max-width: 72px;
+            }
+
+            & #menu-toggler,
+            & #theme-toggler,
+            & #github-repo,
+            & .br-notification-trigger {
+                padding-inline: var(--br-unit-space-2);
             }
         }
     }

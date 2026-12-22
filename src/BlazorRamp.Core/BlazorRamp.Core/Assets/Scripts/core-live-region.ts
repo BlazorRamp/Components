@@ -1,4 +1,10 @@
-﻿enum AnnouncementType {
+﻿declare global {
+    interface AriaNotifyOptions { priority?: "normal" | "high"; }
+    interface Document { ariaNotify(announcement: string, options?: AriaNotifyOptions): void; }
+    interface Element { ariaNotify(announcement: string, options?: AriaNotifyOptions): void; }
+}
+
+enum AnnouncementType {
     Info = "Info", OperationStarted = "OperationStarted", OperationCompleted = "OperationCompleted", OperationFailed = "OperationFailed",
     OperationCancelled = "OperationCancelled", SystemWarning = "SystemWarning", SystemError = "SystemError"
 }
@@ -69,6 +75,51 @@ const addToHistoryQueue = (announcementRecord: AnnouncementRecord): void => {
 };
 
 
+
+const createAnnouncementRecord = (announcement: Announcement): AnnouncementRecord => {
+
+    const trigger = (announcement.announcementTrigger ?? "").trim();
+
+    const announcementRecord: AnnouncementRecord = {
+        announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
+        message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
+    }
+
+    return announcementRecord;
+};
+
+const canUseAriaNotify = (): boolean => ("ariaNotify" in document);
+
+
+const ariaAnnouncement = (ariaAnnounce: Announcement, replayable: boolean = true, elementId?: string): void => {
+
+    if (false === canUseAriaNotify()) {
+
+        announcement(ariaAnnounce, replayable);
+        return;
+    }
+
+    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0) return;
+
+    ariaAnnounce.message = ariaAnnounce.message + "-AN";
+
+    if (replayable) addToHistoryQueue(createAnnouncementRecord(ariaAnnounce));
+
+    console.log(createAnnouncementRecord(ariaAnnounce));
+
+    const notifyOptions: AriaNotifyOptions = { priority: ariaAnnounce.liveRegionType === LiveRegionType.Polite ? "normal" : "high" };
+
+    const callsite = elementId ? document.getElementById(elementId.trim()) ?? document : document;
+
+    try {
+        callsite.ariaNotify(ariaAnnounce.message, notifyOptions);
+    }
+    catch (ex) {
+        console.log(ex);
+    }
+    
+}
+
 const announcement = (announcement: Announcement, replayable: boolean = true) => {
 
     if (!announcement || !_liveRegionPoliteOne || !_liveRegionAssertiveOne || !_liveRegionPoliteTwo || !_liveRegionAssertiveTwo || announcement.message?.trim().length === 0) return;
@@ -86,17 +137,19 @@ const announcement = (announcement: Announcement, replayable: boolean = true) =>
 
     const queueItem: QueueItem = { element: liveRegion, message: announcement.message };
 
-    if (replayable) {
+    // if (replayable) {
 
-        const trigger = (announcement.announcementTrigger ?? "").trim();
+    //     const trigger = (announcement.announcementTrigger ?? "").trim();
 
-        const announcementRecord: AnnouncementRecord = {
-            announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
-            message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
-        }
+    //     const announcementRecord: AnnouncementRecord = {
+    //         announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
+    //         message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
+    //     }
 
-        addToHistoryQueue(announcementRecord);
-    }
+    //     addToHistoryQueue(announcementRecord);
+    // }
+
+    if (replayable) addToHistoryQueue(createAnnouncementRecord(announcement));
 
     _messageQueue.push(queueItem);
 
@@ -119,6 +172,10 @@ const processQueue = async () => {
 
 
 let _toggleChar: boolean = false;
+
+
+
+
 
 const makeAnnouncement = async (queueItem: QueueItem): Promise<void> => {
 
@@ -146,8 +203,6 @@ const makeAnnouncement = async (queueItem: QueueItem): Promise<void> => {
 
     element.textContent = "";
     element.removeAttribute('aria-hidden');
-
-
 
 }
 
@@ -444,7 +499,7 @@ const registerLiveRegionAndHistory = () => {
     _announceRegistered = true;
 }
 
-export { announcement, closePopoverOnLocationChanged };
+export { announcement, closePopoverOnLocationChanged, ariaAnnouncement };
 
 const tryRegister = (attemptsLeft = 600) => {
 

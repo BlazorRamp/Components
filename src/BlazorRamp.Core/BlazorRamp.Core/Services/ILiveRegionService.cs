@@ -23,4 +23,13 @@ public interface ILiveRegionService
     /// <param name="announcement">The <see cref="Announcement"/> object containing the message and priority details.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     Task MakeAnnouncement(Announcement announcement);
+
+
+    Task AriaAnnounce(Announcement announcement, bool replayable = true)
+
+        => MakeAnnouncement(announcement, replayable);
+
+    Task AriaAnnounce(Announcement announcement, string elementId, bool replayable = true)
+        
+        => MakeAnnouncement(announcement, replayable);
 }

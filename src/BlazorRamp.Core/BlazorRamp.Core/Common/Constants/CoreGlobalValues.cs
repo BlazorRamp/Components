@@ -12,7 +12,7 @@ internal static class CoreGlobalValues
     public const string JS_Live_Region_File_Path                = "./_content/BlazorRamp.Core/assets/js/core-live-region.js";
     public const string JS_Live_Region_Announce_Func            = "announcement";
     public const string JS_Live_Region_Check_Close_Popover_Func = "closePopoverOnLocationChanged";
-
+    public const string JS_Live_Region_Aria_Notify_Announce_Func = "ariaAnnouncement";
 
     public const string JS_Utils_Register_Container_For_Tab_Func = "registerContainerForAutoTabindex";
     public const string JS_Utils_Unregister_Container_For_Tab_Func = "unregisterContainerForAutoTabindex";

@@ -218,6 +218,24 @@
                 background-color: var(--br-comp-all-button-state-hover);
             }
         }
+
+
+        @media (max-width: 30rem) {
+            gap: var(--br-unit-space-2);
+            padding-inline: var(--br-unit-space-3);
+
+            & #site-logo .site-logo {
+                min-width: 72px;
+                max-width: 72px;
+            }
+
+            & #menu-toggler,
+            & #theme-toggler,
+            & #github-repo,
+            & .br-notification-trigger {
+                padding-inline: var(--br-unit-space-2);
+            }
+        }
     }
 
 

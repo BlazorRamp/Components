@@ -646,7 +646,7 @@ dialog.br-announcement-history__popover:focus-visible {
   border-color: var(--br-comp-history-area-footer-border-colour);
   font-family: var(--br-comp-history-area-footer-font-family);
   font-size: var(--br-comp-history-area-footer-font-size);
-  font-weight: var(--br-comp-history-area-footer-font-weigh);
+  font-weight: var(--br-comp-history-area-footer-font-weight);
   line-height: var(--br-comp-history-area-footer-line-height);
   grid-row: 3/4;
   min-height: calc(var(--br-unit-wcag-target-2a) + var(--br-unit-space-5));

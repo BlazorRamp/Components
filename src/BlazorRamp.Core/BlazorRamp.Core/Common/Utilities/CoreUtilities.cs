@@ -14,7 +14,7 @@ internal static class CoreUtilities
     /// <param name="styleAs">The style context to convert.</param>
     /// <returns>
     /// A string value of "on-light" for <see cref="StyleAs.OnLight"/>, 
-    /// "dark" for <see cref="StyleAs.OnDark"/>, 
+    /// "on-dark" for <see cref="StyleAs.OnDark"/>, 
     /// or <c>null</c> for <see cref="StyleAs.Dynamic"/>. 
     /// that excludes the data attribute from being added
     /// </returns>

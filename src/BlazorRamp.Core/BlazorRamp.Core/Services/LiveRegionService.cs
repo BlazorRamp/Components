@@ -49,6 +49,23 @@ public sealed class LiveRegionService : ILiveRegionService, IAsyncDisposable
 
 
 
+    public async Task AriaAnnounce(Announcement announcement, bool replayable = true)
+
+        => await AriaAnnounce(announcement, "", replayable);
+
+
+    public async Task AriaAnnounce(Announcement announcement, string elementId, bool replayable = true)
+    {
+        if (announcement == null || String.IsNullOrWhiteSpace(announcement.Message)) return;
+
+        var jsLiveRegionModule = await GetJSLiveRegionModule(CoreGlobalValues.JS_Live_Region_File_Path);
+
+        var identifier = String.IsNullOrWhiteSpace(elementId) ? null : elementId.Trim();
+
+        await jsLiveRegionModule.InvokeVoidAsync(CoreGlobalValues.JS_Live_Region_Aria_Notify_Announce_Func, announcement, replayable, identifier);
+    }
+
+
     /// <summary>
     /// Lazily imports and retrieves the JavaScript module for live region operations.
     /// </summary>

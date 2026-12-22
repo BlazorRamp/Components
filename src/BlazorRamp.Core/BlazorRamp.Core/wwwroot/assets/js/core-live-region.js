@@ -57,6 +57,35 @@ const addToHistoryQueue = (announcementRecord) => {
         _historyQueue.shift();
     _historyQueue.push(announcementRecord);
 };
+const createAnnouncementRecord = (announcement) => {
+    const trigger = (announcement.announcementTrigger ?? "").trim();
+    const announcementRecord = {
+        announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
+        message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
+    };
+    return announcementRecord;
+};
+const canUseAriaNotify = () => ("ariaNotify" in document);
+const ariaAnnouncement = (ariaAnnounce, replayable = true, elementId) => {
+    if (false === canUseAriaNotify()) {
+        announcement(ariaAnnounce, replayable);
+        return;
+    }
+    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0)
+        return;
+    ariaAnnounce.message = ariaAnnounce.message + "-AN";
+    if (replayable)
+        addToHistoryQueue(createAnnouncementRecord(ariaAnnounce));
+    console.log(createAnnouncementRecord(ariaAnnounce));
+    const notifyOptions = { priority: ariaAnnounce.liveRegionType === LiveRegionType.Polite ? "normal" : "high" };
+    const callsite = elementId ? document.getElementById(elementId.trim()) ?? document : document;
+    try {
+        callsite.ariaNotify(ariaAnnounce.message, notifyOptions);
+    }
+    catch (ex) {
+        console.log(ex);
+    }
+};
 const announcement = (announcement, replayable = true) => {
     if (!announcement || !_liveRegionPoliteOne || !_liveRegionAssertiveOne || !_liveRegionPoliteTwo || !_liveRegionAssertiveTwo || announcement.message?.trim().length === 0)
         return;
@@ -70,14 +99,16 @@ const announcement = (announcement, replayable = true) => {
         liveRegion = _liveRegionsAssertiveToggle ? _liveRegionAssertiveOne : _liveRegionAssertiveTwo;
     }
     const queueItem = { element: liveRegion, message: announcement.message };
-    if (replayable) {
-        const trigger = (announcement.announcementTrigger ?? "").trim();
-        const announcementRecord = {
-            announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
-            message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
-        };
-        addToHistoryQueue(announcementRecord);
-    }
+    // if (replayable) {
+    //     const trigger = (announcement.announcementTrigger ?? "").trim();
+    //     const announcementRecord: AnnouncementRecord = {
+    //         announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
+    //         message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
+    //     }
+    //     addToHistoryQueue(announcementRecord);
+    // }
+    if (replayable)
+        addToHistoryQueue(createAnnouncementRecord(announcement));
     _messageQueue.push(queueItem);
     if (!_isAnnouncing)
         processQueue();
@@ -330,7 +361,7 @@ const registerLiveRegionAndHistory = () => {
     checkMoveElementToBody(containerElement);
     _announceRegistered = true;
 };
-export { announcement, closePopoverOnLocationChanged };
+export { announcement, closePopoverOnLocationChanged, ariaAnnouncement };
 const tryRegister = (attemptsLeft = 600) => {
     if (_announceRegistered)
         return;
