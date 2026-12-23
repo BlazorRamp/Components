@@ -1,7 +1,9 @@
 ﻿@page "/"
+@using System.Timers
 
 @implements IAsyncDisposable
 
+@inject IJSRuntime         _jsRuntime;
 @inject ILiveRegionService _liveRegionService
 @inject ICoreUtilityService _coreUtilityService
 
@@ -14,13 +16,14 @@ Welcome to your new app.
 
 <button type="button" @onclick="TestLiveRegion">Test Live Region</button>
 <button type="button" @onclick="TestAriaNotify">Test Aria Notify</button>
-
+<div>
+<button type="button" @onclick="TestInterruptRegion">Test Interrupt Region</button>
+<button type="button" @onclick="TestInterruptNotify">Test Interrupt Notify</button>
+</div>
 <div @ref="MyContainer" style="overflow-y:scroll;max-height:50vh;border: 1px solid red;" role="group" aria-label="my content">
-    <p>
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent aliquet tortor ornare mollis porta. Nunc scelerisque pharetra viverra. Ut at euismod sem. Donec viverra semper urna, nec 
-    blandit purus blandit vel. Vestibulum consequat nisi augue, aliquet aliquam eros tincidunt in. Aliquam vulputate eros sit amet metus lobortis, sed pulvinar leo rutrum. Cras id gravida tellus, 
-    vitae finibus augue. Nulla facilisi. Sed pulvinar tortor at feugiat ultrices. Sed non ante felis. Nulla sed tincidunt velit, at eleifend urna. Donec sit amet arcu quis turpis convallis tempor 
-    eu sit amet ante. Aenean commodo urna diam, tincidunt scelerisque magna faucibus ut. Curabitur quis dui sollicitudin, tempus sem dapibus, dictum est.
+    <p id="focus-me" tabindex="0">
+        On the first day of Christmas My true love gave to me A partridge in a pear tree On the second day of Christmas my true love gave to me two turtle . . . 
+
     </p>
 
     <p>
@@ -44,21 +47,61 @@ Welcome to your new app.
 </div>
 
 @code{
+    private System.Timers.Timer _timer = new System.Timers.Timer(2000);
 
     private ElementReference MyContainer { get; set; }
 
+
+    private bool _useNotify = true;
+
+    private async Task TestInterruptNotify()
+    {
+        _timer.Start();
+        _useNotify = true;
+    }
+    private async Task TestInterruptRegion()
+    {
+        _timer.Start();
+        _useNotify = false;
+    }
+
     private async Task TestLiveRegion()
     {
-        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Live Region Button", LiveRegionType.Polite);
+        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Live Region Button", LiveRegionType.Assertive);
 
         await _liveRegionService.MakeAnnouncement(announcement, true);
     }
     private async Task TestAriaNotify()
     {
-        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Aria Notify Button", LiveRegionType.Polite);
+        var announcement = new Announcement("Test replay", AnnouncementType.Info, "Test Aria Notify Button", LiveRegionType.Assertive);
 
         await _liveRegionService.AriaAnnounce(announcement, true);
     }
+
+    protected override void OnInitialized()
+    {
+        _timer.Elapsed += OnTimedEvent;
+    }
+
+    private async void OnTimedEvent(object sender, ElapsedEventArgs e)
+    {
+        _timer.Stop();
+
+        Announcement announcement;
+
+        // announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Assertive)
+        //                           : new Announcement("Message on a timer for Region interrupt", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Assertive);
+
+
+        announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Polite)
+                                  : new Announcement("Message on a timer for Region interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Polite);
+
+
+        await _liveRegionService.AriaAnnounce(announcement, true);
+        await Task.Delay(500);
+       await _jsRuntime.InvokeVoidAsync("eval","document.getElementById('focus-me').focus()");
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if(true == firstRender)

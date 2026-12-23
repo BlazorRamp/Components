@@ -88,37 +88,97 @@ const createAnnouncementRecord = (announcement: Announcement): AnnouncementRecor
     return announcementRecord;
 };
 
-const canUseAriaNotify = (): boolean => ("ariaNotify" in document);
+const canUseAriaNotifyMacIos = (): boolean => {
+    const ua = navigator.userAgent;
 
+    const isMacOS = /Macintosh|Mac OS X/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    if (isMacOS) {
+        // Safari
+        const safari = ua.match(/Version\/(\d+).*Safari/);
+        if (safari) return Number(safari[1]) >= 27;
+
+        // Chrome
+        const chrome = ua.match(/Chrome\/(\d+)/);
+        if (chrome && !/Edg\//i.test(ua)) return Number(chrome[1]) > 155;
+       
+        // Firefox
+        const firefox = ua.match(/Firefox\/(\d+)/);
+        if (firefox) return Number(firefox[1]) > 158;
+    }
+   
+    if (isIOS) {
+        const firefox = ua.match(/FxiOS\/(\d+)/);
+        if (firefox) return Number(firefox[1]) > 158;
+
+        const chrome = ua.match(/CriOS\/(\d+)/);
+        if (chrome) return Number(chrome[1]) > 155;
+
+        const safari = ua.match(/Version\/(\d+).*Safari/);
+        if (safari) return Number(safari[1]) >= 27;
+    }
+
+    return false;
+};
+
+const canUseAriaNotifyWinAndroid = (): boolean => {
+    const ua = navigator.userAgent;
+
+    const isWindows = /Windows NT/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    // Firefox: Windows desktop and Android
+    const firefox = ua.match(/Firefox\/(\d+)/);
+    if (firefox) return Number(firefox[1]) > 158;
+
+    // Edge: Windows desktop only
+    const edge = ua.match(/Edg\/(\d+)/);
+    if (edge) return isWindows && Number(edge[1]) > 155;
+
+    // Chrome: Windows desktop only - December 2026 ariaNotif - talkback with chrome does not work
+    const chrome = ua.match(/Chrome\/(\d+)/);
+    if (chrome) return isWindows && Number(chrome[1]) > 155;
+
+    return false;
+};
+
+const canUseAriaNotify = (): boolean => {
+
+    const ua = navigator.userAgent;
+
+    /*
+        * this should be enough (especially for apple as they all go through webkit)
+        * but keeping sepearate checks in case I need to refine things like the current chrome/talkback issue.
+    */
+    if (!("ariaNotify" in document)) return false;
+
+    if (/Windows NT|Android/i.test(ua)) return canUseAriaNotifyWinAndroid();
+
+    if (/Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua)) return canUseAriaNotifyMacIos();
+
+    return false;
+};
 
 const ariaAnnouncement = (ariaAnnounce: Announcement, replayable: boolean = true, elementId?: string): void => {
 
-    if (false === canUseAriaNotify()) {
+    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0) return;
 
+    if (false === canUseAriaNotify()) {
         announcement(ariaAnnounce, replayable);
         return;
     }
 
-    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0) return;
+    const notifyOptions: AriaNotifyOptions = {priority: ariaAnnounce.liveRegionType === LiveRegionType.Polite ? "normal" : "high"};
 
-    ariaAnnounce.message = ariaAnnounce.message + "-AN";
+    const element = elementId ? document.getElementById(elementId.trim()) : null;
+
+    const callsite = element && element.checkVisibility() && !element.closest("[inert]") ? element : document;
 
     if (replayable) addToHistoryQueue(createAnnouncementRecord(ariaAnnounce));
 
-    console.log(createAnnouncementRecord(ariaAnnounce));
-
-    const notifyOptions: AriaNotifyOptions = { priority: ariaAnnounce.liveRegionType === LiveRegionType.Polite ? "normal" : "high" };
-
-    const callsite = elementId ? document.getElementById(elementId.trim()) ?? document : document;
-
-    try {
-        callsite.ariaNotify(ariaAnnounce.message, notifyOptions);
-    }
-    catch (ex) {
-        console.log(ex);
-    }
-    
-}
+    callsite.ariaNotify(ariaAnnounce.message, notifyOptions);
+};
 
 const announcement = (announcement: Announcement, replayable: boolean = true) => {
 
@@ -136,18 +196,6 @@ const announcement = (announcement: Announcement, replayable: boolean = true) =>
     }
 
     const queueItem: QueueItem = { element: liveRegion, message: announcement.message };
-
-    // if (replayable) {
-
-    //     const trigger = (announcement.announcementTrigger ?? "").trim();
-
-    //     const announcementRecord: AnnouncementRecord = {
-    //         announcementRecordID: getNextID(), timestamp: getLocalIsoTimestamp(), page: document.title,
-    //         message: announcement.message, announcementType: announcement.announcementType, announcementTrigger: trigger, liveRegionType: announcement.liveRegionType
-    //     }
-
-    //     addToHistoryQueue(announcementRecord);
-    // }
 
     if (replayable) addToHistoryQueue(createAnnouncementRecord(announcement));
 
@@ -172,10 +220,6 @@ const processQueue = async () => {
 
 
 let _toggleChar: boolean = false;
-
-
-
-
 
 const makeAnnouncement = async (queueItem: QueueItem): Promise<void> => {
 
