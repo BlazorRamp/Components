@@ -24,7 +24,9 @@
     </PackageReference>
     <PackageReference Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
-
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
+	</ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BlazorRamp.Accordion\BlazorRamp.Accordion.csproj" />
   </ItemGroup>
