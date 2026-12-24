@@ -11,7 +11,7 @@
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Live Region;</PackageTags>
     <PackageReleaseNotes>Added support for ariaNotify used via the new method AriaAnnounce on the Live Region Service
-Fallsback to use the live regions if ariaNotify is not supported by the browser.</PackageReleaseNotes>
+Falls back to use the live regions if ariaNotify is not supported by the browser.</PackageReleaseNotes>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <AssemblyVersion>1.3.0</AssemblyVersion>
     <FileVersion>1.3.0</FileVersion>
