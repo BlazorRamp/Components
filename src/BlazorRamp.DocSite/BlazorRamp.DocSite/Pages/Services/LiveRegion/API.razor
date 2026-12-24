@@ -9,7 +9,45 @@
 <p>
     Everything you need to work with the Live Region Service, methods, models and enums.
 </p>
+<p>
+    The <span class="@CodeSpan.Base">Announcement</span> model is used by both
+    <span class="@CodeSpan.Base">MakeAnnouncement</span> and the new
+    <span class="@CodeSpan.Base">AriaAnnounce</span> method. MakeAnnouncement always uses the ARIA live regions.
+    AriaAnnounce uses ariaNotify where the library’s browser checks allow it, and falls back to the live regions otherwise.
+</p>
 
+<p>
+    When ariaNotify is used, <span class="@CodeSpan.Base">LiveRegionType.Assertive</span> is sent as high priority and
+    <span class="@CodeSpan.Base">LiveRegionType.Polite</span> as normal priority. Priority is a request rather than a guarantee:
+    whether an announcement interrupts or waits for current speech depends on the screen reader and browser.
+</p>
+<p>
+    AriaAnnounce falls back to the live regions whenever the browser does not support ariaNotify, or is not one of
+    those listed below. Any element id you pass is then ignored, and the announcement can still be added to the
+    announcement history.
+</p>
+<p>
+    Some of the versions listed below may be higher than the version in which the browser first supported ariaNotify.
+    They are the versions I started my initial tests with, so they are what I added to the checks.
+</p>
+
+<p>
+    At the time of writing, ariaNotify does not work when TalkBack is paired with Chrome, so Chrome on Android
+    always falls back to the live regions. I will release a patch once the known Chromium issues have been resolved.
+</p>
+<ul>
+    <li><b>Windows:</b> Chrome or Edge 156 and later, or Firefox 159 and later.</li>
+    <li><b>macOS:</b> Safari 27 and later, Chrome 156 and later, or Firefox 159 and later. Edge uses the live regions.</li>
+    <li><b>iOS and iPadOS 27 and later:</b> Safari 27, Chrome 156 or Firefox 159, or later versions.</li>
+    <li><b>Android:</b> Firefox 159 and later only. Chrome and other browsers use the live regions.</li>
+</ul>
+
+<p>
+    <strong>Note:</strong> On iOS and iPadOS, browsers generally use Apple’s WebKit engine, including Chrome and Firefox,
+    so ariaNotify needs iOS or iPadOS 27 or later. Updating the browser app alone is not enough.
+    On macOS, Safari uses WebKit and needs Safari 27 or later, while Chrome uses Blink and Firefox uses Gecko,
+    so for those two the browser version is what counts.
+</p>
 <section style="margin-top:1.5rem;">
 
     <h2 id="iliveregion-service-interface" class="mobile-centred-heading">ILiveRegionService interface</h2>
@@ -27,9 +65,21 @@
                     <td>MakeAnnouncement(Announcement announcement, bool replayable = true)</td>
                     <td>
                         Dispatches an announcement to be spoken by a screen reader. Returns a <span class="@CodeSpan.Base">Task</span>.
-                        By default unless set to false, replayable adds the announcment message to the rolling log for the
+                        By default unless set to false, replayable adds the announcement message to the rolling log for the
                         announcement history viewer.
                     </td>
+                </tr>
+                <tr>
+                    <td>MakeAnnouncement(Announcement announcement)</td>
+                    <td>As above, and always adds the message to the announcement history. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>AriaAnnounce(Announcement announcement, bool replayable = true)</td>
+                    <td>Announces using ariaNotify where the library’s browser checks allow it, otherwise using the live regions. Returns a <span class="@CodeSpan.Base">Task</span>.</td>
+                </tr>
+                <tr>
+                    <td>AriaAnnounce(Announcement announcement, string elementId, bool replayable = true)</td>
+                    <td>As above, announcing from the element with this id. The document is used if the element is not found, hidden or inert. The id is ignored when live regions are used.</td>
                 </tr>
             </tbody>
         </table>
@@ -59,7 +109,7 @@
                 <tr>
                     <td>AnnouncementType</td>
                     <td>AnnouncementType (enum)</td>
-                    <td>TThe semantic classification (e.g., Info, Success, Error).</td>
+                    <td>The semantic classification (e.g., Info, Success, Error).</td>
                 </tr>
                 <tr>
                     <td>AnnouncementTrigger</td>
@@ -95,7 +145,7 @@
                     <tr>
                         <td>0</td>
                         <td>Info</td>
-                        <td>General informational announcement..</td>
+                        <td>General informational announcement.</td>
                     </tr>
                     <tr>
                         <td>1</td>
