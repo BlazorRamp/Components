@@ -360,7 +360,8 @@ public partial class Pager : IAsyncDisposable
             {
                 await Task.Delay(400, _announceDebounceTS.Token);
                 Announcement announcement = new(informationText, AnnouncementType.Info, triggerLabel, LiveRegionType.Polite);
-                await LiveRegionService.MakeAnnouncement(announcement, false);
+                
+                await LiveRegionService.AriaAnnounce(announcement, false);
             }
             catch (TaskCanceledException) { }
         }
