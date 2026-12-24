@@ -94,7 +94,7 @@ const canUseAriaNotifyMacIos = (): boolean => {
     const isMacOS = /Macintosh|Mac OS X/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-    if (isMacOS) {
+    if (isMacOS && !isIOS) {
         // Safari
         const safari = ua.match(/Version\/(\d+).*Safari/);
         if (safari) return Number(safari[1]) >= 27;
@@ -162,7 +162,7 @@ const canUseAriaNotify = (): boolean => {
 
 const ariaAnnouncement = (ariaAnnounce: Announcement, replayable: boolean = true, elementId?: string): void => {
 
-    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0) return;
+    if(!ariaAnnounce || !ariaAnnounce.message || ariaAnnounce.message.trim().length === 0) return;
 
     if (false === canUseAriaNotify()) {
         announcement(ariaAnnounce, replayable);

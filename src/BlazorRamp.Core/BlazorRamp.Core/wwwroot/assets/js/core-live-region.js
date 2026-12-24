@@ -69,7 +69,7 @@ const canUseAriaNotifyMacIos = () => {
     const ua = navigator.userAgent;
     const isMacOS = /Macintosh|Mac OS X/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
-    if (isMacOS) {
+    if (isMacOS && !isIOS) {
         // Safari
         const safari = ua.match(/Version\/(\d+).*Safari/);
         if (safari)
@@ -129,7 +129,7 @@ const canUseAriaNotify = () => {
     return false;
 };
 const ariaAnnouncement = (ariaAnnounce, replayable = true, elementId) => {
-    if (!ariaAnnounce || ariaAnnounce.message?.trim().length === 0)
+    if (!ariaAnnounce || !ariaAnnounce.message || ariaAnnounce.message.trim().length === 0)
         return;
     if (false === canUseAriaNotify()) {
         announcement(ariaAnnounce, replayable);

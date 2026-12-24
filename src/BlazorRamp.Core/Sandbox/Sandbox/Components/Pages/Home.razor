@@ -22,7 +22,7 @@ Welcome to your new app.
 </div>
 <div @ref="MyContainer" style="overflow-y:scroll;max-height:50vh;border: 1px solid red;" role="group" aria-label="my content">
     <p id="focus-me" tabindex="0">
-        On the first day of Christmas My true love gave to me A partridge in a pear tree On the second day of Christmas my true love gave to me two turtle . . . 
+        On the first day of Christmas My true love gave to me A partridge in a pear tree On the second day of Christmas my true love gave to me two turtle And a partridge in a pear tree.
 
     </p>
 
@@ -45,6 +45,15 @@ Welcome to your new app.
         eu sit amet ante. Aenean commodo urna diam, tincidunt scelerisque magna faucibus ut. Curabitur quis dui sollicitudin, tempus sem dapibus, dictum est.
     </p>
 </div>
+
+<button type="button" commandfor="test-modal" command="show-modal">Open modal</button>
+
+<dialog id="test-modal" aria-labelledby="test-modal-title">
+    <h2 id="test-modal-title">Announcement test</h2>
+
+    <button type="button" @onclick="TestAriaNotify">Announce</button>
+    <button type="button" commandfor="test-modal" command="close">Close</button>
+</dialog>
 
 @code{
     private System.Timers.Timer _timer = new System.Timers.Timer(2000);
@@ -89,17 +98,22 @@ Welcome to your new app.
 
         Announcement announcement;
 
-        // announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Assertive)
-        //                           : new Announcement("Message on a timer for Region interrupt", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Assertive);
+        announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Assertive)
+                                  : new Announcement("Message on a timer for Region interrupt", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Assertive);
 
 
-        announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Polite)
-                                  : new Announcement("Message on a timer for Region interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Polite);
+        // announcement = _useNotify ? new Announcement("Message on a timer for Notify interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Notify Button", LiveRegionType.Polite)
+        //                           : new Announcement("Message on a timer for Region interrupt but in this instance will a focus event mean that this message gets clipped", AnnouncementType.Info, "Test interrupt Region Button", LiveRegionType.Polite);
 
-
-        await _liveRegionService.AriaAnnounce(announcement, true);
-        await Task.Delay(500);
-       await _jsRuntime.InvokeVoidAsync("eval","document.getElementById('focus-me').focus()");
+        if (true == _useNotify) await _liveRegionService.AriaAnnounce(announcement, true);
+        if (false == _useNotify)
+        {
+            await _liveRegionService.MakeAnnouncement(announcement, true);
+            await Task.Delay(500);
+        }
+        
+     
+      // await _jsRuntime.InvokeVoidAsync("eval","document.getElementById('focus-me').focus()");
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

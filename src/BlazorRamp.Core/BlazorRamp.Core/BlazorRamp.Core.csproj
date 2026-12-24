@@ -10,11 +10,12 @@
     <PackageProjectUrl>https://github.com/BlazorRamp/Components</PackageProjectUrl>
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Live Region;</PackageTags>
-    <PackageReleaseNotes>Fixed: Updated live-region announcement handling in response to changes in WebKit, causing VoiceOver on macOS Safari 27 to now read out the zero-width space characters that were used in the announcement handling process.</PackageReleaseNotes>
+    <PackageReleaseNotes>Added support for ariaNotify used via the new method AriaAnnounce on the Live Region Service
+Fallsback to use the live regions if ariaNotify is not supported by the browser.</PackageReleaseNotes>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <AssemblyVersion>1.2.1</AssemblyVersion>
-    <FileVersion>1.2.1</FileVersion>
-	  <Version>1.2.1</Version>
+    <AssemblyVersion>1.3.0</AssemblyVersion>
+    <FileVersion>1.3.0</FileVersion>
+	  <Version>1.3.0</Version>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	  <Deterministic>true</Deterministic>

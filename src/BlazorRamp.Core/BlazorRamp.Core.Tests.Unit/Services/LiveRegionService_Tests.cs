@@ -115,6 +115,60 @@ public class LiveRegionService_Tests
         }
     }
 
+    // Paste inside LiveRegionService_Tests, alongside the Announce class. No new usings needed.
+    public class AriaAnnounce
+    {
+        [Fact]
+        public async Task Should_pass_a_null_element_id_when_none_is_given()
+        {
+            using var context = new BunitContext();
+
+            var navManager = context.Services.GetRequiredService<NavigationManager>();
+            var moduleInterop = context.JSInterop.SetupModule(CoreGlobalValues.JS_Live_Region_File_Path);
+            var liveService = new LiveRegionService(context.JSInterop.JSRuntime, navManager);
+            var announcement = new Announcement("Saved", AnnouncementType.OperationCompleted, "Save", LiveRegionType.Polite);
+
+            moduleInterop.SetupVoid(CoreGlobalValues.JS_Live_Region_Aria_Notify_Announce_Func, _ => true).SetVoidResult();
+
+            await liveService.AriaAnnounce(announcement);
+
+            moduleInterop.VerifyInvoke(CoreGlobalValues.JS_Live_Region_Aria_Notify_Announce_Func)
+                .Arguments.Should().Equal(announcement, true, null);
+        }
+
+        [Fact]
+        public async Task Should_trim_the_element_id_before_passing_it_to_the_js_module()
+        {
+            using var context = new BunitContext();
+
+            var navManager = context.Services.GetRequiredService<NavigationManager>();
+            var moduleInterop = context.JSInterop.SetupModule(CoreGlobalValues.JS_Live_Region_File_Path);
+            var liveService = new LiveRegionService(context.JSInterop.JSRuntime, navManager);
+            var announcement = new Announcement("Saved", AnnouncementType.OperationCompleted, "Save", LiveRegionType.Polite);
+
+            moduleInterop.SetupVoid(CoreGlobalValues.JS_Live_Region_Aria_Notify_Announce_Func, _ => true).SetVoidResult();
+
+            await liveService.AriaAnnounce(announcement, "  my-element  ", false);
+
+            moduleInterop.VerifyInvoke(CoreGlobalValues.JS_Live_Region_Aria_Notify_Announce_Func)
+                .Arguments.Should().Equal(announcement, false, "my-element");
+        }
+
+        [Fact]
+        public async Task Should_not_call_js_if_the_announcement_is_null()
+        {
+            using var context = new BunitContext();
+
+            var navManager = context.Services.GetRequiredService<NavigationManager>();
+            var liveService = new LiveRegionService(context.JSInterop.JSRuntime, navManager);
+
+            await liveService.AriaAnnounce(null!);
+
+            context.JSInterop.Invocations.Should().BeEmpty();
+        }
+    }
+
+
 
     public class NavigationManager_LocationChanged()
     {
@@ -197,4 +251,6 @@ public class LiveRegionService_Tests
             await FluentActions.Invoking(async () => await liveService.DisposeAsync()).Should().NotThrowAsync();
         }
     }
+
+
 }

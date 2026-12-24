@@ -48,12 +48,12 @@ public sealed class LiveRegionService : ILiveRegionService, IAsyncDisposable
     }
 
 
-
+    /// <inheritdoc /> 
     public async Task AriaAnnounce(Announcement announcement, bool replayable = true)
 
         => await AriaAnnounce(announcement, "", replayable);
 
-
+    /// <inheritdoc /> 
     public async Task AriaAnnounce(Announcement announcement, string elementId, bool replayable = true)
     {
         if (announcement == null || String.IsNullOrWhiteSpace(announcement.Message)) return;
