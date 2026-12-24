@@ -309,7 +309,7 @@ public class TextAreaTypeInput : InputTypeBase<string>
         var message         = messageTemplate.Replace("{count}", countValue.ToString());
         var announcement    = new Announcement(message, AnnouncementType.Info, $"{LabelNameText}", LiveRegionType.Polite);
 
-        await LiveRegionService.MakeAnnouncement(announcement,false);
+        await LiveRegionService.AriaAnnounce(announcement,false);
     }
 
     private static string GetTextAreaClasses(bool autosize)
