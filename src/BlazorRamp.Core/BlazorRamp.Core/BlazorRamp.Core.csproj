@@ -13,17 +13,16 @@
     <PackageReleaseNotes>Added support for ariaNotify used via the new method AriaAnnounce on the Live Region Service
 Falls back to use the live regions if ariaNotify is not supported by the browser.</PackageReleaseNotes>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <AssemblyVersion>1.3.0</AssemblyVersion>
-    <FileVersion>1.3.0</FileVersion>
-	  <Version>1.3.0</Version>
+    <AssemblyVersion>1.3.1</AssemblyVersion>
+    <FileVersion>1.3.1</FileVersion>
+	  <Version>1.3.1</Version>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	  <Deterministic>true</Deterministic>
 	  <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
 	  <Authors>Paul Kent</Authors>
 	  <PackageId>$(AssemblyName)</PackageId>
-	  <Description>Core project for Blazor Ramp that contians a Live Regions Service and an Announcement History component. 
-All Blazor Ramp components reference this project.
+	  <Description>Improved modal dialog detection when an elementId is used with AriaAnnounce. If the element is outside the open modal, the announcement is made from the document, so that its always heard.
 </Description>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

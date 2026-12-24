@@ -173,7 +173,12 @@ const ariaAnnouncement = (ariaAnnounce: Announcement, replayable: boolean = true
 
     const element = elementId ? document.getElementById(elementId.trim()) : null;
 
-    const callsite = element && element.checkVisibility() && !element.closest("[inert]") ? element : document;
+    const modals   = document.querySelectorAll("dialog:modal");
+    const topModal = modals.length > 0 ? modals[modals.length - 1] : null;
+
+    const canUseElement = element && element.checkVisibility() && !element.closest("[inert]") && (!topModal || topModal.contains(element));
+
+    const callsite = canUseElement ? element : document;
 
     if (replayable) addToHistoryQueue(createAnnouncementRecord(ariaAnnounce));
 
