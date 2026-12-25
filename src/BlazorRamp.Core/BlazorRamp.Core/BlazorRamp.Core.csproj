@@ -22,7 +22,7 @@ Falls back to use the live regions if ariaNotify is not supported by the browser
 	  <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
 	  <Authors>Paul Kent</Authors>
 	  <PackageId>$(AssemblyName)</PackageId>
-	  <Description>Improved modal dialog detection when an elementId is used with AriaAnnounce. If the element is outside the open modal, the announcement is made from the document, so that its always heard.
+	  <Description>Fixed modal dialog detection for when an elementId is used with AriaAnnounce. If the element is outside the open modal, the announcement is made from the document, so that its always heard.
 </Description>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
