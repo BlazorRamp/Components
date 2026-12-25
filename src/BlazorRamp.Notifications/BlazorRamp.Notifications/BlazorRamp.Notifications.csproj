@@ -46,7 +46,7 @@
 
 
 	<ItemGroup>
-		<PackageReference Include="BlazorRamp.Core" Version="1.2.1" />
+		<PackageReference Include="BlazorRamp.Core" Version="1.3.1" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.34" />
 		<PackageReference Include="BuildWebCompiler2022" Version="1.14.15">
 			<PrivateAssets>all</PrivateAssets>

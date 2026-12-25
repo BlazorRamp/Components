@@ -20,7 +20,7 @@ Welcome to your new app.
 <button type="button" @onclick="TestInterruptRegion">Test Interrupt Region</button>
 <button type="button" @onclick="TestInterruptNotify">Test Interrupt Notify</button>
 </div>
-<div @ref="MyContainer" style="overflow-y:scroll;max-height:50vh;border: 1px solid red;" role="group" aria-label="my content" id="test-notify-element">
+<div @ref="MyContainer" style="overflow-y:scroll;max-height:50vh;border: 1px solid red;" id="test-notify-element">
     <p id="focus-me" tabindex="0">
         On the first day of Christmas My true love gave to me A partridge in a pear tree On the second day of Christmas my true love gave to me two turtle And a partridge in a pear tree.
 
@@ -109,7 +109,6 @@ Welcome to your new app.
         if (false == _useNotify)
         {
             await _liveRegionService.MakeAnnouncement(announcement, true);
-            await Task.Delay(500);
         }
         
      
