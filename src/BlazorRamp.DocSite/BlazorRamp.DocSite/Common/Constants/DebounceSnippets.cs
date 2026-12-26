@@ -78,7 +78,7 @@ public class DebounceSnippets
 
                 _filterRowMessage = clearCalled ? "No filter applied showing all 10 rows" : $"Showing {_filteredForecasts.Count} rows";
 
-                await _liveRegionService.MakeAnnouncement(new Announcement(_filterRowMessage));
+                await _liveRegionService.AriaAnnounce(new Announcement(_filterRowMessage));
                 await InvokeAsync(StateHasChanged);
 
             }

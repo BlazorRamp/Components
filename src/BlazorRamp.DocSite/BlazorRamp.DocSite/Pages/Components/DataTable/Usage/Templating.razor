@@ -213,7 +213,7 @@
         {
             _dataRowDetails = rowData.ToString();
             var message = $"View action output the row data for contact id {rowData.ContactID}";
-            await liveRegionService.MakeAnnouncement(new(message, AnnouncementType.Info, "view row action", LiveRegionType.Assertive), true);
+            await liveRegionService.AriaAnnounce(new(message, AnnouncementType.Info, "view row action", LiveRegionType.Assertive), true);
             await InvokeAsync(StateHasChanged);//Actions popover uses Func not EventCallBack so you can chooses whether or not to render.
         }
     }        
@@ -230,7 +230,7 @@
 
         var message = $"Deleted contact id {rowItem.ContactID}";
 
-        await liveRegionService.MakeAnnouncement(new(message, AnnouncementType.Info, "Delete row action", LiveRegionType.Assertive), true);
+        await liveRegionService.AriaAnnounce(new(message, AnnouncementType.Info, "Delete row action", LiveRegionType.Assertive), true);
 
 
         await DataTableRef.Refresh();

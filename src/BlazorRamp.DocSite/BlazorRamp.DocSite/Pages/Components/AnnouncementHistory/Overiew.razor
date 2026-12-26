@@ -16,8 +16,12 @@
     notifications, alerts, and other time-sensitive information that appears outside of the user's current focus.
 </p>
 <p>
-    This component was primarily designed for screen reader users, as transient announcements made via live regions cam be misheard or get clipped by the screen reader, and thus provides
+    This component was primarily designed for screen reader users, as transient announcements made via live regions can be misheard or get clipped by the screen reader, and thus provides
     a mechanism for the user to be able to replay these announcements if necessary.
+</p>
+<p>
+    As of version 1.3.0 of BlazorRamp.Core, the live region service also has a method named <span class="@CodeSpan.Base">AriaAnnounce</span> which uses the underlying <span class="@CodeSpan.Base">ariaNotify</span>
+    method available on Elements. However, this too can suffer from clipped messages so its announcements can also be added to the rolling list used by the announcement history viewer component.
 </p>
 <p>
     The announcement history viewer is a non-modal dialog that can be accessed at any time by using the shortcut keys <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Ctrl</kbd> + <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">Shift</kbd> + <kbd class="@Kbd.Base @Kbd.Scheme(KbdScheme.Neutral)">H</kbd> or by clicking

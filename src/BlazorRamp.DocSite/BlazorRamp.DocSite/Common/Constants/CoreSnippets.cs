@@ -23,9 +23,16 @@ public class CoreSnippets
 
 
     public const string Make_Announcement = """
-        var announcement = new Announcement("The site is now using a dark coloured theme.", AnnouncementType.Info,  "Dark Theme Switch", LiveRegionType.Polite);
+        var announcement = new Announcement("The site is now using a dark coloured theme.", AnnouncementType.Info,  
+                                            "Dark Theme Switch", LiveRegionType.Polite);
 
         await _liveRegionService.MakeAnnouncement(announcement);
+
+        /*
+           * The newer AriaAnnounce method could also be used:
+           * await _liveRegionService.AriaAnnounce(announcement);
+        */
+
         """;
 
 

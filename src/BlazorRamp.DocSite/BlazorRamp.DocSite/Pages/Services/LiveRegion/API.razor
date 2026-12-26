@@ -27,6 +27,11 @@
     announcement history.
 </p>
 <p>
+    In terms of which live region service method to use I would try the newer AriaAnnounce first as that should cover most of your needs.
+    The live region service architecture has an intricate queueing mechanism that may provide better stability (less announcements dropped) in some instances, but
+    that same stability can cause a barrage of announcements in others, so your scenario may dictate which is used.
+</p>
+<p>
     Some of the versions listed below may be higher than the version in which the browser first supported ariaNotify.
     They are the versions I started my initial tests with, so they are what I added to the checks.
 </p>
@@ -198,12 +203,18 @@
                     <tr>
                         <td>0</td>
                         <td>Polite</td>
-                        <td>Waits for the screen reader to finish current speech before announcing.</td>
+                        <td>
+                            Waits for the screen reader to finish current speech before announcing.
+                            <b>Note: </b>Polite is used to indicate Normal priority when <span>AriaAnnounce / ariaNotify </span> is used.
+                        </td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>Assertive</td>
-                        <td>Interrupts the screen reader immediately.</td>
+                        <td>
+                            Dependant on screen reader browser pairing Interrupts the screen reader immediately.
+                            <b>Note: </b>Assertive is used to indicate High priority when <span>AriaAnnounce / ariaNotify </span> is used.
+                        </td>
                     </tr>
 
                 </tbody>

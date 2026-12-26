@@ -7,10 +7,17 @@
 <h1>@GlobalValues.Service_Name_Live_Region @GlobalValues.Common_Page_Title_Overview</h1>
 
 <p>
-    The Live Region Service allows you to send announcements to ARIA live regions, which are monitored by assistive technologies. These technologies
-    then relay this information to their users; for example, screen readers will output the text as speech.
+    The Live Region Service allows you to send announcements to ARIA live regions, which are monitored by assistive technologies or by using the <span class="@CodeSpan.Base">ariaNotify</span> method
+    available on HTML Elements. Assistive technologies then relay the announcement to their users; for example, screen readers will output the text as speech.
 </p>
-
+<p>
+    <strong>Note: </strong>Rather than add a new interface and a new announcement model for the new <span class="@CodeSpan.Base">ariaNotify</span> method now available on elements,   
+    a new interface method named <span class="@CodeSpan.Base">AriaAnnounce</span> was added, that excepts the exact same <span class="@CodeSpan.Base">Announcement</span> model as the original
+    <span class="@CodeSpan.Base">MakeAnnouncement</span> method.
+    The enum values <span class="@CodeSpan.Base">LiveRegionType.Polite</span> and <span class="@CodeSpan.Base">LiveRegionType.Assertive</span> are used to indicate the priority option of "Normal" and "High" when 
+    the underlying <span class="@CodeSpan.Base">ariaNotify</span> method is used. If you use the newer <span class="@CodeSpan.Base">AriaAnnounce</span> method and the underlying <span class="@CodeSpan.Base">ariaNotify</span> method
+    is not available, the existing live region infrastructure is used.
+</p>
 <p>
     <strong>Important: </strong>In order to use the Live Region Service, you need to ensure that is has been registered in the <span class="@CodeSpan.Base">Program.cs</span> file (Both server and client
     if using Server and WebAssembly interactive rendermode) and that the <span class="@CodeSpan.Base">&lt;AnnouncementHistory /&gt;</span> component has been added as it contains the live regions used.
