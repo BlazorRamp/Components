@@ -8,7 +8,7 @@
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\..\..\assets\BlazorRampKey.snk</AssemblyOriginatorKeyFile>
     <Title>BlazorRamp.DebounceFilter</Title>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <Authors>Paul Kent</Authors>
     <Description>A debounced text filter input for Blazor with optional regex validation and accessible screen reader announcements.</Description>
     <Copyright>Copyright (c) 2026 Paul Kent and BlazorRamp Contributors</Copyright>
@@ -16,9 +16,9 @@
     <RepositoryUrl>https://github.com/BlazorRamp/Components</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Blazor; Accessible Components; Accessibility; ARIA; Debounce; Filter;</PackageTags>
-    <PackageReleaseNotes>Added support for .NET 11.0. Existing .NET 8.0, 9.0 and 10.0 targets are unchanged.</PackageReleaseNotes>
-    <AssemblyVersion>1.2.0</AssemblyVersion>
-    <FileVersion>1.2.0</FileVersion>
+    <PackageReleaseNotes>Updated to use ariaNotify, where supported, via the new AriaAnnounce method in BlazorRamp.Core 1.3.0. Falls back to live regions otherwise.</PackageReleaseNotes>
+    <AssemblyVersion>1.2.1</AssemblyVersion>
+    <FileVersion>1.2.1</FileVersion>
 	   <PackageLicenseFile>LICENSE</PackageLicenseFile>	  	 
 	  <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
