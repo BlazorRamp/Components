@@ -29,7 +29,7 @@ this package separately (but it can be if you only require the Live Regions Serv
 ```c#
 dotnet add package BlazorRamp.DebounceFilter
 ```
-2. Add the following Core and NavGroup style references to the `<head>` section of your application:
+2. Add the following Core and DebounceFilter style references to the `<head>` section of your application:
 - Blazor Web App / Blazor Server → App.razor
 - Blazor WebAssembly → wwwroot/index.html
 ```html
