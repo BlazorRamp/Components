@@ -82,7 +82,7 @@ Every package automatically references `BlazorRamp.Core` (the live region servic
 
 ## Supported .NET versions
 
-Every Blazor Ramp package targets **.NET 8, .NET 9 and .NET 10**, so you can use the components without being on the latest release. The install steps below are the same on all three.
+Every Blazor Ramp package targets **.NET 8, .NET 9, .NET 10 and .NET 11**, so you can use the components without being on the latest release. The install steps below are the same on all three.
 
 ## Getting started
 
