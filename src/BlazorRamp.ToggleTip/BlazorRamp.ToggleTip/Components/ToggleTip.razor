@@ -1,4 +1,12 @@
-﻿<div @attributes="AdditionalAttributes" class="@BuildToggleTipClasses(ToggleTipSize)">
+﻿@* 
+    Intentionally not using aria-haspopup="dialog" or dialog semantics.
+    When used inline with surrounding text, NVDA can announce the
+    surrounding content on dismissal before announcing the collapsed
+    state of the trigger. The current region-based implementation
+    provides a more consistent experience across supported screen readers. 
+*@
+
+<div @attributes="AdditionalAttributes" class="@BuildToggleTipClasses(ToggleTipSize)">
 
     <button id="@_triggerID" class="@BuildTriggerClasses(ToggleTipLabelOrder, ShowLabel)" popovertarget="@_contentID" type="button" aria-label="@_label">
         @if(ShowLabel)

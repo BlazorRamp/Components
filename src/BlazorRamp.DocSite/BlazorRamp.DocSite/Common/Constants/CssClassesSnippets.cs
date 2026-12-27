@@ -77,6 +77,11 @@ public class CssClassesSnippets
     public const string Button_Regular_Default_Example = """
         <button type="button" class="@Button.Base @Button.Size(ButtonSize.Regular)">Settings</button>
         """;
+
+    public const string Button_Default_Link_Style_Example = """
+        <a href="/" class="@Button.Base @Button.Size(ButtonSize.Regular) @Button.LinkStyle">Settings</a>
+        """;
+
     public const string Badge_Small_Default_Example = """
         <span class="@Badge.Base">Default Badge</span>
         """;
