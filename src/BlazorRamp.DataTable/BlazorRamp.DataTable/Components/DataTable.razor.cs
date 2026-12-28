@@ -332,7 +332,7 @@ public partial class DataTable<TData> : ComponentBase,  IAsyncDisposable
     private async Task MakeAnnouncement(string message, string trigger)
     {
         var announcement = new Announcement(message, AnnouncementType.Info, trigger, LiveRegionType.Polite);
-        if (LiveRegionService is not null) await LiveRegionService.MakeAnnouncement(announcement, false);
+        if (LiveRegionService is not null) await LiveRegionService.AriaAnnounce(announcement, false);
     }
 
 

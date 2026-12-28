@@ -27,7 +27,7 @@ public class DataTable_Parameter_Tests
         tableModuleInterop.SetupVoid();
         busyModuleInterop.SetupVoid();
         coreModuleInterop.SetupVoid();
-        coreModuleInterop.SetupVoid("announcement", _ => true).SetVoidResult();
+        coreModuleInterop.SetupVoid("ariaAnnouncement", _ => true).SetVoidResult();
         var component = context.Render<DataTable<Contact>>(builder =>
         {
             builder.Add(x => x.TableColumns, DefaultTableColumns);

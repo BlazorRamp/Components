@@ -140,7 +140,7 @@ The following snippet is the exmaple on the Basic Usage page on the documentatio
 
 ## Using the Live Region Service (directly)
 
-Inject the `ILiveRegionService` into your desired component or class and make the appropriate calls by passing the `ILiveRegionSerivce.MakeAnnouncement` method an announcement object.
+Inject the `ILiveRegionService` into your desired component or class and make the appropriate calls by passing the `ILiveRegionSerivce.MakeAnnouncement` (uses live regions) or `ILiveRegionSerivce.AriaAnnounce` (uses `ariaNotify` ) method an announcement object.
 
 ```
 @inject ILiveRegionService _liveRegionService
@@ -163,12 +163,14 @@ The announcement object has the following constructor parameters:
 - **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnoucementType.Info`,
 - **AnnouncementTrigger** - an optional string value with the user friendly display name of the element that triggered the announcement such as 'Save Button'
 - **LiveRegionType** - the urgency of the announcement. Polite announcements wait for the screen reader to finish current speech before announcing where as assertive announcements 
-interrupt the screen reader immediately. 
+interrupt the screen reader immediately. Polite and Assertive are also used to indicate Normal and High for the priority used in the newer `AriaAnnounce` method that uses `ariaNotify`
 
 **Full documentation available at:** https://docs.blazorramp.uk 
 
 **Screen Reader Browser Combination Tests:** 
 - On Windows 11 - JAWS, NVDA and Narrator each paired with Chrome, Edge and Firefox.
-- On macOS (Sequoia) VoiceOver was paired with Safari
+- On macOS VoiceOver was paired with Safari
 - On iPhone, VoiceOver was paired with Safari
 - On Android, TalkBack was paired with Chrome
+
+Windows 11 Voice access control is also used in testing.

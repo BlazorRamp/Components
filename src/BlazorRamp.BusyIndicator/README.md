@@ -134,7 +134,7 @@ interrupt the screen reader immediately. Polite and Assertive are also used to i
 
 **Screen Reader Browser Combination Tests:** 
 - On Windows 11 - JAWS, NVDA and Narrator each paired with Chrome, Edge and Firefox.
-- On macOS (Sequoia) VoiceOver was paired with Safari
+- On macOS VoiceOver was paired with Safari
 - On iPhone, VoiceOver was paired with Safari
 - On Android, TalkBack was paired with Chrome
 
