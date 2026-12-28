@@ -7,9 +7,8 @@ others in two ways:
 
 First, it makes everything beneath it (excluding the trigger button) inert, ensuring it is inaccessible to all users until the action is complete. 
 
-Second, it requires you to 
-provide text that is sent via a **Live Region Service** to hidden ARIA live regions. This allows assistive technologies, such as screen readers, to monitor and relay updates to 
-users.
+Second, it requires you to provide text that is sent via a **Live Region Service** that uses `ariaNotify` or to hidden ARIA live regions if `ariaNotify` is not available.
+This allows assistive technologies, such as screen readers, to monitor and relay updates to users.
 
 ## Requirements
 It is a requirement that the Blazor Ramp Core script, Live Region Service, and associated Announcement History component are added alongside this component’s specific 
@@ -106,7 +105,7 @@ For the full description of all the component parameters and events, please see 
 
 ## Using the Live Region Service (directly)
 
-Inject the `ILiveRegionService` into your desired component or class and make the appropriate calls by passing the `ILiveRegionSerivce.MakeAnnouncement` method an announcement object.
+Inject the `ILiveRegionService` into your desired component or class and make the appropriate calls by passing the `ILiveRegionSerivce.MakeAnnouncement` (uses live regions) or `ILiveRegionSerivce.AriaAnnounce` (uses `ariaNotify` ) method an announcement object.
 
 ```
 @inject ILiveRegionService _liveRegionService
@@ -129,7 +128,7 @@ The announcement object has the following constructor parameters:
 - **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnoucementType.Info`,
 - **AnnouncementTrigger** - an optional string value with the user friendly display name of the element that triggered the announcement such as 'Save Button'
 - **LiveRegionType** - the urgency of the announcement. Polite announcements wait for the screen reader to finish current speech before announcing where as assertive announcements 
-interrupt the screen reader immediately. 
+interrupt the screen reader immediately. Polite and Assertive are also used to indicate Normal and High for the priority used in the newer `AriaAnnounce` method that uses `ariaNotify`
 
 **Full documentation available at:** https://docs.blazorramp.uk 
 
@@ -138,3 +137,5 @@ interrupt the screen reader immediately.
 - On macOS (Sequoia) VoiceOver was paired with Safari
 - On iPhone, VoiceOver was paired with Safari
 - On Android, TalkBack was paired with Chrome
+
+Windows 11 Voice access control is also used in testing.
