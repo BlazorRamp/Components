@@ -125,7 +125,11 @@
                     <td>bool</td>
                     <td>
                         Gets or sets whether the announcements made via the live region service
-                        are polite or assertive.  Defaults to <span class="@CodeSpan.Base">true</span>
+                        are polite or assertive.<b>Note: </b> As the live region service now can
+                        make use of <span class="@CodeSpan.Base">ariaNotify</span>, Polite and Assertive
+                        are also used to indicate Normal and High priority respectively, when <span class="@CodeSpan.Base">ariaNotify</span>
+                        is available.
+                        Defaults to <span class="@CodeSpan.Base">true</span>
                     </td>
                 </tr>
                 <tr>

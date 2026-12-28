@@ -17,7 +17,8 @@
 
 <p>
     <strong>Screen reader announcements: </strong> The component relies on the Live Region Service, part of the BlazorRamp.Core package, to communicate status to screen reader users. You are 
-    required to provide a message for the completion of the action (optional start message); these are dispatched to hidden ARIA live regions and announced automatically without the user needing 
+    required to provide a message for the completion of the action (optional start message); these are dispatched via the <span class="@CodeSpan.Base">ariaNotify</span> method
+    or hidden ARIA live regions if <span class="@CodeSpan.Base">ariaNotify</span> is not available, and announced automatically without the user needing
     to move their focus.
 </p>
 
