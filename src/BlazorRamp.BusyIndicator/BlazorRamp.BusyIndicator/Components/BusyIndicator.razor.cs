@@ -221,7 +221,7 @@ public sealed partial class BusyIndicator : ComponentBase, IAsyncDisposable
         var announceType = showing ? AnnouncementType.OperationStarted : announcementType;
         var announcement = new Announcement(ariaText, announceType, indicatorTrigger, liveRegionType);
 
-        await LiveRegionService.MakeAnnouncement(announcement,hasError || Replayable);
+        await LiveRegionService.AriaAnnounce(announcement,hasError || Replayable);
     }
 
     private async ValueTask StartBusyIndicator(ElementReference busyIndicatorRef, string displayModifierClass, int displayTimeoutMs, OverlayPosition overlay)
