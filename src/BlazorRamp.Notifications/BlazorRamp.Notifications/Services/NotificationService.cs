@@ -110,7 +110,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         announcementText = String.IsNullOrWhiteSpace(announcementText) ? GlobalValues.Notification_Item_New_Default_Text : announcementText;
 
-        if (true == itemAdded) await _liveRegionService.MakeAnnouncement(new Announcement(announcementText, AnnouncementType.Info), true);
+        if (true == itemAdded) await _liveRegionService.AriaAnnounce(new Announcement(announcementText, AnnouncementType.Info), true);
     }
 
     public async Task RemoveNotification(string notificationItemID)
@@ -124,7 +124,7 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
 
         removedAnnouncementText = String.IsNullOrWhiteSpace(removedAnnouncementText) ? GlobalValues.Notification_Item_Removed_Text : removedAnnouncementText.Trim();
 
-        await _liveRegionService.MakeAnnouncement(new Announcement(removedAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
+        await _liveRegionService.AriaAnnounce(new Announcement(removedAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
         await Task.Delay(600);
         await module.InvokeVoidAsync(GlobalValues.JS_Remove_Notification_Func, notificationItemID);
     }
@@ -143,9 +143,11 @@ internal sealed class NotificationService : INotificationService, IAsyncDisposab
     {
 
         removeAllAnnouncementText = String.IsNullOrWhiteSpace(removeAllAnnouncementText) ? GlobalValues.Notification_Centre_Removed_All_Text : removeAllAnnouncementText.Trim();
-
-        await _liveRegionService.MakeAnnouncement(new Announcement(removeAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Assertive), false);
         await RemoveNotifications();
+        await Task.Delay(450);
+        await _liveRegionService.AriaAnnounce(new Announcement(removeAllAnnouncementText, AnnouncementType.Info, "", LiveRegionType.Polite),false);
+      
+       
     }
 
     public async Task PurgeRemovedNotifications(string[] notificationItemIDs)

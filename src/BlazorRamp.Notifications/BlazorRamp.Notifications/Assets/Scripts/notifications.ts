@@ -181,7 +181,7 @@ const sendNotificationsToServices = (singleService?: RegisteredService, focusId:
 };
 
 const saveAndNotifyServices = (focusId: string | null = null): void => {
-    
+  
     saveNotificationsToSessionStorage();
     sendNotificationsToServices(undefined, focusId);
 };
@@ -239,10 +239,12 @@ const removeNotificationItem = (notificationItemId: string, moveFocus: boolean =
 
     const itemIndex = _notificationItems.indexOf(existingItem);
 
-    const itemToFocus = _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted) ??    
+    const nextItem = _notificationItems.slice(itemIndex + 1).find(item => !item.isDeleted) ??    
         _notificationItems.slice(0, itemIndex).reverse().find(item => !item.isDeleted);            
 
-    saveAndNotifyServices(moveFocus ? (itemToFocus?.id ?? null) : null);
+    const elementToFocus: HTMLElement | null = nextItem ? document.getElementById(nextItem.id)?.querySelector<HTMLElement>("h3") ?? null : null;
+
+    saveAndNotifyServices(moveFocus ? (elementToFocus?.id ?? null) : null);
     
 };
 

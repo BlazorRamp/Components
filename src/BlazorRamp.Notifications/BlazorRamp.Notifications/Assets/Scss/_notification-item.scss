@@ -13,8 +13,7 @@
     border-style: var(--br-comp-notification-item-pane-base-border-style);
     border-color: var(--br-comp-notification-item-pane-base-border-colour);
 
-
-    &:focus-visible {
+   &:has(.br-notification-item__title:focus-visible) {
         border-radius: var(--br-comp-notification-item-pane-base-border-radius);
         outline-offset: var(--br-unit-outline-offset-2);
         outline-style: var(--br-comp-notification-centre-outline-style);

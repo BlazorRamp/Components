@@ -123,7 +123,7 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
 
         // The removal happens after a short delay, and focus moves once the list has been updated.
         await Expect(removedItem).ToHaveCountAsync(0);
-        await Expect(remainingItem).ToBeFocusedAsync();
+        await Expect(remainingItem.GetByRole(AriaRole.Heading, new() { Level = 3 })).ToBeFocusedAsync();
     }
 
     [Fact]
@@ -141,7 +141,9 @@ public class NotificationCentre_Tests(SandboxServerFixture sandbox) : PageTest
         var second = Page.Locator("li > div").Filter(new() { HasText = "Test Message PW-02." });
 
         await first.GetByRole(AriaRole.Button).ClickAsync();
-        await Expect(second).ToBeFocusedAsync();   // the first removal has finished once focus has moved
+        //await Expect(second).ToBeFocusedAsync();   // the first removal has finished once focus has moved
+
+        await Expect(second.GetByRole(AriaRole.Heading, new() { Level = 3 })).ToBeFocusedAsync();   // the first removal has finished once focus has moved
 
         await second.GetByRole(AriaRole.Button).ClickAsync();
 

@@ -174,23 +174,26 @@ Inject the `ILiveRegionService` into your desired component or class and make th
 The announcement object has the following constructor parameters:
 
 - **Message** - a string value containing the message to be announced.
-- **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnouncementType.Info`,
+- **AnnouncementType** - an enumerated type describing the type category of announcement (for future use) the default is `AnnoucementType.Info`,
 - **AnnouncementTrigger** - an optional string value with the user friendly display name of the element that triggered the announcement such as 'Save Button'
 - **LiveRegionType** - the urgency of the announcement. Polite announcements wait for the screen reader to finish current speech before announcing where as assertive announcements 
-interrupt the screen reader immediately. 
+interrupt the screen reader immediately. Polite and Assertive are also used to indicate Normal and High for the priority used in the newer `AriaAnnounce` method that uses `ariaNotify`
+
 
 **Full documentation available at:** https://docs.blazorramp.uk 
 
 **Screen Reader Browser Combination Tests:** 
 - On Windows 11 - JAWS, NVDA and Narrator each paired with Chrome, Edge and Firefox.
-- On macOS (Sequoia) VoiceOver was paired with Safari
+- On macOS VoiceOver was paired with Safari
+- On iPhone, VoiceOver was paired with Safari
 - On Android, TalkBack was paired with Chrome
 
-**Note:** Currenly, at the time of release, there is a known Chromium/TalkBack bug which causes TalkBack to announce `<dialog />` element content in triplicate. My testing also suggests
+Windows 11 Voice access control is also used in testing.
+
+**Note:** Currently, at the time of release, there is a known Chromium/TalkBack bug which causes TalkBack to announce `<dialog />` element content in triplicate. My testing also suggests
 its caching content and as such in the case of the NotificationCentre messages, when deleting a single message in a list of many, the list is re-read but with the deleted message still present 
-in the items announced. This behaviour is specific to Talkback when paired with Chromium/Edge and does not occur when TalkBack is paired with Firefox nor does it occure with any other 
+in the items announced. This behaviour is specific to Talkback when paired with Chromium/Edge and does not occur when TalkBack is paired with Firefox nor does it occur with any other 
 screen reader pairing I tested with.
 
-In this instance given the need for the top layer and the bugs that I had to file against JAWS, Narrator and NVDA regarding the use of the `popover API` there was/is no workaround.
-
-I will update the documentaion site when the bug has been resolved by the Chromium team.
+In this instance given the need for the top layer and the bugs that had to filed against JAWS, Narrator and NVDA regarding the use of the `popover API` there was/is no workaround.
+I will update the documentation site when the bug has been resolved by the Chromium team.
